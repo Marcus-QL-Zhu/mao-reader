@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>一篇一事 · 落笔之前的历史互动</title>
+<style>
+:root{--paper:#f5efdf;--ink:#23291f;--soft:#625e4c;--red:#99361e;--line:#b8ae93;--s:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--n:system-ui,"Microsoft YaHei",sans-serif;--blue:#2a5153}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.72 var(--n);color:var(--ink);background:var(--paper);background-image:repeating-linear-gradient(110deg,#704f1603 0 1px,transparent 1px 4px)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px;text-decoration-color:#94846d}
+a:hover,button:hover{color:var(--red)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bb4b2a;outline-offset:3px}
+p,div,h1,h2,h3,article,section,ol{margin:0;min-width:0}
+body>header,main,footer{margin:auto;max-width:1200px;padding:0 clamp(18px,4.5vw,64px)}
+.ribbon{display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 15px/1.5 var(--s);padding:22px 0 15px;border-bottom:4px double}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.12em}
+.brand i{font:700 17px/1.8 var(--s);color:var(--paper);background:var(--red);padding:1px 5px;box-shadow:inset 0 0 0 2px var(--paper);border:2px solid var(--red);writing-mode:vertical-rl;transform:rotate(-3deg)}
+.ribbon a{display:inline-flex;align-items:center;min-height:44px;letter-spacing:.02em;text-align:right}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,1.1fr);gap:clamp(24px,6vw,88px);padding:clamp(35px,6vw,72px) 0 28px;align-items:center}
+.kicker{font:650 14px/1.6 var(--n);letter-spacing:.18em;color:var(--red)}
+h1{font:900 clamp(55px,7.4vw,93px)/1.13 var(--s);letter-spacing:.015em;margin:10px 0 18px}
+.hero p{font:500 clamp(17px,1.55vw,21px)/1.8 var(--s);text-wrap:pretty}
+.hero p b{color:var(--red)}
+.atlas{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0 10px}
+.atlas>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.atlas strong{font:700 23px/1.65 var(--s)}
+.atlas small,.aside,.count,.sources,.visit small{font-size:14px;color:var(--soft)}
+.atlas small{line-height:1.5}
+.volume{display:grid;width:100%;grid-template-columns:3.8em minmax(0,1fr) 4.3em;align-items:center;gap:8px;height:42px;text-align:left;font-size:14px;border-bottom:1px dotted #b8ae93b0;font-variant-numeric:tabular-nums}
+.volume b{text-align:right;font-size:13px}
+.spine{display:flex;gap:1px;height:19px}
+[data-state=study]{--tone:var(--red)}
+[data-state=scene]{--tone:var(--blue)}
+[data-state=sketch]{--tone:#82602b}
+[data-state=plan]{--tone:#d1c6aa}
+.spine i{width:calc((100% - 69px) / 70);background:var(--tone);display:block}
+.atlas .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 7px;margin:9px 0}
+.legend button{display:flex;align-items:center;gap:8px;padding:5px 7px;font-size:15px;line-height:1.4;min-height:42px}
+.legend i{background:var(--tone);height:13px;width:13px}
+.legend b{font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{color:var(--red);background:#a3381911;box-shadow:inset 0 -2px var(--red)}
+details{padding:10px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:8px 0;color:var(--soft);font-size:15px}
+details p,details li{margin:8px 0;max-width:52em}
+details ol{padding-inline-start:24px}
+.samples{padding:22px clamp(16px,3vw,34px);display:grid;grid-template-columns:8em 1fr;gap:14px;margin:10px 0 32px;background:#273228;color:var(--paper);border:5px double var(--paper)}
+.samples h2{font:680 21px/1.65 var(--s)}
+.samples small{color:#dfcfaa}
+.samples div+div{display:flex;flex-wrap:wrap;gap:2px 22px}
+.samples a{display:inline-flex;align-items:center;min-height:39px;color:#fff0cf;font:540 17px/1.55 var(--s);text-decoration-color:#bba67999}
+.samples a:hover{color:#ffc174}
+#lookup{scroll-margin-top:12px;border-top:2px solid;padding:18px 0 0}
+.lookup-top,.count{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lookup-top h2{font:700 25px/1.55 var(--s)}
+.filters{display:grid;grid-template-columns:3.4fr 1fr 1.4fr 1.4fr;gap:14px;margin:15px 0 10px}
+.filters label{color:var(--soft);font-size:13px}
+.filters input,.filters select{display:block;margin-top:4px;font-size:16px;color:var(--ink);background:#fff8ec90;border:1px solid var(--line);width:100%;min-width:0;border-radius:0;height:46px;padding:0 10px}
+.count{padding:6px 0 14px;text-wrap:pretty;flex-wrap:wrap}
+.count b{color:var(--red);font-size:16px}
+#clear{font-size:15px;color:var(--red);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+article{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,5.4fr) minmax(148px,1.6fr);gap:clamp(18px,3.5vw,59px);padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+[hidden]{display:none!important}
+article:target{box-shadow:inset 0 3px var(--red)}
+.place{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.place>span:first-child{font:700 19px/1.5 Georgia,serif;display:block;color:var(--ink)}
+time{display:block;margin:4px 0 14px}
+.badge{border-left:5px solid var(--tone);padding-left:7px;line-height:1}
+.piece h3{font:700 clamp(21px,2vw,26px)/1.55 var(--s);text-wrap:pretty}
+.open{text-decoration:none}
+.leaf{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 16px;margin:10px 0 6px}
+.leaf strong{font-size:17px;color:var(--red)}
+.leaf span{font-size:14px;color:var(--soft)}
+.piece p{font:500 18px/1.8 var(--s);text-wrap:pretty}
+.piece .note{color:var(--soft)}
+.sources{display:flex;align-items:baseline;gap:0 14px;flex-wrap:wrap;margin-top:8px}
+.sources a{padding:7px 0;line-height:1.6;overflow-wrap:anywhere}
+.visit{align-self:start}
+.visit small{display:block;margin-top:4px}
+.enter{display:block;text-decoration:none;border-block:1px solid var(--line);padding:10px 0;color:var(--blue);font-weight:600}
+.idiom{display:inline-flex;align-items:center;min-height:44px;font-size:14px;margin-right:16px}
+article[data-state=study] .enter{color:var(--red);border-color:#a8391f99}
+#empty{padding:16px 0 45px}
+footer{padding-block:24px 50px;border-top:4px double;display:flex;gap:20px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+#return{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;border:1px solid var(--line);background:var(--paper);box-shadow:0 3px 14px #43361621;text-decoration:none;font-size:14px;padding:10px 14px;color:var(--red)}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding-top:28px}
+ .samples{grid-template-columns:1fr;gap:4px}
+ .samples div:first-child{display:flex;gap:14px;align-items:center}
+ .filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .filters label:first-child{grid-column:1/-1}
+ article{grid-template-columns:1fr;gap:9px}
+ .place,.visit{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+ time,.visit small{margin:0}
+ .visit .enter{max-width:100%;padding:8px 0}
+ .visit{gap:5px 16px}
+ .sources a{padding-block:9px}
+ .samples a{min-height:43px}
+}
+@media(max-width:500px){
+ .ribbon{font-size:14px;padding-top:12px;gap:6px;white-space:nowrap}
+ .brand{letter-spacing:0;gap:7px}
+ .kicker{font-size:13px;letter-spacing:.07em}
+ .brand i{line-height:1.38}
+ .ribbon a{font:500 14px/1.4 var(--n)}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters label:last-child{grid-column:1/-1}
+ .filters input{padding-inline:7px}
+ .atlas strong{font-size:20px;flex-shrink:0}
+ .atlas small{font-size:13px;text-align:right}
+ .legend button{font-size:14px;gap:6px;padding-inline:3px}
+ .volume{height:44px;grid-template-columns:3.2em minmax(0,1fr) 3.8em}
+ .spine{gap:.5px}
+ .spine i{width:calc((100% - 34.5px) / 70)}
+ .samples div+div{gap:0 14px}
+ .samples a{font-size:16px}
+ .count{gap:0}
+ .place{gap:8px 16px}
+ .piece p{font-size:17px}
+ .visit small{font-size:13px}
+}
+@media print{.filters,#return,.idiom,#clear{display:none}article{break-inside:avoid}.hero{grid-template-columns:1fr}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+ <div class="ribbon"><span class="brand"><i>读本</i>落笔之前 · 木刻版</span><a href="../../落笔之前·木刻版.html">打开阅读器 ↗</a></div>
+ <div class="hero">
+  <div>
+    <div class="kicker">四卷 一百五十九篇　/　<span style="white-space:nowrap">1925 — 1949</span></div>
+    <h1>一篇一事</h1>
+    <p>《湖南农民运动考察报告》一篇，就占了原有行程 <b>66 步中的 31 步</b>。走出湖南，读一份布告，可以翻一本旧债册。读一封电报，可以亲手放回编者删去的第四点。</p>
+  </div>
+  <section class="atlas" aria-label="各卷覆盖情况">
+    <div><strong>32 篇有直接互动</strong><small>每条竖线是一篇，依卷内次序排列</small></div>
+    <!--@measures-->
+    <div class="legend"><!--@summary--></div>
+    <small>选卷或点图例，下面只列相应篇目。再点一次取消。</small>
+  </section>
+ </div>
+ <details><summary>怎样计数，怎样继续做下去</summary>
+  <p>原有 21 场，按每步初次打开时所引原文计，直接涉及 16 篇。另有 6 篇带图解，合用四种玩法。新增的 10 篇分布在四卷，三项互不重复，共 32 篇。尚有 127 篇待制作。</p>
+  <p>159 篇都有时代背景、两段对读和通往现场的路，其中 31 篇跨篇对读。共用的时局图、相关现场和对读卡不计入直接互动。一场会引到几篇文章，同一篇也能从几场进去。</p>
+  <p>下面每篇各提一件事。标有“试做”的十篇已经可以操作。标有“构想”的内容是拟议中的做法，原有的现场和图解仍按原名另列。篇前对读供选材，不能代替史料核查。</p>
+  <ol>
+   <li>先把读者放进难处里。让一户人家少一头牛，让一个选民找不到投票的地方。看一看同一件事落到另一个人头上有什么不同。</li>
+   <li>可以合用账簿、年历、地图、会场、校样和录音等工具。账目用实数或标明的设数。图上没有根据的地界留白，拟写的人声须标明演绎。</li>
+   <li>把结果带回文章。靠哪一句得到这个判断，哪些还得翻编注，哪一项单凭本文不能断定，都给读者留条查证的路。</li>
+  </ol>
+ </details>
+ <section class="samples"><div><h2>先试十篇</h2><small>在原文内展开</small></div><div><!--@top--></div></section>
+</header>
+<main>
+ <section id="lookup" tabindex="-1" aria-label="查找篇目">
+  <div class="lookup-top"><h2>逐篇翻看</h2><button id="clear" type="button">清除筛选</button></div>
+  <div class="filters">
+   <label>篇名、地点或做法<input id="q" type="search" placeholder="试试「铁路」「学校」或「工厂」"></label>
+   <label>分卷<select id="vol"><option value="">全四卷</option><option value="1">第一卷</option><option value="2">第二卷</option><option value="3">第三卷</option><option value="4">第四卷</option></select></label>
+   <label>现有内容<select id="state"><option value="">全部进度</option><option value="ready">可操作 · 32</option><option value="study">新试做 · 10</option><option value="sketch">篇内图解 · 6</option><option value="scene">原有现场 · 16</option><option value="plan">待制作 · 127</option></select></label>
+   <label>互动构想<select id="type"><option value="">全部做法</option><!--@modes--></select></label>
+  </div>
+  <div class="count"><span role="status" aria-live="polite" id="count">159 / 159 篇</span><span>篇名通向原文。构想供审阅，带箭头的链接可以打开。</span></div>
+ </section>
+ <div id="works"><!--@cards--></div>
+ <p id="empty" hidden>没有相符的篇目。可换个词，或清除筛选。</p>
+</main>
+<footer><span>段号从 1 起算，计入标题和编注。英、日文为工作译稿。构想中的场面与人物须另行核实。</span><a href="#lookup">回到筛选 ↑</a><a href="../mobile/index.html">手机试读记录</a></footer>
+<a id="return" hidden href="#lookup">↑ 筛选</a>
+<script>
+const el=id=>document.getElementById(id)
+const rows=Array.from(document.querySelectorAll('article'),node=>({node,text:(node.innerText+' '+node.dataset.names+' '+node.id).toLowerCase()}))
+const selectors=['q','vol','state','type']
+const buttons=[...document.querySelectorAll('.atlas button')]
+const query=new URLSearchParams(location.search)
+for(const id of selectors){
+ const field=el(id)
+ if(query.has(id))field.value=query.get(id)
+ field.addEventListener('input',()=>apply(true))
+}
+function apply(remember){
+ const q=el('q').value.trim().toLowerCase(),v=el('vol').value,s=el('state').value,t=el('type').value
+ let n=0,done=0
+ for(const {node,text} of rows){
+   const cur=node.dataset
+   node.hidden=!!((v&&cur.vol!==v)||(t&&cur.type!==t)||(s==='ready'?cur.state==='plan':s&&cur.state!==s)||(q&&!text.includes(q)))
+   if(!node.hidden){n++;if(cur.state!=='plan')done++}
+ }
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.vol?b.dataset.vol===v:b.dataset.state===s))
+ el('count').textContent=n+' / 159 篇　其中 '+done+' 篇可操作'
+ el('empty').hidden=!!n
+ if(remember){
+   const url=new URL(location.href)
+   for(const id of selectors)el(id).value?url.searchParams.set(id,el(id).value):url.searchParams.delete(id)
+   url.hash=''
+   try{history.replaceState(null,'',url)}catch{}
+ }
+}
+for(const b of buttons)b.addEventListener('click',()=>{
+ const id=b.dataset.vol?'vol':'state'
+ el(id).value=el(id).value===b.dataset[id]?'':b.dataset[id]
+ apply(true)
+ el('lookup').focus({preventScroll:true})
+ el('lookup').scrollIntoView()
+})
+el('clear').onclick=()=>{for(const id of selectors)el(id).value='';apply(true)}
+addEventListener('scroll',()=>{el('return').hidden=el('lookup').getBoundingClientRect().bottom>0},{passive:true})
+apply(false)
+</script>
+</body>
+</html>

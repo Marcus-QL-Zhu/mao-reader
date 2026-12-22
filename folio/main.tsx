@@ -23,7 +23,11 @@ function App(){
  useMobileViewport()
  const [mem,change]=useState(getMemory)
  const [oldUser]=useState(getUser)
- const [route,move]=useState(()=>getRoute(location.hash.slice(1)||mem.last,mem))
+ const [route,move]=useState(()=>{
+   const r=getRoute(location.hash.slice(1)||mem.last,mem)
+   if(r.mode==='read'&&!r.at&&new URLSearchParams(location.search).get('study')===r.id)return {...r,tryPage:true,fraction:0,column:undefined}
+   return r
+ })
  const [line,select]=useState(route.at)
  const [drawer,drawerTo]=useState<Drawer>('')
  const [mapFocus,mapAt]=useState<[string,string]>()
@@ -176,6 +180,7 @@ function App(){
    const next=getRoute(pathAt(id,at),m)
    commit(n===undefined?next:{...next,fraction:(exact||ref)&&!at ? .0001:0,column:undefined})
  }
+ const tryPage=(id:string)=>{if(find(id))commit({...getRoute(pathAt(id,0),current.current),fraction:0,column:undefined,tryPage:true})}
  const back=()=>{const v=here.current;enter(v.visit,current.current.moments[trail[v.visit].id]===undefined?v.cue:undefined)}
  const langTo=(l:Lang)=>{
    if(location.search.includes('lang='))try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(history.state,'',u)}catch{}
@@ -239,7 +244,7 @@ function App(){
  },[live,visit.id,route.mode])
  useEffect(()=>{audio.place(route.cue)},[route.visit,route.cue])
  const value:Ink={mem,lang,t,visit,cue,route,line,focus,select,article,
- patch:stage,langTo,read,back,enter,seek,progress,open,mapFocus,inspectMap,drawer,note,variant,notify,sources,examine,
+ patch:stage,langTo,read,tryPage,back,enter,seek,progress,open,mapFocus,inspectMap,drawer,note,variant,notify,sources,examine,
  choice:(k,otherwise=0)=>mem.decisions[k]??otherwise,
  setChoice:(k,n)=>stage({decisions:{...current.current.decisions,[k]:n}}),
  draft:(k,s)=>stage({drafts:{...current.current.drafts,[k]:s}}),toggleMark,

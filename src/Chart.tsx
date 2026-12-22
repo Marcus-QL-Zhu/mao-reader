@@ -54,6 +54,9 @@ export function Chart({era,chosen,onChange,plain=false,mini=false,routes=true,vi
  const tap=(g:Power)=>{if(!drag.current?.slid)onChange?.(g)}
  const areaLayers=useMemo(()=>era.groups.flatMap(g=>(g.fields||[]).map(f=>({g,d:shape(f)}))).sort((a,b)=>Number(a.g.id==='tang')-Number(b.g.id==='tang')||Number(a.g.id==='red')-Number(b.g.id==='red')),[era])
  const cityList=era.groups.flatMap(g=>g.places.map((key,i)=>({g,key,i})))
+ const latitude=(south+north)/2
+ const length=local?(v.z>1.55?10:20):((east-west)>19?500:200)/(v.z>2?2:1)
+ const lengthPx=length/(111.32*Math.cos(latitude*Math.PI/180))*32*k
  const taken:number[][]=[]
  const compactSize=compact?11:small?12:13
  const font=mini?11:compact?11.5:small?12.5:w>900?15:14
@@ -84,7 +87,7 @@ export function Chart({era,chosen,onChange,plain=false,mini=false,routes=true,vi
  }
  if(!plain)taken.push([w-49,h-134,w,h],[w-146,0,w,48])
  if(plain&&!mini)taken.push([30,0,155,48],[w-137,0,w,48])
- if(!mini)taken.push([0,0,35,65])
+ if(!mini)taken.push([0,0,37,52],[0,h-38,Math.max(76,24+lengthPx),h])
  for(const g of era.groups)for(const id of g.places){const [x,y]=pixel(towns[id].at);taken.push([x-4,y-4,x+4,y+4])}
  const priorities=era.id==='apr38'||era.id==='may38'?['xuzhou','taierzhuang']:era.id==='jan27'||era.id==='jun26'?['changsha','hengyang','wuchang','wuhan','nanchang']:[]
  if(!mini)for(const {g,key} of cityList)if(priorities.includes(key))add(g,false,key)
@@ -98,9 +101,9 @@ export function Chart({era,chosen,onChange,plain=false,mini=false,routes=true,vi
  const grid=Array.from({length:18},(_,i)=>[(Math.floor(west/lonStep)-4+i)*lonStep,(Math.floor(south/latStep)-4+i)*latStep] as XY)
  const water=era.id==='village'?undefined:era.id==='print'||era.id==='mill'?[130,29.45] as XY:[123,34.7] as XY
  const [wx,wy]=water?pixel(water):[-1,-1]
- const latitude=(south+north)/2
- const length=local?(v.z>1.55?10:20):((east-west)>19?500:200)/(v.z>2?2:1)
- const lengthPx=length/(111.32*Math.cos(latitude*Math.PI/180))*32*k
+
+
+
  const changes={onPointerEnter:(p:Power)=>over(p.id),onPointerLeave:()=>over('')}
  const fLen=(a:number,b:number)=>Math.sqrt(a*a+b*b)
  return <div ref={frame} className={'print-map'+(plain?' simple':'')+(mini?' mini':'')} data-epoch={era.id}>
@@ -156,8 +159,8 @@ export function Chart({era,chosen,onChange,plain=false,mini=false,routes=true,vi
      <rect x={-b/2} y={-a/2} width={b} height={a} rx={2} strokeWidth={1.15} stroke={title?stroke(g):'none'} fill={!title?'transparent':g.id===active?ink[g.tone]:'#fcf3dc'} fillOpacity={title?.97:0}/>
      <text textAnchor="middle" dy=".36em" style={title?{pointerEvents:'none'}:textStyle} fontWeight={title?'700':600} fontSize={title?font:compactSize} fill={!title?'#233636':g.id===active?'white':ink[g.tone]}>{label}</text>
    </g>)}
-   {!mini&&<g transform="translate(22 33)" fill="#4f5747" pointerEvents="none"><path d="M0 -13 L6 9 0 5 -6 9Z"/><path d="M0 -13 L6 9 0 5Z" fill="#fff6df"/><text fontSize="11" textAnchor="middle" y="-15">N</text></g>}
-   {!mini&&<g transform={'translate(18 '+(h-16)+')'} pointerEvents="none">
+   {!mini&&<g data-north="" transform="translate(22 33)" fill="#4f5747" pointerEvents="none"><path d="M0 -13 L6 9 0 5 -6 9Z"/><path d="M0 -13 L6 9 0 5Z" fill="#fff6df"/><text fontSize="11" textAnchor="middle" y="-15">N</text></g>}
+   {!mini&&<g data-scale="" transform={'translate(18 '+(h-16)+')'} pointerEvents="none">
     <path d={'M0 -4v4h'+lengthPx+'v-4'} stroke="#374a41" fill="none" strokeWidth={1.7}/>
     <text fontSize={11} y={-6} fill="#242f2a" style={textStyle}>≈ {length} km</text>
    </g>}

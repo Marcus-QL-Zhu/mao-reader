@@ -21,6 +21,15 @@
 
 四卷 159 篇均可从头读到篇末。每篇有独立导读、两处原文对读和一个关联场景。31 篇会引到另一篇。插画行程共 21 场、66 步，有些场景供几篇文章共读。同一篇文章可以从不同场景进入，细目见[读图索引](读图索引.md)。
 
+## 试一件事，翻回原文
+
+点“全书”，选“只看有篇内互动的文章”。十篇新试做与原有六篇图解会排在一起。也可在全书里直接点篇名下的互动题签，读到一半再打开时，先前的选择还在。新试做的每一处出处都能直接回到互动。做完点“收起”即可接着读。
+
+- [一头牛，两家人](../落笔之前·木刻版.html?study=v3-17#read/v3-17/0)　两天里给两家排工，轮到乙家时牛在哪里？假定的人手和天数只用来说明变工。
+- [把火车开出去](../落笔之前·木刻版.html?study=v4-07#read/v4-07/0)　让旅客、货物或军队先走。查一查发言人说的三个先决条件。
+- [把第四点放回电报](../落笔之前·木刻版.html?study=v4-43#read/v4-43/0)　对着编注还原一个条目和半句话，看原来的第五点为什么成了第四点。
+- [看全部试做和逐篇构想](../review/history/index.html)　原有行程按每步初次打开的引文计，涉及 16 篇。加上另 16 篇的篇内互动，已有 32 篇能从本篇材料直接操作。其余 127 篇列有构想。
+
 在篇首还能打开四种小图。读完关上图，就在对应段落。
 
 - [九席议夜学](../落笔之前·木刻版.html#read/v2-33/0)　改开课的时辰、灯油钱的出法，看举手的人怎样变。席数、提案和表决是假设。另见[参议会演说](../落笔之前·木刻版.html#read/v3-05/0)。
@@ -70,6 +79,7 @@ npm.cmd run check:woodcut -- --index --render
 npm.cmd run verify:woodcut
 npm.cmd run test:woodcut:gestures
 npm.cmd run verify:woodcut:mobile
+npm.cmd run verify:woodcut:studies
 ```
 
 - React 和 TypeScript 共用行程、段落与手记状态。Three.js 驱动轿帘、门扇和印刷。没有 WebGL 2 时仍可用按钮和静态画面阅读。SVG 绘制地图、田块、图表和皮影，Web Audio 在设备上合成环境音。Vite 生成本地单文件及网站脚本。
@@ -79,6 +89,7 @@ npm.cmd run verify:woodcut:mobile
 - [补字脚本](supplement.py)用 FontTools 与 Brotli 生成两个附加的 Noto 字体子集。附加字库已经打包。更改排印用字后，先运行 `node folio/build.mjs --assets`，再用 `python -X utf8 folio/supplement.py --check` 核对收字。若有缺字，可用项目缓存中的 SC.ttf、JP.ttf，去掉 `--check` 重新生成补字文件，最后重新构建木刻版。
 - [浏览器检查](../checks/folio_verify.py)覆盖逐篇显示、场景选择、手记导入导出、地图、对读、小图、键盘、回退和子目录部署。验证使用无界面 Edge，窄屏由浏览器模拟，未使用手机真机。测试输出放在 .cache/woodcut 和 folio/proofs。
 - [手机触摸检查](../checks/mobile_woodcut.py)使用 Edge 的触摸设备模拟，像素倍率为 2。试读场景、全书搜索、篇内跳段、批注、横竖屏和回退都用隔离的离线上下文。缩小可视高度检查键盘占屏，不能替代真机输入法或 iOS Safari 测试。
+- [互动检查](../checks/studies.mjs)穷举十篇互动的三语状态，核对原文内容、数值、保存边界与 159 篇构想。[互动触控检查](../checks/study_verify.py)在隔离的 Edge 中逐项操作、对读和返回。
 - [开场控制器测试](../checks/woodcut_playback.mjs)在内存中向播放器派发事件，逐个检查拖动条的 1,201 个位置。包括减少动态效果的模式。
 - [软件与字体说明](web/THIRD-PARTY.txt)随网页包附带，单文件也内嵌相同内容。此前的阅读器、试读和美术提案保留在上一级目录。
 

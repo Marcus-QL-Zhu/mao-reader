@@ -1,0 +1,1644 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>一篇一事 · 落笔之前的历史互动</title>
+<style>
+:root{--paper:#f5efdf;--ink:#23291f;--soft:#625e4c;--red:#99361e;--line:#b8ae93;--s:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--n:system-ui,"Microsoft YaHei",sans-serif;--blue:#2a5153}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.72 var(--n);color:var(--ink);background:var(--paper);background-image:repeating-linear-gradient(110deg,#704f1603 0 1px,transparent 1px 4px)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px;text-decoration-color:#94846d}
+a:hover,button:hover{color:var(--red)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bb4b2a;outline-offset:3px}
+p,div,h1,h2,h3,article,section,ol{margin:0;min-width:0}
+body>header,main,footer{margin:auto;max-width:1200px;padding:0 clamp(18px,4.5vw,64px)}
+.ribbon{display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 15px/1.5 var(--s);padding:22px 0 15px;border-bottom:4px double}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.12em}
+.brand i{font:700 17px/1.8 var(--s);color:var(--paper);background:var(--red);padding:1px 5px;box-shadow:inset 0 0 0 2px var(--paper);border:2px solid var(--red);writing-mode:vertical-rl;transform:rotate(-3deg)}
+.ribbon a{display:inline-flex;align-items:center;min-height:44px;letter-spacing:.02em;text-align:right}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,1.1fr);gap:clamp(24px,6vw,88px);padding:clamp(35px,6vw,72px) 0 28px;align-items:center}
+.kicker{font:650 14px/1.6 var(--n);letter-spacing:.18em;color:var(--red)}
+h1{font:900 clamp(55px,7.4vw,93px)/1.13 var(--s);letter-spacing:.015em;margin:10px 0 18px}
+.hero p{font:500 clamp(17px,1.55vw,21px)/1.8 var(--s);text-wrap:pretty}
+.hero p b{color:var(--red)}
+.atlas{border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0 10px}
+.atlas>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.atlas strong{font:700 23px/1.65 var(--s)}
+.atlas small,.aside,.count,.sources,.visit small{font-size:14px;color:var(--soft)}
+.atlas small{line-height:1.5}
+.volume{display:grid;width:100%;grid-template-columns:3.8em minmax(0,1fr) 4.3em;align-items:center;gap:8px;height:42px;text-align:left;font-size:14px;border-bottom:1px dotted #b8ae93b0;font-variant-numeric:tabular-nums}
+.volume b{text-align:right;font-size:13px}
+.spine{display:flex;gap:1px;height:19px}
+[data-state=study]{--tone:var(--red)}
+[data-state=scene]{--tone:var(--blue)}
+[data-state=sketch]{--tone:#82602b}
+[data-state=plan]{--tone:#d1c6aa}
+.spine i{width:calc((100% - 69px) / 70);background:var(--tone);display:block}
+.atlas .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 7px;margin:9px 0}
+.legend button{display:flex;align-items:center;gap:8px;padding:5px 7px;font-size:15px;line-height:1.4;min-height:42px}
+.legend i{background:var(--tone);height:13px;width:13px}
+.legend b{font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{color:var(--red);background:#a3381911;box-shadow:inset 0 -2px var(--red)}
+details{padding:10px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:8px 0;color:var(--soft);font-size:15px}
+details p,details li{margin:8px 0;max-width:52em}
+details ol{padding-inline-start:24px}
+.samples{padding:22px clamp(16px,3vw,34px);display:grid;grid-template-columns:8em 1fr;gap:14px;margin:10px 0 32px;background:#273228;color:var(--paper);border:5px double var(--paper)}
+.samples h2{font:680 21px/1.65 var(--s)}
+.samples small{color:#dfcfaa}
+.samples div+div{display:flex;flex-wrap:wrap;gap:2px 22px}
+.samples a{display:inline-flex;align-items:center;min-height:39px;color:#fff0cf;font:540 17px/1.55 var(--s);text-decoration-color:#bba67999}
+.samples a:hover{color:#ffc174}
+#lookup{scroll-margin-top:12px;border-top:2px solid;padding:18px 0 0}
+.lookup-top,.count{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lookup-top h2{font:700 25px/1.55 var(--s)}
+.filters{display:grid;grid-template-columns:3.4fr 1fr 1.4fr 1.4fr;gap:14px;margin:15px 0 10px}
+.filters label{color:var(--soft);font-size:13px}
+.filters input,.filters select{display:block;margin-top:4px;font-size:16px;color:var(--ink);background:#fff8ec90;border:1px solid var(--line);width:100%;min-width:0;border-radius:0;height:46px;padding:0 10px}
+.count{padding:6px 0 14px;text-wrap:pretty;flex-wrap:wrap}
+.count b{color:var(--red);font-size:16px}
+#clear{font-size:15px;color:var(--red);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+article{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,5.4fr) minmax(148px,1.6fr);gap:clamp(18px,3.5vw,59px);padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+[hidden]{display:none!important}
+article:target{box-shadow:inset 0 3px var(--red)}
+.place{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.place>span:first-child{font:700 19px/1.5 Georgia,serif;display:block;color:var(--ink)}
+time{display:block;margin:4px 0 14px}
+.badge{border-left:5px solid var(--tone);padding-left:7px;line-height:1}
+.piece h3{font:700 clamp(21px,2vw,26px)/1.55 var(--s);text-wrap:pretty}
+.open{text-decoration:none}
+.leaf{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 16px;margin:10px 0 6px}
+.leaf strong{font-size:17px;color:var(--red)}
+.leaf span{font-size:14px;color:var(--soft)}
+.piece p{font:500 18px/1.8 var(--s);text-wrap:pretty}
+.piece .note{color:var(--soft)}
+.sources{display:flex;align-items:baseline;gap:0 14px;flex-wrap:wrap;margin-top:8px}
+.sources a{padding:7px 0;line-height:1.6;overflow-wrap:anywhere}
+.visit{align-self:start}
+.visit small{display:block;margin-top:4px}
+.enter{display:block;text-decoration:none;border-block:1px solid var(--line);padding:10px 0;color:var(--blue);font-weight:600}
+.idiom{display:inline-flex;align-items:center;min-height:44px;font-size:14px;margin-right:16px}
+article[data-state=study] .enter{color:var(--red);border-color:#a8391f99}
+#empty{padding:16px 0 45px}
+footer{padding-block:24px 50px;border-top:4px double;display:flex;gap:20px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+#return{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;border:1px solid var(--line);background:var(--paper);box-shadow:0 3px 14px #43361621;text-decoration:none;font-size:14px;padding:10px 14px;color:var(--red)}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding-top:28px}
+ .samples{grid-template-columns:1fr;gap:4px}
+ .samples div:first-child{display:flex;gap:14px;align-items:center}
+ .filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .filters label:first-child{grid-column:1/-1}
+ article{grid-template-columns:1fr;gap:9px}
+ .place,.visit{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+ time,.visit small{margin:0}
+ .visit .enter{max-width:100%;padding:8px 0}
+ .visit{gap:5px 16px}
+ .sources a{padding-block:9px}
+ .samples a{min-height:43px}
+}
+@media(max-width:500px){
+ .ribbon{font-size:14px;padding-top:12px;gap:6px;white-space:nowrap}
+ .brand{letter-spacing:0;gap:7px}
+ .kicker{font-size:13px;letter-spacing:.07em}
+ .brand i{line-height:1.38}
+ .ribbon a{font:500 14px/1.4 var(--n)}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters label:last-child{grid-column:1/-1}
+ .filters input{padding-inline:7px}
+ .atlas strong{font-size:20px;flex-shrink:0}
+ .atlas small{font-size:13px;text-align:right}
+ .legend button{font-size:14px;gap:6px;padding-inline:3px}
+ .volume{height:44px;grid-template-columns:3.2em minmax(0,1fr) 3.8em}
+ .spine{gap:.5px}
+ .spine i{width:calc((100% - 34.5px) / 70)}
+ .samples div+div{gap:0 14px}
+ .samples a{font-size:16px}
+ .count{gap:0}
+ .place{gap:8px 16px}
+ .piece p{font-size:17px}
+ .visit small{font-size:13px}
+}
+@media print{.filters,#return,.idiom,#clear{display:none}article{break-inside:avoid}.hero{grid-template-columns:1fr}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+ <div class="ribbon"><span class="brand"><i>读本</i>落笔之前 · 木刻版</span><a href="../../落笔之前·木刻版.html">打开阅读器 ↗</a></div>
+ <div class="hero">
+  <div>
+    <div class="kicker">四卷 一百五十九篇　/　<span style="white-space:nowrap">1925 — 1949</span></div>
+    <h1>一篇一事</h1>
+    <p>《湖南农民运动考察报告》一篇，就占了原有行程 <b>66 步中的 31 步</b>。走出湖南，读一份布告，可以翻一本旧债册。读一封电报，可以亲手放回编者删去的第四点。</p>
+  </div>
+  <section class="atlas" aria-label="各卷覆盖情况">
+    <div><strong>32 篇有直接互动</strong><small>每条竖线是一篇，依卷内次序排列</small></div>
+    <button class="volume" data-vol="1" aria-pressed="false"><span>第一卷</span><span class="spine" aria-hidden="true"><i data-state="scene"></i><i data-state="scene"></i><i data-state="scene"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="study"></i><i data-state="study"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i></span><b>8 / 18</b></button><button class="volume" data-vol="2" aria-pressed="false"><span>第二卷</span><span class="spine" aria-hidden="true"><i data-state="plan"></i><i data-state="study"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="study"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="sketch"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i></span><b>6 / 40</b></button><button class="volume" data-vol="3" aria-pressed="false"><span>第三卷</span><span class="spine" aria-hidden="true"><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="sketch"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="sketch"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="study"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="study"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i></span><b>6 / 31</b></button><button class="volume" data-vol="4" aria-pressed="false"><span>第四卷</span><span class="spine" aria-hidden="true"><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="study"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="study"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="sketch"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="sketch"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="study"></i><i data-state="plan"></i><i data-state="sketch"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="scene"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="plan"></i><i data-state="study"></i><i data-state="scene"></i></span><b>12 / 70</b></button>
+    <div class="legend"><button data-state="study" aria-pressed="false"><i></i>新试做 <b>10</b></button><button data-state="sketch" aria-pressed="false"><i></i>篇内图解 <b>6</b></button><button data-state="scene" aria-pressed="false"><i></i>原有现场 <b>16</b></button><button data-state="plan" aria-pressed="false"><i></i>待制作 <b>127</b></button></div>
+    <small>选卷或点图例，下面只列相应篇目。再点一次取消。</small>
+  </section>
+ </div>
+ <details><summary>怎样计数，怎样继续做下去</summary>
+  <p>原有 21 场，按每步初次打开时所引原文计，直接涉及 16 篇。另有 6 篇带图解，合用四种玩法。新增的 10 篇分布在四卷，三项互不重复，共 32 篇。尚有 127 篇待制作。</p>
+  <p>159 篇都有时代背景、两段对读和通往现场的路，其中 31 篇跨篇对读。共用的时局图、相关现场和对读卡不计入直接互动。一场会引到几篇文章，同一篇也能从几场进去。</p>
+  <p>下面每篇各提一件事。标有“试做”的十篇已经可以操作。标有“构想”的内容是拟议中的做法，原有的现场和图解仍按原名另列。篇前对读供选材，不能代替史料核查。</p>
+  <ol>
+   <li>先把读者放进难处里。让一户人家少一头牛，让一个选民找不到投票的地方。看一看同一件事落到另一个人头上有什么不同。</li>
+   <li>可以合用账簿、年历、地图、会场、校样和录音等工具。账目用实数或标明的设数。图上没有根据的地界留白，拟写的人声须标明演绎。</li>
+   <li>把结果带回文章。靠哪一句得到这个判断，哪些还得翻编注，哪一项单凭本文不能断定，都给读者留条查证的路。</li>
+  </ol>
+ </details>
+ <section class="samples"><div><h2>先试十篇</h2><small>在原文内展开</small></div><div><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v1-08#read/v1-08/0">三百万元的分单</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v1-09#read/v1-09/0">两户人家都租田</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v2-02#read/v2-02/0">同在日本，分列两行</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v2-07#read/v2-07/0">一张旧债据</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v3-17#read/v3-17/0">两家换工</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v3-25#read/v3-25/0">谁来筹办国民大会</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-07#read/v4-07/0">铁路修通的头一班车</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-20#read/v4-20/0">教员发薪日</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-43#read/v4-43/0">消失的第四点</a><a class="" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-69#read/v4-69/0">两种援助总数</a></div></section>
+</header>
+<main>
+ <section id="lookup" tabindex="-1" aria-label="查找篇目">
+  <div class="lookup-top"><h2>逐篇翻看</h2><button id="clear" type="button">清除筛选</button></div>
+  <div class="filters">
+   <label>篇名、地点或做法<input id="q" type="search" placeholder="试试「铁路」「学校」或「工厂」"></label>
+   <label>分卷<select id="vol"><option value="">全四卷</option><option value="1">第一卷</option><option value="2">第二卷</option><option value="3">第三卷</option><option value="4">第四卷</option></select></label>
+   <label>现有内容<select id="state"><option value="">全部进度</option><option value="ready">可操作 · 32</option><option value="study">新试做 · 10</option><option value="sketch">篇内图解 · 6</option><option value="scene">原有现场 · 16</option><option value="plan">待制作 · 127</option></select></label>
+   <label>互动构想<select id="type"><option value="">全部做法</option><option value="账">算一笔账 · 14</option><option value="时">排年月 · 25</option><option value="图">对照地图 · 16</option><option value="席">换座位 · 17</option><option value="文">读两份文书 · 25</option><option value="证">查证据 · 17</option><option value="路">通路与运输 · 9</option><option value="声">听各方说 · 12</option><option value="制">照章办事 · 20</option><option value="景">走进现场 · 4</option></select></label>
+  </div>
+  <div class="count"><span role="status" aria-live="polite" id="count">159 / 159 篇</span><span>篇名通向原文。构想供审阅，带箭头的链接可以打开。</span></div>
+ </section>
+ <div id="works"><article id="v1-01" data-vol="1" data-type="席" data-state="scene" data-names="中国社会各阶级的分析 An Analysis of the Classes in Chinese Society 中国社会の各階級の分析 ">
+  <div class="place"><span>Ⅰ · 01</span><time>1925-12-1</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-01/0">中国社会各阶级的分析</a></h3>
+  <div class="leaf"><strong>构想　厂门口的两份联名书</strong><span>换座位</span></div>
+  <p>把反对外资压价和给本厂工人加薪的联名书先后递给厂主、工人。</p><p class="note">同一张桌子上的人会在第二张纸前分开。厂主所处的位置，随眼前争执的事而变。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-01/3">厂主的两难 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-01/6">工人的力量 §7</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/mill/2">进现场　两处枪声 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/mill/2">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/mill/2">日本語</a></div><small>2 步对读</small></div>
+ </article>
+<article id="v1-02" data-vol="1" data-type="景" data-state="scene" data-names="湖南农民运动考察报告 Report on an Investigation of the Peasant Movement in Hunan 湖南農民運動視察報告 ">
+  <div class="place"><span>Ⅰ · 02</span><time>1927-3</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-02/0">湖南农民运动考察报告</a></h3>
+  <div class="leaf"><strong>构想　轿里轿外</strong><span>走进现场</span></div>
+  <p>从轿中掀帘，换到轿杠下，再把砸轿和加薪放到同一张工账上。</p><p class="note">坐轿人有钱雇人，抬轿人指着这笔工钱吃饭。把两头的账摊开，再读报告里关于“过分”的争论。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-02/75">打轿与加薪 §76</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-02/14">过分的争论 §15</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/chair/0">进现场　换肩 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/chair/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/chair/0">日本語</a></div><small>31 步对读</small></div>
+ </article>
+<article id="v1-03" data-vol="1" data-type="图" data-state="scene" data-names="中国的红色政权为什么能够存在？ Why Can Red Political Power Exist in China? 中国の赤色政権はなぜ存続できるのか ">
+  <div class="place"><span>Ⅰ · 03</span><time>1928-10-5</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-03/0">中国的红色政权为什么能够存在？</a></h3>
+  <div class="leaf"><strong>构想　省界上的空隙</strong><span>对照地图</span></div>
+  <p>在湘赣两省交界处拨动时间，分看两省军队交战和合力攻山的局面。</p><p class="note">一条省界未动，两侧压力却变了。再翻八月失败的记载，找出仅凭地形看不出的原因。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-03/2">各派的军队 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-03/8">八月的失败 §9</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/border/1">进现场　山上山下 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/border/1">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/border/1">日本語</a></div><small>2 步对读</small></div>
+ </article>
+<article id="v1-04" data-vol="1" data-type="账" data-state="scene" data-names="井冈山的斗争 The Struggle in the Jinggang Mountains 井岡山の闘争 ">
+  <div class="place"><span>Ⅰ · 04</span><time>1928-11-25</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-04/0">井冈山的斗争</a></h3>
+  <div class="leaf"><strong>构想　五分钱的伙食</strong><span>算一笔账</span></div>
+  <p>把一日油盐柴菜写进军需簿，试着去山下小店买齐，再抽去一张通商路条。</p><p class="note">军需簿还有钱，店里却断了货。相邻一页写着做小买卖的人怎样过日子。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-04/19">队伍的伙食 §20</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-04/32">封锁下的买卖 §33</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/border/2">进现场　山上山下 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/border/2">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/border/2">日本語</a></div><small>1 步对读</small></div>
+ </article>
+<article id="v1-05" data-vol="1" data-type="制" data-state="plan" data-names="关于纠正党内的错误思想 On Correcting Mistaken Ideas in the Party 党内の誤った思想を正すことについて ">
+  <div class="place"><span>Ⅰ · 05</span><time>1929-12</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-05/0">关于纠正党内的错误思想</a></h3>
+  <div class="leaf"><strong>构想　部队开走的第二天</strong><span>照章办事</span></div>
+  <p>替驻村的队伍排好出发前一天的事情，分别留下或撤掉同村民接洽的工作。</p><p class="note">队伍一走，上一天交办的事有的有人接手，有的没人知道。对读决议对军事和地方工作的两处批评。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-05/4">部队进村 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-05/47">内部的批评 §48</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-05/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-05/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-05/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-06" data-vol="1" data-type="时" data-state="plan" data-names="星星之火，可以燎原 A Single Spark Can Start a Prairie Fire 小さな火花もやがて野原を焼きつくす ">
+  <div class="place"><span>Ⅰ · 06</span><time>1930-1-5</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-06/0">星星之火，可以燎原</a></h3>
+  <div class="leaf"><strong>构想　给一月来信的回信</strong><span>排年月</span></div>
+  <p>把“眼前的挫折”和“各地正在发生的事”分别钉上同一张年历，最后才揭开回信末段。</p><p class="note">来信和复信估计的时间长短不同。末段的比喻没有替革命高潮定下日子。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-06/0">来信的疑虑 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-06/17">“快要”的分量 §18</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-06/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-06/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-06/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-07" data-vol="1" data-type="证" data-state="scene" data-names="反对本本主义 Oppose Book Worship 書物崇拝に反対する ">
+  <div class="place"><span>Ⅰ · 07</span><time>1930-5</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-07/0">反对本本主义</a></h3>
+  <div class="leaf"><strong>构想　寻乌调查会的凳子</strong><span>查证据</span></div>
+  <p>从盐商、挑夫、买盐的农户等人中挑选到会者，请他们各讲这担盐的一段来路。</p><p class="note">每人只晓得一截。空下的席位在笔记上留下空白，须再问一个经手的人。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-07/7">下断语的时机 §8</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-07/46">请谁来谈 §47</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/practice/1">进现场　添两个字 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/practice/1">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/practice/1">日本語</a></div><small>1 步对读</small></div>
+ </article>
+<article id="v1-08" data-vol="1" data-type="账" data-state="study" data-names="必须注意经济工作 We Must Pay Attention to Economic Work 経済活動に注意を払わなければならない 三百万元的分单|Dividing three million yuan|三百万元の使い道">
+  <div class="place"><span>Ⅰ · 08</span><time>1933-8-12</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-08/0">必须注意经济工作</a></h3>
+  <div class="leaf"><strong>试做　三百万元的分单</strong><span>算一笔账</span></div>
+  <p>把三百万公债款分作六份，在前线经费和经济周转本钱之间挪动，再对读原文的分单。</p><p class="note">拨给运粮、运盐的钱也关乎供应。并排看自己预留的周转金和报告列出的数目。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-08/2">公债的分法 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-08/1">一担谷的两种价 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v1-08#read/v1-08/0">试一试　三百万元的分单 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v1-08#read/v1-08/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v1-08#read/v1-08/0">日本語</a></div><small>设例</small></div>
+ </article>
+<article id="v1-09" data-vol="1" data-type="证" data-state="study" data-names="怎样分析农村阶级 How to Analyse the Classes in the Countryside 農村の階級をどう分析するか 两户人家都租田|Two families, both tenants|どちらも小作の二家族">
+  <div class="place"><span>Ⅰ · 09</span><time>1933-10</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-09/0">怎样分析农村阶级</a></h3>
+  <div class="leaf"><strong>试做　两户人家都租田</strong><span>查证据</span></div>
+  <p>分别翻开两户的租约、雇工簿和全年进项。在材料未齐时，允许把案卷留待查明。</p><p class="note">两张租约所写的事一样。看甲家是不是年年靠长工的劳动取得一部分收入，再看乙家平日要不要出去卖工。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-09/7">富农一节 §8</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-09/9">中农一节 §10</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-09/12">中农同贫农的区别 §13</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v1-09#read/v1-09/0">试一试　两户人家都租田 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v1-09#read/v1-09/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v1-09#read/v1-09/0">日本語</a></div><small>设例</small></div>
+ </article>
+<article id="v1-10" data-vol="1" data-type="路" data-state="plan" data-names="我们的经济政策 Our Economic Policy われわれの経済政策 ">
+  <div class="place"><span>Ⅰ · 10</span><time>1934-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-10/0">我们的经济政策</a></h3>
+  <div class="leaf"><strong>构想　盐布进村的三条路</strong><span>通路与运输</span></div>
+  <p>在政府商店、合作社和私人铺户间连起盐布入村、土产出村的两趟买卖。</p><p class="note">一趟有进货，另一趟未必有销路。几个经手人的分工并列在原文旁边。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-10/5">公家办的买卖 §6</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-10/8">私人的买卖 §9</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-10/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-10/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-10/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-11" data-vol="1" data-type="制" data-state="plan" data-names="关心群众生活，注意工作方法 Care for the People’s Livelihood and Pay Attention to Methods of Work 大衆の生活に関心をもち、活動方法に注意を払おう ">
+  <div class="place"><span>Ⅰ · 11</span><time>1934-1-27</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-11/0">关心群众生活，注意工作方法</a></h3>
+  <div class="leaf"><strong>构想　汀州待办簿</strong><span>照章办事</span></div>
+  <p>在征集运输队、找柴、调米几件事之间安排办事员，再调来长冈和才溪的工作记录。</p><p class="note">动员名单背后有些人还在忙家里的柴米。三地分别怎样办，逐件对照报告。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-11/4">汀州的米和柴 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-11/5">两个乡的工作 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-11/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-11/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-11/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-12" data-vol="1" data-type="时" data-state="plan" data-names="论反对日本帝国主义的策略 On Tactics Against Japanese Imperialism 日本帝国主義に反対する戦術について ">
+  <div class="place"><span>Ⅰ · 12</span><time>1935-12-27</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-12/0">论反对日本帝国主义的策略</a></h3>
+  <div class="leaf"><strong>构想　十年后再找厂主</strong><span>排年月</span></div>
+  <p>把第一篇的厂主放回一九二五年，再把年历翻到华北危急的年月。</p><p class="note">抗日一事可有共同主张，厂内的劳资争执仍在。两篇话说得不同，条件写在年历上。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-12/10">一九三五年的估计 §11</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-01/3">《中国社会各阶级的分析》 十年前的估计 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-12/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-12/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-12/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-13" data-vol="1" data-type="图" data-state="plan" data-names="中国革命战争的战略问题 Problems of Strategy in China’s Revolutionary War 中国革命戦争の戦略問題 ">
+  <div class="place"><span>Ⅰ · 13</span><time>1936-12</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-13/0">中国革命战争的战略问题</a></h3>
+  <div class="leaf"><strong>构想　一张捷报的比例尺</strong><span>对照地图</span></div>
+  <p>只看一地胜负写下判断，再把地图退到整个战区，展开其余各地同时传来的消息。</p><p class="note">捷报里的胜仗没有变，凭它所能断定的事却有了限度。原文在这里分局部和全局。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-13/21">一仗的胜负 §22</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-13/22">全局的轻重 §23</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-13/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-13/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-13/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-14" data-vol="1" data-type="文" data-state="plan" data-names="关于蒋介石声明的声明 A Statement on Chiang Kai-shek’s Statement 蒋介石の声明に関する声明 ">
+  <div class="place"><span>Ⅰ · 14</span><time>1936-12-28</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-14/0">关于蒋介石声明的声明</a></h3>
+  <div class="leaf"><strong>构想　洛阳声明的空行</strong><span>读两份文书</span></div>
+  <p>把毛泽东转述的西安所谈事项一条条移到洛阳声明引文旁，相同的字句接线，空缺处留白。</p><p class="note">口头所谈、公开声明和作者的推断分作三栏。没有找到对应文字的地方不代拟。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-14/1">洛阳的声明 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-14/5">释放以后的事 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-14/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-14/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-14/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-15" data-vol="1" data-type="制" data-state="plan" data-names="中国共产党在抗日时期的任务 The Tasks of the Chinese Communist Party in the Period of Resistance to Japan 抗日戦争期における中国共産党の任務 ">
+  <div class="place"><span>Ⅰ · 15</span><time>1937-5-8</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-15/0">中国共产党在抗日时期的任务</a></h3>
+  <div class="leaf"><strong>构想　一份抗日主张怎样传开</strong><span>照章办事</span></div>
+  <p>从一张抗日传单出发，逐项放开集会、结社和发表意见的条件。</p><p class="note">能印发一张传单和能组织人一道办事，各需哪些条件，分列成两张清单。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-15/1">形势的变化 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-15/15">政治上的要求 §16</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-15/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-15/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-15/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-16" data-vol="1" data-type="声" data-state="plan" data-names="为争取千百万群众进入抗日民族统一战线而斗争 Win the Millions for the United National Front Against Japan 幾千万の大衆を抗日民族統一戦線に結集するために ">
+  <div class="place"><span>Ⅰ · 16</span><time>1937-5-8</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-16/0">为争取千百万群众进入抗日民族统一战线而斗争</a></h3>
+  <div class="leaf"><strong>构想　会场上留下的异议</strong><span>听各方说</span></div>
+  <p>先听主张少谈民主、多谈抗日的一方，再让报告人答复。把两方谈的阻碍各录一句。</p><p class="note">报告和结论在同一次会上先后出现。把争论还给现场，能看清答复针对谁的疑问。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-16/3">停战与巩固 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-16/7">会上的异议 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-16/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-16/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-16/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v1-17" data-vol="1" data-type="证" data-state="scene" data-names="实践论 On Practice 実践論 ">
+  <div class="place"><span>Ⅰ · 17</span><time>1937-7</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-17/0">实践论</a></h3>
+  <div class="leaf"><strong>构想　离开延安前的笔记</strong><span>查证据</span></div>
+  <p>按到达先后摊开见闻，把自己的记录分成亲见、听说、推断三栏。</p><p class="note">先前写下的概括，哪一项有了凭据，哪一项还得继续考察，可以回到两段原文核对。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-17/6">初到延安 §7</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-17/7">由印象到判断 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/practice/2">进现场　添两个字 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/practice/2">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/practice/2">日本語</a></div><small>1 步对读</small></div>
+ </article>
+<article id="v1-18" data-vol="1" data-type="时" data-state="plan" data-names="矛盾论 On Contradiction 矛盾論 ">
+  <div class="place"><span>Ⅰ · 18</span><time>1937-8</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v1-18/0">矛盾论</a></h3>
+  <div class="leaf"><strong>构想　两党之间的三张底片</strong><span>排年月</span></div>
+  <p>转动年轮，把第一次合作、内战、共同抗日三个时段套在同一幅关系图上。</p><p class="note">合作与冲突的线可以同时存在。换一个时段，占主要位置的矛盾随局势而变。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-18/47">两党关系的变化 §48</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-18/59">主要矛盾 §60</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v1-18/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v1-18/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v1-18/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-01" data-vol="2" data-type="账" data-state="plan" data-names="反对日本进攻的方针、办法和前途 Policies, Measures and Prospects for Resisting Japan’s Invasion 日本の進攻に抵抗する方針、方策と前途 ">
+  <div class="place"><span>Ⅱ · 01</span><time>1937-7-23</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-01/0">反对日本进攻的方针、办法和前途</a></h3>
+  <div class="leaf"><strong>构想　动员令下的一家人</strong><span>算一笔账</span></div>
+  <p>给织工、租田户、借粮人分发同一张动员令，再把改良生活一节铺在工账、租帖和借据上。</p><p class="note">同一句动员令落在三本账上，牵动三种生计。沿着各家的欠项翻到原文列的办法。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-01/23">爱国运动 §24</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-01/26">过日子的费用 §27</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-01/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-01/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-01/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-02" data-vol="2" data-type="席" data-state="study" data-names="为动员一切力量争取抗战胜利而斗争 Mobilise All Forces for Victory in the War of Resistance すべての力を動員して抗戦の勝利をかちとろう 同在日本，分列两行|Two entries for Japan|同じ日本が二行に分かれる">
+  <div class="place"><span>Ⅱ · 02</span><time>1937-8-25</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-02/0">为动员一切力量争取抗战胜利而斗争</a></h3>
+  <div class="leaf"><strong>试做　同在日本，分列两行</strong><span>换座位</span></div>
+  <p>把一份抗日外交纲领先按国别分栏，再依它所反对的和所希望联合的对象重排。</p><p class="note">日本的侵略行径和日本国内的工农在文中分列两行。朝鲜工农也写在这一条。纲领的主张同已结成的同盟有别。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-02/33">纲领反对什么 §34</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-02/34">主张联合谁 §35</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v2-02#read/v2-02/0">试一试　同在日本，分列两行 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v2-02#read/v2-02/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v2-02#read/v2-02/0">日本語</a></div><small>据本文</small></div>
+ </article>
+<article id="v2-03" data-vol="2" data-type="景" data-state="plan" data-names="反对自由主义 Combat Liberalism 自由主義に反対する ">
+  <div class="place"><span>Ⅱ · 03</span><time>1937-9-7</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-03/0">反对自由主义</a></h3>
+  <div class="leaf"><strong>构想　散会以后</strong><span>走进现场</span></div>
+  <p>让一条批评分别出现在会场上、熟人耳边，或从头到尾留在心里。回看受影响的人听到了什么。</p><p class="note">同一个人知道了事情，当事人却可能一无所知。把信息走过的路放回文中列的十一种表现。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-03/3">熟人之间 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-03/10">群众受损时 §11</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-03/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-03/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-03/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-04" data-vol="2" data-type="文" data-state="plan" data-names="国共合作成立后的迫切任务 Urgent Tasks Following Cooperation Between the Kuomintang and the Communist Party 国共合作成立後の差し迫った任務 ">
+  <div class="place"><span>Ⅱ · 04</span><time>1937-9-29</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-04/0">国共合作成立后的迫切任务</a></h3>
+  <div class="leaf"><strong>构想　合作消息见报以后</strong><span>读两份文书</span></div>
+  <p>把报纸上已公布的消息贴到左栏，再把尚待公布的纲领、尚待参加的团体贴到右栏。</p><p class="note">报纸上的“已经”和文章里的“还要”有了各自的日期。承认合作同落实合作隔着几件具体的事。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-04/6">参加的人 §7</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-04/7">共同的纲领 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-04/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-04/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-04/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-05" data-vol="2" data-type="证" data-state="scene" data-names="和英国记者贝特兰的谈话 Interview with the British Journalist James Bertram イギリス人記者ベルトラムとの談話 ">
+  <div class="place"><span>Ⅱ · 05</span><time>1937-10-25</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-05/0">和英国记者贝特兰的谈话</a></h3>
+  <div class="leaf"><strong>构想　记者笔记里的“例如”</strong><span>查证据</span></div>
+  <p>把贝特兰的一句话交给排字工，分别保留、删去“例如”二字，比较两种铅印稿。</p><p class="note">一个假定会被排成一条确有其事的消息。追问那名士兵的下落，采访记录答不出来。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-05/24">记者的假设 §25</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-05/25">答话人的判断 §26</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/interview/1">进现场　采访簿 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/interview/1">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/interview/1">日本語</a></div><small>3 步对读</small></div>
+ </article>
+<article id="v2-06" data-vol="2" data-type="图" data-state="plan" data-names="上海太原失陷以后抗日战争的形势和任务 The Situation and Tasks After the Fall of Shanghai and Taiyuan 上海・太原陥落後の抗日戦争の情勢と任務 ">
+  <div class="place"><span>Ⅱ · 06</span><time>1937-11-12</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-06/0">上海太原失陷以后抗日战争的形势和任务</a></h3>
+  <div class="leaf"><strong>构想　上海和太原失守以后</strong><span>对照地图</span></div>
+  <p>按电讯日期依次标出两城，再从军队的战线换到城乡居民参加抗战的图层。</p><p class="note">战报记下失守的地方。文章提出的动员办法牵涉更大的区域，图上以虚线区分主张和已发生的事。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-06/2">片面抗战 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-06/27">全面抗战 §28</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-06/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-06/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-06/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-07" data-vol="2" data-type="制" data-state="study" data-names="陕甘宁边区政府、第八路军后方留守处布告 Proclamation of the Shaanxi–Gansu–Ningxia Border Region Government and the Rear Administration of the Eighth Route Army 陝甘寧辺区政府・八路軍後方留守処の布告 一张旧债据|An old promissory note|古い借用証書">
+  <div class="place"><span>Ⅱ · 07</span><time>1938-5-15</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-07/0">陕甘宁边区政府、第八路军后方留守处布告</a></h3>
+  <div class="leaf"><strong>试做　一张旧债据</strong><span>照章办事</span></div>
+  <p>翻出一张旧债据，查地点、时间和先前是否已经废债的记录，再读一九三八年布告的第一条。</p><p class="note">已经废除的旧债受哪一条保护，和一笔未经查实的借款能不能再讨，是两桩事。材料欠缺，账上留下待查印。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-07/1">布告第一条 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-07/9">编注〔2〕 §10</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v2-07#read/v2-07/0">试一试　一张旧债据 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v2-07#read/v2-07/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v2-07#read/v2-07/0">日本語</a></div><small>设例</small></div>
+ </article>
+<article id="v2-08" data-vol="2" data-type="图" data-state="plan" data-names="抗日游击战争的战略问题 Problems of Strategy in Guerrilla War Against Japan 抗日遊撃戦争の戦略問題 ">
+  <div class="place"><span>Ⅱ · 08</span><time>1938-5</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-08/0">抗日游击战争的战略问题</a></h3>
+  <div class="leaf"><strong>构想　队伍开走的那一天</strong><span>对照地图</span></div>
+  <p>挪去村口的部队符号，再看地方组织和日常办事的记录。允许一处村庄暂不着色。</p><p class="note">驻过军的地方，未必能据此划入根据地。用游击区和根据地的两段话查验着色依据。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-08/54">游击区 §55</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-08/57">未能立足的地方 §58</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-08/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-08/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-08/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-09" data-vol="2" data-type="时" data-state="scene" data-names="论持久战 On Protracted War 持久戦論 ">
+  <div class="place"><span>Ⅱ · 09</span><time>1938-5</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-09/0">论持久战</a></h3>
+  <div class="leaf"><strong>构想　五月里收到的两封电报</strong><span>排年月</span></div>
+  <p>先拆台儿庄捷报，再拆徐州失守的电报。分别写下对战争长短的估计。</p><p class="note">把两次估计留在五月的日历上。讲演的三阶段另画成虚线，可随时收起后来的战史。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-09/4">台儿庄以后 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-09/62">三个阶段的预计 §63</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/war/0">进现场　两封急电 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/war/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/war/0">日本語</a></div><small>3 步对读</small></div>
+ </article>
+<article id="v2-10" data-vol="2" data-type="席" data-state="plan" data-names="中国共产党在民族战争中的地位 The Role of the Chinese Communist Party in the National War 民族戦争における中国共産党の地位 ">
+  <div class="place"><span>Ⅱ · 10</span><time>1938-10-14</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-10/0">中国共产党在民族战争中的地位</a></h3>
+  <div class="leaf"><strong>构想　同一个词，两国的责任</strong><span>换座位</span></div>
+  <p>把“国际主义”放在中日两栏之间，分别翻开中国抗战和日本国内反战的文字。</p><p class="note">两边面前的政府和军队不同。对照纲领里写到日本工农的地方，读出两种责任的来由。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-10/2">各国的爱国主义 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-02/34">《为动员一切力量争取抗战胜利而斗争》 一年前的纲领 §35</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-10/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-10/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-10/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-11" data-vol="2" data-type="制" data-state="plan" data-names="统一战线中的独立自主问题 Independence and Initiative Within the United Front 統一戦線における独立自主の問題 ">
+  <div class="place"><span>Ⅱ · 11</span><time>1938-11</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-11/0">统一战线中的独立自主问题</a></h3>
+  <div class="leaf"><strong>构想　一纸公文的去处</strong><span>照章办事</span></div>
+  <p>替一项共同商定的事和一项各党内部的事分别跑一遍收文手续。</p><p class="note">要不要送交另一方批准，办文簿上差出一道手续。再对读作者谈合作范围的两处文字。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-11/1">互助互让 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-11/5">谁来批准 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-11/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-11/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-11/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-12" data-vol="2" data-type="图" data-state="plan" data-names="战争和战略问题 Problems of War and Strategy 戦争と戦略の問題 ">
+  <div class="place"><span>Ⅱ · 12</span><time>1938-11-6</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-12/0">战争和战略问题</a></h3>
+  <div class="leaf"><strong>构想　同省的两块地盘</strong><span>对照地图</span></div>
+  <p>收起现代省界的整块底色，逐一放回北伐前的军队、地方政权和交叠区域。</p><p class="note">同一省名之下有不同的实际支配者。文章所谈的是当时的政治条件，图上保留分界不明的地方。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-12/3">中国的情形 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-12/17">各有军队 §18</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-12/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-12/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-12/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-13" data-vol="2" data-type="声" data-state="plan" data-names="五四运动 The May Fourth Movement 五四運動 ">
+  <div class="place"><span>Ⅱ · 13</span><time>1939-5-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-13/0">五四运动</a></h3>
+  <div class="leaf"><strong>构想　谁先上街，谁接着来</strong><span>听各方说</span></div>
+  <p>先把镜头放在北京学生，再逐项添上文章提到的各方。给“发起”和“根本力量”分设两行字幕。</p><p class="note">同一队伍出现在不同栏，意思并不相同。第二行是作者二十年后的判断。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-13/3">先起来的人 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-13/2">运动的力量 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-13/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-13/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-13/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-14" data-vol="2" data-type="路" data-state="plan" data-names="青年运动的方向 The Direction of the Youth Movement 青年運動の方向 ">
+  <div class="place"><span>Ⅱ · 14</span><time>1939-5-4</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-14/0">青年运动的方向</a></h3>
+  <div class="leaf"><strong>构想　纪念会散场</strong><span>通路与运输</span></div>
+  <p>给一名设想中的青年排一周行程，从学校、会场走到工厂和乡村，沿途记下同谁一道办了事。</p><p class="note">到过的地方和实际结成的联系各记一笔。拿行程簿去读讲话衡量青年工作的那句话。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-14/4">五四的青年 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-14/6">延安的青年 §7</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-14/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-14/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-14/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-15" data-vol="2" data-type="文" data-state="plan" data-names="反对投降活动 Oppose Activities Aimed at Capitulation 投降活動に反対する ">
+  <div class="place"><span>Ⅱ · 15</span><time>1939-6-30</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-15/0">反对投降活动</a></h3>
+  <div class="leaf"><strong>构想　两个“和”字</strong><span>读两份文书</span></div>
+  <p>先遮去两段文字的年份和谈判双方，只看“和”与“战”。再把双方姓名和年月排回版面。</p><p class="note">一九三九年谈对日投降，一九四五年谈避免内战。两个字相同，谈判桌的两头已经换了人。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-15/2">一九三九年的和谈之议 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-06/1">《关于重庆谈判》 一九四五年的和平协定 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-15/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-15/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-15/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-16" data-vol="2" data-type="证" data-state="plan" data-names="必须制裁反动派 Reactionaries Must Be Punished 反動派を制裁しなければならない ">
+  <div class="place"><span>Ⅱ · 16</span><time>1939-8-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-16/0">必须制裁反动派</a></h3>
+  <div class="leaf"><strong>构想　平江案卷缺的几页</strong><span>查证据</span></div>
+  <p>在六月十二日和八月一日之间，分别夹入遇难者、命令、调查和处理四栏材料。</p><p class="note">讲演中写明的经过、指控和仍在追问的事各归一栏。没有答复的格子保持空白。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-16/0">平江的死者 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-16/2">追究责任 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-16/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-16/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-16/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-17" data-vol="2" data-type="时" data-state="plan" data-names="关于国际新形势对新华日报记者的谈话 Interview with a New China Daily Reporter on the New International Situation 新しい国際情勢について『新華日報』記者と語る ">
+  <div class="place"><span>Ⅱ · 17</span><time>1939-9-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-17/0">关于国际新形势对新华日报记者的谈话</a></h3>
+  <div class="leaf"><strong>构想　记者截稿以前</strong><span>排年月</span></div>
+  <p>以谈话日期为界，依次放进欧洲协定、对日本形势的估计和中国抗战的条件。</p><p class="note">一份已签的协定、两条尚待检验的条件，在版面上各有标记。可以逐条回看答话。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-17/1">欧洲的协定 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-17/13">中国的战局 §14</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-17/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-17/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-17/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-18" data-vol="2" data-type="制" data-state="plan" data-names="和中央社、扫荡报、新民报三记者的谈话 Interview with Three Correspondents from the Central News Agency, Saodang Bao and Xinmin Bao 中央通信社・『掃蕩報』・『新民報』の三記者との談話 ">
+  <div class="place"><span>Ⅱ · 18</span><time>1939-9-16</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-18/0">和中央社、扫荡报、新民报三记者的谈话</a></h3>
+  <div class="leaf"><strong>构想　撤销一个机关以后</strong><span>照章办事</span></div>
+  <p>暂时取下边区政府的印章，重读记者的问题，把布告所列的具体事务分送原来的经办处。</p><p class="note">失去收件处的事项留下未投递标记。再打开答话，看当时关于统一的争议。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-18/19">记者谈统一 §20</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-18/20">边区的存废 §21</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-18/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-18/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-18/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-19" data-vol="2" data-type="证" data-state="plan" data-names="苏联利益和人类利益的一致 The Identity of Interests Between the Soviet Union and All Humanity ソ連の利益と全人類の利益の一致 ">
+  <div class="place"><span>Ⅱ · 19</span><time>1939-9-28</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-19/0">苏联利益和人类利益的一致</a></h3>
+  <div class="leaf"><strong>构想　波兰来电和中国报纸</strong><span>查证据</span></div>
+  <p>把文中的事件陈述、作者为苏联所作的辩护和对中国抗战的估计放进三只文夹。</p><p class="note">同一事件引出的判断不只一个。原文没有提供独立佐证的地方保留待查标记。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-19/3">怎样谈波兰 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-19/4">从中国看协定 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-19/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-19/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-19/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-20" data-vol="2" data-type="文" data-state="plan" data-names="《共产党人》发刊词 Introducing The Communist 『共産党人』創刊の辞 ">
+  <div class="place"><span>Ⅱ · 20</span><time>1939-10-4</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-20/0">《共产党人》发刊词</a></h3>
+  <div class="leaf"><strong>构想　一本给党内人看的刊物</strong><span>读两份文书</span></div>
+  <p>给创刊号排目录，分别夹入新党员的来信和老组织的工作问题。</p><p class="note">两类读者所缺的材料不一样。排完再摊开发刊词，核对作者交给刊物的几件事。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-20/2">办刊的宗旨 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-20/5">新党员和老党员 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-20/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-20/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-20/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-21" data-vol="2" data-type="图" data-state="plan" data-names="目前形势和党的任务 The Present Situation and the Party’s Tasks 当面の情勢と党の任務 ">
+  <div class="place"><span>Ⅱ · 21</span><time>1939-10-10</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-21/0">目前形势和党的任务</a></h3>
+  <div class="leaf"><strong>构想　战线以外的另一层</strong><span>对照地图</span></div>
+  <p>把一九三九年的军事占领范围铺在底下，再打开文章所说的政治分化一层。</p><p class="note">占领区与未占领区都出现了活动。地点用实点，作者对此后行动的估计用空心标记。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-21/2">占领区 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-21/3">中国后方 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-21/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-21/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-21/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-22" data-vol="2" data-type="席" data-state="plan" data-names="大量吸收知识分子 Recruit Large Numbers of Intellectuals 知識人を大いに受け入れよう ">
+  <div class="place"><span>Ⅱ · 22</span><time>1939-12-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-22/0">大量吸收知识分子</a></h3>
+  <div class="leaf"><strong>构想　报到处的三扇门</strong><span>换座位</span></div>
+  <p>替一位来报名的青年分别递交履历给军队、学校、地方组织，查看各处空缺。</p><p class="note">同样的来历，有的地方要教员，有的地方要办事员。被拒收时，把未补的空缺留在原处。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-22/1">不肯招收的缘故 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-22/2">各处要用的人 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-22/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-22/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-22/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-23" data-vol="2" data-type="路" data-state="scene" data-names="中国革命和中国共产党 The Chinese Revolution and the Chinese Communist Party 中国革命と中国共産党 ">
+  <div class="place"><span>Ⅱ · 23</span><time>1939-12</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-23/0">中国革命和中国共产党</a></h3>
+  <div class="leaf"><strong>构想　一担谷和一条租界线</strong><span>通路与运输</span></div>
+  <p>沿商路把一担谷从内地送到口岸，再沿街走过租界边界，翻看不同机构的管辖标记。</p><p class="note">经济上的牵连能越过边界。街上出事时，管事的机关却可能只隔一条马路就换了。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-23/34">口岸通到乡村 §35</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-23/38">九一八以后的占领 §39</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/mill/1">进现场　两处枪声 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/mill/1">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/mill/1">日本語</a></div><small>3 步对读</small></div>
+ </article>
+<article id="v2-24" data-vol="2" data-type="文" data-state="plan" data-names="斯大林是中国人民的朋友 Stalin Is a Friend of the Chinese People スターリンは中国人民の友人である ">
+  <div class="place"><span>Ⅱ · 24</span><time>1939-12-20</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-24/0">斯大林是中国人民的朋友</a></h3>
+  <div class="leaf"><strong>构想　祝词里的尺子</strong><span>读两份文书</span></div>
+  <p>将一篇祝寿文字中的称颂、列举的援助和判定朋友的理由分别着色，再合回原版。</p><p class="note">文体说明为何有这些称呼。哪些理由可以据此继续查核，留在页边的索引里。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-24/4">声称的友谊 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-24/5">作者指的朋友 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-24/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-24/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-24/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-25" data-vol="2" data-type="声" data-state="plan" data-names="纪念白求恩 In Memory of Norman Bethune ベチューンをしのぶ ">
+  <div class="place"><span>Ⅱ · 25</span><time>1939-12-21</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-25/0">纪念白求恩</a></h3>
+  <div class="leaf"><strong>构想　见过一面，写过几封信</strong><span>听各方说</span></div>
+  <p>把医术、待人接物和最后一次惦念各归到原文相应的段落，依次打开见面、通信的记录。</p><p class="note">个人接触、旁人反映和作者的评价分作几层。原文没写下来的信件内容，也不替他们补写。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-25/2">医生的本领 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-25/3">一面和几封信 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-25/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-25/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-25/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-26" data-vol="2" data-type="制" data-state="plan" data-names="新民主主义论 On New Democracy 新民主主義論 ">
+  <div class="place"><span>Ⅱ · 26</span><time>1940-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-26/0">新民主主义论</a></h3>
+  <div class="leaf"><strong>构想　共和国的三张凭据</strong><span>照章办事</span></div>
+  <p>给银行、铁路和一户农家分派经营与所有权凭据，逐一揭开原文拟定的办法。</p><p class="note">由谁经营、归谁所有，答案不必相同。桌角保留一九四〇年的日期，标明这是当时的主张。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-26/62">银行和铁路 §63</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-26/63">农家的田地 §64</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-26/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-26/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-26/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-27" data-vol="2" data-type="时" data-state="plan" data-names="克服投降危险，力争时局好转 Overcome the Danger of Capitulation and Strive for a Turn for the Better 投降の危険を克服し、時局の好転をめざそう ">
+  <div class="place"><span>Ⅱ · 27</span><time>1940-1-28</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-27/0">克服投降危险，力争时局好转</a></h3>
+  <div class="leaf"><strong>构想　二月一日开会以前</strong><span>排年月</span></div>
+  <p>从一月二十八日的内部通知上剪出待办事项，到开会那天逐项寻找讲话中的对应内容。</p><p class="note">先有通知，后有面向会场的讲话。发给各地的安排和公开宣布的意思分列两行。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-27/2">一月的通知 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-28/0">《团结一切抗日力量，反对反共顽固派》 二月的大会 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-27/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-27/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-27/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-28" data-vol="2" data-type="席" data-state="plan" data-names="团结一切抗日力量，反对反共顽固派 Unite All Anti-Japanese Forces and Oppose the Anti-Communist Diehards すべての抗日勢力を団結させ、反共頑迷派に反対しよう ">
+  <div class="place"><span>Ⅱ · 28</span><time>1940-2-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-28/0">团结一切抗日力量，反对反共顽固派</a></h3>
+  <div class="leaf"><strong>构想　会场和收报处</strong><span>换座位</span></div>
+  <p>在大会上排出反对的对象、可以联合的人和电报的收件人。允许一人或一党在几栏出现。</p><p class="note">批评一党的行为，同争取其中仍在抗日的人，可以发生在同一天。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-28/4">台上的政策 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-29/0">《向国民党的十点要求》 会上发的电报 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-28/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-28/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-28/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-29" data-vol="2" data-type="文" data-state="plan" data-names="向国民党的十点要求 Ten Demands on the Kuomintang 国民党に対する十項目の要求 ">
+  <div class="place"><span>Ⅱ · 29</span><time>1940-2-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-29/0">向国民党的十点要求</a></h3>
+  <div class="leaf"><strong>构想　十条电文的收报簿</strong><span>读两份文书</span></div>
+  <p>拆开十条要求，把被拘青年的事和衣食药品的事送到相应的办事桌。</p><p class="note">把指控、要求、待核实的经过分栏。电报送达一处，所涉及的具体事务却分属几处。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-29/5">保护青年 §6</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-29/6">前线的衣食 §7</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-29/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-29/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-29/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-30" data-vol="2" data-type="声" data-state="plan" data-names="《中国工人》发刊词 Introducing The Chinese Worker 『中国工人』創刊の辞 ">
+  <div class="place"><span>Ⅱ · 30</span><time>1940-2-7</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-30/0">《中国工人》发刊词</a></h3>
+  <div class="leaf"><strong>构想　工厂的读报人</strong><span>听各方说</span></div>
+  <p>把一段排好的发刊词递给工人试读，标出拗口处，写一张退回报馆的意见条。</p><p class="note">报纸从报馆走到车间，意见条又回到排字桌。原句和试改稿始终可以对看。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-30/4">办报人的文章 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-30/5">看报人的来信 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-30/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-30/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-30/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-31" data-vol="2" data-type="文" data-state="plan" data-names="必须强调团结和进步 We Must Emphasise Unity and Progress 団結と進歩を強調しなければならない ">
+  <div class="place"><span>Ⅱ · 31</span><time>1940-2-7</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-31/0">必须强调团结和进步</a></h3>
+  <div class="leaf"><strong>构想　三个词写在一起</strong><span>读两份文书</span></div>
+  <p>把抗战、团结、进步三条题签压在两篇文字上，依次圈出各自要求本方做到的事。</p><p class="note">相同的题签下有不同的约束。翻到七月，可以核对又多写明了哪些事项。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-31/0">二月的警告 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-36/1">《团结到底》 七月的重申 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-31/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-31/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-31/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-32" data-vol="2" data-type="路" data-state="plan" data-names="新民主主义的宪政 New Democratic Constitutional Government 新民主主義の憲政 ">
+  <div class="place"><span>Ⅱ · 32</span><time>1940-2-20</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-32/0">新民主主义的宪政</a></h3>
+  <div class="leaf"><strong>构想　延安会场外的收件人</strong><span>通路与运输</span></div>
+  <p>把发电、开会、写文章分别接到能接触的人群，逐步把消息送出原会场。</p><p class="note">一份章程能写进许多主张，真正到达何处还受传递途径限制。线路止在材料可见的地方。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-32/0">延安开会 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-32/7">会场以外 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-32/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-32/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-32/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-33" data-vol="2" data-type="席" data-state="sketch" data-names="抗日根据地的政权问题 Political Power in the Anti-Japanese Base Areas 抗日根拠地の政権問題 九席议夜学|Nine seats, one night school|九つの席と夜学">
+  <div class="place"><span>Ⅱ · 33</span><time>1940-3-6</time><span class="badge">篇内图解</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-33/0">抗日根据地的政权问题</a></h3>
+  <div class="leaf"><strong>构想　三席能办夜学么</strong><span>换座位</span></div>
+  <p>在九席议事桌上摆好三类席位，换几位旁听者的意见，再将提议付议。</p><p class="note">三名党员没有过半。席位比例有原文依据，赞成票的组合和议题是设例。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-33/3">三种人的席位 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-33/4">少数与领导权 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v2-33#read/v2-33/0">看图解　九席议夜学 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v2-33#read/v2-33/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v2-33#read/v2-33/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-34" data-vol="2" data-type="席" data-state="plan" data-names="目前抗日统一战线中的策略问题 Current Problems of Tactics in the Anti-Japanese United Front 当面の抗日統一戦線における戦術問題 ">
+  <div class="place"><span>Ⅱ · 34</span><time>1940-3-11</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-34/0">目前抗日统一战线中的策略问题</a></h3>
+  <div class="leaf"><strong>构想　“中间”的三个位置</strong><span>换座位</span></div>
+  <p>给厂主、地方绅士和地方实力派各放一份关心的事务，切换局势再看各人的顾虑。</p><p class="note">共用一个称谓，却各有不同的利害。原文给出的是政治判断，不替具体个人作决定。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-34/4">中间的三部分人 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-34/5">争取他们的条件 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-34/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-34/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-34/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-35" data-vol="2" data-type="图" data-state="plan" data-names="放手发展抗日力量，抵抗反共顽固派的进攻 Boldly Expand the Anti-Japanese Forces and Resist Attacks by the Anti-Communist Diehards 抗日勢力を大胆に拡大し、反共頑迷派の攻撃に抵抗しよう ">
+  <div class="place"><span>Ⅱ · 35</span><time>1940-5-4</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-35/0">放手发展抗日力量，抵抗反共顽固派的进攻</a></h3>
+  <div class="leaf"><strong>构想　同一份指示的两个去处</strong><span>对照地图</span></div>
+  <p>先分别读开头和第六条，再给两处话补回地点，将指示投到地图上相应的区域。</p><p class="note">“放手”和“谨慎”落到了不同地方。脱去地名时显得相冲的话，放回地方才读得通。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-35/0">敌后与战区 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-35/5">国民党统治区 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-35/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-35/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-35/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-36" data-vol="2" data-type="制" data-state="plan" data-names="团结到底 Unity to the End 最後まで団結しよう ">
+  <div class="place"><span>Ⅱ · 36</span><time>1940-7-5</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-36/0">团结到底</a></h3>
+  <div class="leaf"><strong>构想　合作的两道界线</strong><span>照章办事</span></div>
+  <p>把政权里的席位表和另一党的军队名册分置桌上，各自试办一件增员的事。</p><p class="note">一处要看比例，一处要看组织归属。两条约束由哪个方面作出，可在原段查明。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-36/2">政权里的名额 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-36/3">友军中的组织 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-36/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-36/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-36/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-37" data-vol="2" data-type="时" data-state="plan" data-names="论政策 On Policy 政策について ">
+  <div class="place"><span>Ⅱ · 37</span><time>1940-12-25</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-37/0">论政策</a></h3>
+  <div class="leaf"><strong>构想　同一张田契过了八年</strong><span>排年月</span></div>
+  <p>将田契从抗日根据地一栏移到一九四八年新区一栏，逐次查地权、租额、债息的规定。</p><p class="note">一次仍交租交息，一次议到分地。地区和年份同时变动，不能只换掉日历。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-37/17">抗战时的租息 §18</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-28/3">《在不同地区实施土地法的不同策略》 后来分田的办法 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-37/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-37/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-37/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-38" data-vol="2" data-type="文" data-state="plan" data-names="为皖南事变发表的命令和谈话 Order and Statement on the Southern Anhui Incident 皖南事件に関する命令と談話 ">
+  <div class="place"><span>Ⅱ · 38</span><time>1941-1-20</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-38/0">为皖南事变发表的命令和谈话</a></h3>
+  <div class="leaf"><strong>构想　同一天的两种公文</strong><span>读两份文书</span></div>
+  <p>把一月二十日的命令和谈话按收件人分开，再按人名合查两件文书。</p><p class="note">部队从命令知道接下来的负责人。外界从谈话读到一方对事变的解释。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-38/1">重建的命令 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-38/3">对记者的谈话 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-38/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-38/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-38/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-39" data-vol="2" data-type="时" data-state="plan" data-names="打退第二次反共高潮后的时局 The Situation After Repulsing the Second Anti-Communist Onslaught 第二次反共高潮を撃退した後の時局 ">
+  <div class="place"><span>Ⅱ · 39</span><time>1941-3-18</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-39/0">打退第二次反共高潮后的时局</a></h3>
+  <div class="leaf"><strong>构想　一张迟到的请柬</strong><span>排年月</span></div>
+  <p>照文件所列先后排好会议和电报，在每个日期停下，只读当天已经到手的消息。</p><p class="note">是否赴会所传出的政治意思随前后交涉而变。查看总结时，可对照事后补入的判断。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-39/0">事件的起讫 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-39/2">中共的应对 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-39/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-39/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-39/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v2-40" data-vol="2" data-type="制" data-state="plan" data-names="关于打退第二次反共高潮的总结 A Review of the Repulse of the Second Anti-Communist Onslaught 第二次反共高潮撃退の総括 ">
+  <div class="place"><span>Ⅱ · 40</span><time>1941-5-8</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v2-40/0">关于打退第二次反共高潮的总结</a></h3>
+  <div class="leaf"><strong>构想　一项政策下到地方</strong><span>照章办事</span></div>
+  <p>给县里送来两份条件不同的乡绅情况单，轮流按笼统称谓和文件列的区别处理。</p><p class="note">案卷上原来相同的一栏分开了。党内总结所纠正的偏差落到具体办事手续上。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-40/4">怎样看地方绅士 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-40/8">怎样看根据地 §9</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v2-40/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v2-40/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v2-40/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-01" data-vol="3" data-type="证" data-state="plan" data-names="《农村调查》的序言和跋 Preface and Postscript to Rural Surveys 『農村調査』の序文とあとがき ">
+  <div class="place"><span>Ⅲ · 01</span><time>1941-3/4</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-01/0">《农村调查》的序言和跋</a></h3>
+  <div class="leaf"><strong>构想　散失的调查册</strong><span>查证据</span></div>
+  <p>照序跋把调查记录排上书架，另把遗失的记录和十年后的回忆分开。</p><p class="note">几册书的位置是空的。哪些调查办法还记得很清楚，回头可同早年的方法一项项核对。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-01/4">留下的调查 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-07/46">《反对本本主义》 当年怎样开会 §47</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-01/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-01/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-01/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-02" data-vol="3" data-type="证" data-state="plan" data-names="改造我们的学习 Reform Our Study われわれの学習を改造しよう ">
+  <div class="place"><span>Ⅲ · 02</span><time>1941-5-19</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-02/0">改造我们的学习</a></h3>
+  <div class="leaf"><strong>构想　填一张本县调查表</strong><span>查证据</span></div>
+  <p>从一位熟读典籍的干部的书箱里抽材料，试填本地物产和人家的情况。缺项留待访查。</p><p class="note">能背出典故，表格仍有空白。把手头的事实、想查的关系和调查办法分开，读“实事求是”的拆解。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-02/6">言必称希腊 §7</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-02/23">实事求是 §24</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-02/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-02/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-02/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-03" data-vol="3" data-type="证" data-state="plan" data-names="揭破远东慕尼黑的阴谋 Expose the Plot for a Munich in the Far East 極東のミュンヘンをもくろむ陰謀を暴露せよ ">
+  <div class="place"><span>Ⅲ · 03</span><time>1941-5-25</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-03/0">揭破远东慕尼黑的阴谋</a></h3>
+  <div class="leaf"><strong>构想　从慕尼黑到远东的比方</strong><span>查证据</span></div>
+  <p>把文中提到的交涉、慕尼黑的旧事和对未来的警告依次编入卷宗。</p><p class="note">类比不能充当协定文本。把一项推断标为“已签约”时，卷宗里找不到相应的签字页。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-03/0">日美关系的猜测 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-03/2">战场上的消息 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-03/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-03/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-03/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-04" data-vol="3" data-type="时" data-state="plan" data-names="关于反法西斯的国际统一战线 On the International United Front Against Fascism 反ファシズム国際統一戦線について ">
+  <div class="place"><span>Ⅲ · 04</span><time>1941-6-23</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-04/0">关于反法西斯的国际统一战线</a></h3>
+  <div class="leaf"><strong>构想　六月二十二日的消息</strong><span>排年月</span></div>
+  <p>在五月和六月两份文件之间插进德国进攻苏联的电报，再看英、美两栏。</p><p class="note">一份文件担心妥协，后一份指示谈联合。两种态度各针对哪些行动，可回到各自日期查阅。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-04/0">六月二十二日 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-04/5">对英美的态度 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-04/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-04/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-04/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-05" data-vol="3" data-type="席" data-state="sketch" data-names="在陕甘宁边区参议会的演说 Speech at the Shaanxi–Gansu–Ningxia Border Region Assembly 陝甘寧辺区参議会での演説 九席议夜学|Nine seats, one night school|九つの席と夜学">
+  <div class="place"><span>Ⅲ · 05</span><time>1941-11-6</time><span class="badge">篇内图解</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-05/0">在陕甘宁边区参议会的演说</a></h3>
+  <div class="leaf"><strong>构想　一张议案改几回</strong><span>换座位</span></div>
+  <p>坐进边区参议会的九席设例，先按三三制排座，再试让不同席位支持夜学提案。</p><p class="note">席位不动，愿意一起办学的人有多有少。按比例到会和听取不同的意见各是一步，提案的表决是设例。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-05/2">开会时的批评 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v2-33/3">《抗日根据地的政权问题》 原定的席位 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v3-05#read/v3-05/0">看图解　九席议夜学 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v3-05#read/v3-05/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v3-05#read/v3-05/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-06" data-vol="3" data-type="席" data-state="plan" data-names="整顿党的作风 Rectify the Party’s Style of Work 党の活動作風を正そう ">
+  <div class="place"><span>Ⅲ · 06</span><time>1942-2-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-06/0">整顿党的作风</a></h3>
+  <div class="leaf"><strong>构想　开学时的两本履历</strong><span>换座位</span></div>
+  <p>让一名从学校来的人和一名做过地方工作的人交换笔记，各自补上一处对方没写明的事。</p><p class="note">一册有条文而缺当地情形，一册有个别办法而少了通盘说明。原文对两类人各有所指。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-06/17">读过书的人 §18</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-06/20">办过事的人 §21</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-06/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-06/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-06/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-07" data-vol="3" data-type="文" data-state="plan" data-names="反对党八股 Oppose Stereotyped Party Writing 党八股に反対する ">
+  <div class="place"><span>Ⅲ · 07</span><time>1942-2-8</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-07/0">反对党八股</a></h3>
+  <div class="leaf"><strong>构想　城墙上的两个字</strong><span>读两份文书</span></div>
+  <p>把标语投到墙上，退到行人的距离，再换回容易辨认的写法。标出自己读断的地方。</p><p class="note">同一句号召，墙近处的写字人和走过城门的人未必读得一样顺。原文另列了其他毛病。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-07/11">墙上的两个字 §12</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-07/9">长文和短文 §10</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-07/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-07/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-07/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-08" data-vol="3" data-type="声" data-state="scene" data-names="在延安文艺座谈会上的讲话 Talks at the Yan’an Forum on Literature and Art 延安文芸座談会での講話 ">
+  <div class="place"><span>Ⅲ · 08</span><time>1942-5</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-08/0">在延安文艺座谈会上的讲话</a></h3>
+  <div class="leaf"><strong>构想　台下的米价</strong><span>听各方说</span></div>
+  <p>台词只说“米价落了”。沿前排板凳移动，轮流听买米、卖米、靠挑运过日子的人盘算。</p><p class="note">一句台词没有改，台下计算的收支各异。再看讲话里所说的对象和生活。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-08/6">换了听众 §7</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-08/7">不熟的地方 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/stage/1">进现场　台下的人 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/stage/1">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/stage/1">日本語</a></div><small>3 步对读</small></div>
+ </article>
+<article id="v3-09" data-vol="3" data-type="账" data-state="plan" data-names="一个极其重要的政策 A Policy of Vital Importance きわめて重要な一政策 ">
+  <div class="place"><span>Ⅲ · 09</span><time>1942-9-7</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-09/0">一个极其重要的政策</a></h3>
+  <div class="leaf"><strong>构想　一张越缩越小的供给图</strong><span>算一笔账</span></div>
+  <p>收缩供应范围，先让机关用粮照旧，再试着精简。翻到后来那篇追悼辞查建议的提出者。</p><p class="note">供给的地方少了，原来的开销成了重负。把办法和提办法的人各还到原文。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-09/2">边区的负担 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-19/2">《为人民服务》 意见的来处 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-09/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-09/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-09/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-10" data-vol="3" data-type="时" data-state="plan" data-names="第二次世界大战的转折点 The Turning Point in the Second World War 第二次世界大戦の転換点 ">
+  <div class="place"><span>Ⅲ · 10</span><time>1942-10-12</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-10/0">第二次世界大战的转折点</a></h3>
+  <div class="leaf"><strong>构想　十月里的斯大林格勒</strong><span>排年月</span></div>
+  <p>将读报日锁在一九四二年十月，把凡尔登旧战例、眼前战况及来年预计分置三栏。</p><p class="note">当日可以比较两场战事，不能从旧战例里取出来年的结果。后记只在读完估计后展开。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-10/0">报上的比方 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-10/6">对远东的预计 §7</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-10/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-10/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-10/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-11" data-vol="3" data-type="图" data-state="plan" data-names="祝十月革命二十五周年 Celebrating the Twenty-Fifth Anniversary of the October Revolution 十月革命二十五周年を祝う ">
+  <div class="place"><span>Ⅲ · 11</span><time>1942-11-6</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-11/0">祝十月革命二十五周年</a></h3>
+  <div class="leaf"><strong>构想　两处战场，两种历时</strong><span>对照地图</span></div>
+  <p>将苏联战场的两个夏季和中国抗战的五年排在同一条日历上，点“红军”时辨认所指。</p><p class="note">两个计时起点不同。文章把前途联系起来，地图仍分别显示两军所在的战场。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-11/1">苏德战场 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-11/3">中国的五年 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-11/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-11/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-11/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-12" data-vol="3" data-type="账" data-state="sketch" data-names="抗日时期的经济问题和财政问题 Economic and Financial Problems in the War of Resistance 抗日戦争期の経済問題と財政問題 三年的公粮|Three years of grain|三年間の公糧">
+  <div class="place"><span>Ⅲ · 12</span><time>1942-12</time><span class="badge">篇内图解</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-12/0">抗日时期的经济问题和财政问题</a></h3>
+  <div class="leaf"><strong>构想　公粮以外还有工夫</strong><span>算一笔账</span></div>
+  <p>把九万、二十万和十六万担按年过秤。再翻出运盐和公债两项，另设工日与钱款两栏。</p><p class="note">一年的粮担降了，不能据此算出全年担负也照比例下降。缺乏换算依据的数目不相加。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-12/3">三年公粮 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-12/4">战时的仁政 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v3-12#read/v3-12/0">看图解　三年的公粮 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v3-12#read/v3-12/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v3-12#read/v3-12/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-13" data-vol="3" data-type="路" data-state="plan" data-names="关于领导方法的若干问题 Some Questions Concerning Methods of Leadership 指導方法に関する若干の問題 ">
+  <div class="place"><span>Ⅲ · 13</span><time>1943-6-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-13/0">关于领导方法的若干问题</a></h3>
+  <div class="leaf"><strong>构想　一张布告走两趟</strong><span>通路与运输</span></div>
+  <p>先把同一张布告送到几个村。收回各处的办事记录，挑出一处改过再发。</p><p class="note">纸张走完一趟容易。地方意见走回原处、又改动第二次办法，才留下来回的痕迹。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-13/1">先办几处 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-13/3">意见的往返 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-13/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-13/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-13/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-14" data-vol="3" data-type="证" data-state="plan" data-names="质问国民党 Challenge to the Kuomintang 国民党にただす ">
+  <div class="place"><span>Ⅲ · 14</span><time>1943-7-12</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-14/0">质问国民党</a></h3>
+  <div class="leaf"><strong>构想　黄河边的两栏数目</strong><span>查证据</span></div>
+  <p>按作者所列数目，在河防和边区两栏分列部队。遮住结论，只看两栏记录。</p><p class="note">原文列出的数和作者从中判断的用意用两种笔迹。作者的数字也保留来源标记。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-14/1">三个集团军 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-14/27">向蒋介石提出的要求 §28</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-14/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-14/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-14/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-15" data-vol="3" data-type="时" data-state="plan" data-names="开展根据地的减租、生产和拥政爱民运动 Launch Campaigns for Rent Reduction, Production, Support for Government and Care for the People in the Base Areas 根拠地で減租、生産、政府支持・人民愛護の運動を展開しよう ">
+  <div class="place"><span>Ⅲ · 15</span><time>1943-10-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-15/0">开展根据地的减租、生产和拥政爱民运动</a></h3>
+  <div class="leaf"><strong>构想　先到田头，后到年关</strong><span>排年月</span></div>
+  <p>照农时安排秋收查租、生产和军民征求意见三件事，把各次到场的人写入日历。</p><p class="note">账上有了收成才便于查实租额。另一次要听居民开口，换一张租簿便办不了。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-15/0">秋收查租 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-15/2">正月开会 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-15/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-15/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-15/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-16" data-vol="3" data-type="文" data-state="plan" data-names="评国民党十一中全会和三届二次国民参政会 On the Eleventh Plenary Session of the Kuomintang Central Executive Committee and the Second Session of the Third People’s Political Council 国民党第十一回中央総会と第三期国民参政会第二回会議を評す ">
+  <div class="place"><span>Ⅲ · 16</span><time>1943-10-5</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-16/0">评国民党十一中全会和三届二次国民参政会</a></h3>
+  <div class="leaf"><strong>构想　六年前签下的四条</strong><span>读两份文书</span></div>
+  <p>把旧诺言、蒋介石的指责和作者逐项答复排成可抽拉的三栏。</p><p class="note">两方使用“履行”一词时，所举的行动和核对的尺度可以逐行看清。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-16/10">重提旧约 §11</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-16/13">逐条答复 §14</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-16/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-16/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-16/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-17" data-vol="3" data-type="账" data-state="study" data-names="组织起来 Get Organised! 組織しよう 两家换工|One ox, two households|二軒で労働を交換する">
+  <div class="place"><span>Ⅲ · 17</span><time>1943-11-29</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-17/0">组织起来</a></h3>
+  <div class="leaf"><strong>试做　两家换工</strong><span>算一笔账</span></div>
+  <p>甲家有牛缺人，乙家有人缺牛。趁农忙把两天的牛工和人工排进两家的田里，看看哪块田还没翻。</p><p class="note">总工数一样，分头干和变工的结果却不相同。两家及农时是设例，原文说的是农民自己情愿、合伙出力。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-17/4">变工队的办法 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-17/5">还有几种合作社 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v3-17#read/v3-17/0">试一试　两家换工 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v3-17#read/v3-17/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v3-17#read/v3-17/0">日本語</a></div><small>设例</small></div>
+ </article>
+<article id="v3-18" data-vol="3" data-type="席" data-state="plan" data-names="学习和时局 Our Study and the Current Situation 学習と時局 ">
+  <div class="place"><span>Ⅲ · 18</span><time>1944-4-12</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-18/0">学习和时局</a></h3>
+  <div class="leaf"><strong>构想　争议过后的下一次分工</strong><span>换座位</span></div>
+  <p>把会上对一件事的结论写进纪要，再另排明天一起办事的名单。</p><p class="note">批评一种主张和处置持这种主张的人分在两张纸上。重复提出名字时，前一张纸仍然可查。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-18/2">下历史结论 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-18/3">待犯错误的人 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-18/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-18/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-18/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-19" data-vol="3" data-type="声" data-state="scene" data-names="为人民服务 Serve the People 人民に奉仕する ">
+  <div class="place"><span>Ⅲ · 19</span><time>1944-9-8</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-19/0">为人民服务</a></h3>
+  <div class="leaf"><strong>构想　追悼会上的三个人</strong><span>听各方说</span></div>
+  <p>从炊事员、张思德和提出精兵简政建议的人三个位置，找出讲演里提到他们的句子。</p><p class="note">有人去世，有人提出意见，有人代表下一次追悼会应当纪念的普通人。分别标清实指和举例。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-19/2">一位党外人士 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-19/4">炊事员的追悼会 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/observer/2">进现场　两份记录 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/observer/2">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/observer/2">日本語</a></div><small>3 步对读</small></div>
+ </article>
+<article id="v3-20" data-vol="3" data-type="时" data-state="plan" data-names="评蒋介石在双十节的演说 On Chiang Kai-shek’s Double Tenth Speech 蒋介石の双十節演説を評す ">
+  <div class="place"><span>Ⅲ · 20</span><time>1944-10-11</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-20/0">评蒋介石在双十节的演说</a></h3>
+  <div class="leaf"><strong>构想　两个双十节</strong><span>排年月</span></div>
+  <p>把两份双十节文字先按月日合放，再拉开一年的距离，补上各方说话时的处境。</p><p class="note">一句否认内战的话和一份协定各自能说明什么，后来作的评论另印在页边。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-20/1">一九四四年的演说 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-06/1">《关于重庆谈判》 一年后的协定 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-20/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-20/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-20/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-21" data-vol="3" data-type="制" data-state="plan" data-names="文化工作中的统一战线 The United Front in Cultural Work 文化活動における統一戦線 ">
+  <div class="place"><span>Ⅲ · 21</span><time>1944-10-30</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-21/0">文化工作中的统一战线</a></h3>
+  <div class="leaf"><strong>构想　一百五十万人和一所夜校</strong><span>照章办事</span></div>
+  <p>先用区域数字估量识字困难，再设想在一个村里开课，逐户问开课时辰和是否愿来。</p><p class="note">总数只能说明办学之急。哪一晚能到多少人，须看本村的意见。试排的人数另标设例。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-21/1">边区识字的情形 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-21/2">需要和自愿 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-21/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-21/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-21/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-22" data-vol="3" data-type="路" data-state="plan" data-names="必须学会做经济工作 We Must Learn to Do Economic Work 経済活動を学ばなければならない ">
+  <div class="place"><span>Ⅲ · 22</span><time>1945-1-10</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-22/0">必须学会做经济工作</a></h3>
+  <div class="leaf"><strong>构想　库房能撑几个年头</strong><span>通路与运输</span></div>
+  <p>依次开出棉花、布、铁、纸的领用单，翻过一个年头，看看哪些领用单又送回原处。</p><p class="note">库存能应付一回，下一年仍需来路。文件所写的两年自给是期限，不能填进实绩栏。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-22/19">眼前的富足 §20</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-22/20">两年的打算 §21</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-22/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-22/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-22/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-23" data-vol="3" data-type="证" data-state="plan" data-names="游击区也能够进行生产 Guerrilla Areas Can Also Engage in Production 遊撃区でも生産活動はできる ">
+  <div class="place"><span>Ⅲ · 23</span><time>1945-1-31</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-23/0">游击区也能够进行生产</a></h3>
+  <div class="leaf"><strong>构想　晋察冀寄来的剪报</strong><span>查证据</span></div>
+  <p>先记下对动荡地区能否生产的估计，再逐条拆出报道中几个区队的做法。</p><p class="note">有了办成的例子，原先一概说办不到便站不住了。各地能否照办，仍有条件要查。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-23/1">报上有了材料 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-23/4">春耕时的疑问 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-23/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-23/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-23/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-24" data-vol="3" data-type="文" data-state="plan" data-names="两个中国之命运 Two Possible Destinies for China 中国の二つの運命 ">
+  <div class="place"><span>Ⅲ · 24</span><time>1945-4-23</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-24/0">两个中国之命运</a></h3>
+  <div class="leaf"><strong>构想　给“命运”添一个“两”字</strong><span>读两份文书</span></div>
+  <p>在书封和大会开幕词之间切换，将两边所说的战后国家分别列出掌事者和参加者。</p><p class="note">同一个题目下出现两套主张。书中没有直接引出的对方内容，注明来自开幕词的转述。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-24/1">两本书 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-24/3">战后的两条路 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-24/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-24/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-24/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-25" data-vol="3" data-type="制" data-state="study" data-names="论联合政府 On Coalition Government 連合政府論 谁来筹办国民大会|Who convenes the National Assembly?|組閣が先か、会議が先か">
+  <div class="place"><span>Ⅲ · 25</span><time>1945-4-24</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-25/0">论联合政府</a></h3>
+  <div class="leaf"><strong>试做　谁来筹办国民大会</strong><span>照章办事</span></div>
+  <p>在报告所说的两种办法之间切换。再换三个地方住一住，看看选举在各地遇到的难处。</p><p class="note">谁先坐到桌前，谁就能参与筹划下一步。日军占领区里还有人不能投票，报告据此质疑大会怎样代表全国。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-25/132">两步主张 §133</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-25/129">圆桌会议 §130</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-25/130">对另一方案的批评 §131</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-25/131">选民的处境 §132</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v3-25#read/v3-25/0">试一试　谁来筹办国民大会 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v3-25#read/v3-25/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v3-25#read/v3-25/0">日本語</a></div><small>据本文</small></div>
+ </article>
+<article id="v3-26" data-vol="3" data-type="声" data-state="plan" data-names="愚公移山 The Foolish Old Man Who Moved the Mountains 愚公、山を移す ">
+  <div class="place"><span>Ⅲ · 26</span><time>1945-6-11</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-26/0">愚公移山</a></h3>
+  <div class="leaf"><strong>构想　散会后讲给谁听</strong><span>听各方说</span></div>
+  <p>先把大会办的三件事抄成纪要。换到会场外，听一次移山的故事，逐句找出讲演人给寓言添的解释。</p><p class="note">古书里的帮手和闭幕词里所说的力量分开出现。读者可对照故事与大会之后的工作。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-26/0">散会以前 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-26/2">寓言里的上帝 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-26/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-26/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-26/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-27" data-vol="3" data-type="时" data-state="plan" data-names="论军队生产自给，兼论整风和生产两大运动的重要性 On Army Production for Self-Sufficiency and the Importance of Rectification and Production Campaigns 軍隊の自給生産と整風・生産運動の重要性 ">
+  <div class="place"><span>Ⅲ · 27</span><time>1945-4-27</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-27/0">论军队生产自给，兼论整风和生产两大运动的重要性</a></h3>
+  <div class="leaf"><strong>构想　标题和事情的先后</strong><span>排年月</span></div>
+  <p>按标题把两项运动先后写进年表，再照正文移回各自的起始年份。</p><p class="note">标题中先讲的事情未必先办。重叠的年月里，人的组织和物资供应同时摆上桌面。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-27/1">九十多万人的供给 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-27/4">整风和生产 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-27/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-27/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-27/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-28" data-vol="3" data-type="席" data-state="plan" data-names="赫尔利和蒋介石的双簧已经破产 The Hurley–Chiang Kai-shek Farce Has Collapsed ハーレーと蒋介石の茶番劇は破綻した ">
+  <div class="place"><span>Ⅲ · 28</span><time>1945-7-10</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-28/0">赫尔利和蒋介石的双簧已经破产</a></h3>
+  <div class="leaf"><strong>构想　两个会，两本名册</strong><span>换座位</span></div>
+  <p>从二百九十席中点亮实际赴会的一百八十席。另取一本国民大会名册，查哪些事属于另一次会议。</p><p class="note">到会的人数只说明国民参政会的出席。另一场会议怎样召开，须翻到不同的文件。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-28/0">七月的到会人数 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-25/130">《论联合政府》 四月的警告 §131</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-28/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-28/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-28/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-29" data-vol="3" data-type="路" data-state="plan" data-names="评赫尔利政策的危险 On the Danger of Hurley’s Policy ハーレーの政策の危険性を評す ">
+  <div class="place"><span>Ⅲ · 29</span><time>1945-7-12</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-29/0">评赫尔利政策的危险</a></h3>
+  <div class="leaf"><strong>构想　一封话带给美国谁</strong><span>通路与运输</span></div>
+  <p>把批评美国大使政策的文字和托人带回美国的话各装一个信封，写明要给谁看。</p><p class="note">被批评的当事人、受托带话的人和希望争取的听众走三条线，不能合成一个收件人。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-29/0">对美国政策的批评 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-26/3">《愚公移山》 送行时的谈话 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-29/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-29/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-29/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-30" data-vol="3" data-type="文" data-state="plan" data-names="给福斯特同志的电报 Telegram to William Z. Foster フォスター同志への電報 ">
+  <div class="place"><span>Ⅲ · 30</span><time>1945-7-29</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-30/0">给福斯特同志的电报</a></h3>
+  <div class="leaf"><strong>构想　换一个收报人</strong><span>读两份文书</span></div>
+  <p>将贺电中的称呼和组织变动合在一起，再换入前一篇提到的美国驻华大使，查看收件人改变后哪些句子说不通。</p><p class="note">两篇都写到美国，一篇批评驻华大使的政策，一篇谈美国共产党内部的分歧。笼统写个“美国”就把两件事混了。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-30/1">给美国共产党的贺电 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-29/0">《评赫尔利政策的危险》 对大使的批评 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-30/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-30/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-30/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v3-31" data-vol="3" data-type="时" data-state="plan" data-names="对日寇的最后一战 The Last Round Against the Japanese Invaders 日本侵略軍との最後の戦い ">
+  <div class="place"><span>Ⅲ · 31</span><time>1945-8-9</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v3-31/0">对日寇的最后一战</a></h3>
+  <div class="leaf"><strong>构想　翻过卷末的四天</strong><span>排年月</span></div>
+  <p>把八月九日至十三日的页历夹在三、四卷之间，每翻一天只放出当日已经写下的话。</p><p class="note">“时间将缩短”和“一个阶段过去了”先后出现。翻卷时保留日期，不把后来的消息塞进九日。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v3-31/0">第三卷末 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-01/0">《抗日战争胜利后的时局和我们的方针》 第四卷初 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v3-31/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v3-31/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v3-31/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-01" data-vol="4" data-type="景" data-state="plan" data-names="抗日战争胜利后的时局和我们的方针 The Situation and Our Policy After Victory in the War of Resistance 抗日戦争勝利後の時局とわれわれの方針 ">
+  <div class="place"><span>Ⅳ · 01</span><time>1945-8-13</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-01/0">抗日战争胜利后的时局和我们的方针</a></h3>
+  <div class="leaf"><strong>构想　桃树边的三笔账</strong><span>走进现场</span></div>
+  <p>依次翻出栽树、挑水、摘桃子的画面，把讲演中这些动作所指的人和事贴回去。</p><p class="note">寓言分出了付出和所得。回到八月十三日的电讯，哪些事已有定论，哪些还在预计中，另看一行。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-01/0">八月十三日的判断 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-01/8">摘桃子的比方 §9</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-01/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-01/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-01/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-02" data-vol="4" data-type="图" data-state="plan" data-names="蒋介石在挑动内战 Chiang Kai-shek Is Provoking Civil War 蒋介石は内戦を挑発している ">
+  <div class="place"><span>Ⅳ · 02</span><time>1945-8-13</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-02/0">蒋介石在挑动内战</a></h3>
+  <div class="leaf"><strong>构想　同一处受降点</strong><span>对照地图</span></div>
+  <p>在战后示意图上叠放两套受降命令，选中一个城镇，查看两方各自指定的接收者。</p><p class="note">一处城镇可以同时被两道命令指到。只按命令着色，画不出已经发生的实际交接。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-02/0">命令的争执 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-02/2">受降的权利 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-02/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-02/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-02/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-03" data-vol="4" data-type="时" data-state="plan" data-names="第十八集团军总司令给蒋介石的两个电报 Two Telegrams from the Commander-in-Chief of the Eighteenth Group Army to Chiang Kai-shek 第十八集団軍総司令から蒋介石への二通の電報 ">
+  <div class="place"><span>Ⅳ · 03</span><time>1945-8</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-03/0">第十八集团军总司令给蒋介石的两个电报</a></h3>
+  <div class="leaf"><strong>构想　先查收报人</strong><span>排年月</span></div>
+  <p>把两道广播按收报人分开，再依次拆开八月十三日、十六日两封电报。</p><p class="note">待命和推进各有对象。宣布投降与办完交接手续也在不同的时间栏里。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-03/1">广播里的两道命令 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-03/12">三天后再电 §13</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-03/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-03/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-03/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-04" data-vol="4" data-type="文" data-state="plan" data-names="评蒋介石发言人谈话 On a Statement by Chiang Kai-shek’s Spokesman 蒋介石の代弁者の談話を評す ">
+  <div class="place"><span>Ⅳ · 04</span><time>1945-8-16</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-04/0">评蒋介石发言人谈话</a></h3>
+  <div class="leaf"><strong>构想　从记者招待会到社论</strong><span>读两份文书</span></div>
+  <p>将发言人的原话、此前命令的引句和新华社记者所下的判断分别放回三张纸。</p><p class="note">命令的文字止在一处。评论从那里接着往下推，读者可以沿引文查回来。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-04/0">记者招待会的争论 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-03/1">《第十八集团军总司令给蒋介石的两个电报》 电报所引的原令 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-04/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-04/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-04/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-05" data-vol="4" data-type="时" data-state="plan" data-names="中共中央关于同国民党进行和平谈判的通知 CPC Central Committee Notice on Peace Negotiations with the Kuomintang 国民党との和平交渉に関する中国共産党中央の通知 ">
+  <div class="place"><span>Ⅳ · 05</span><time>1945-8-26</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-05/0">中共中央关于同国民党进行和平谈判的通知</a></h3>
+  <div class="leaf"><strong>构想　往重庆去以前</strong><span>排年月</span></div>
+  <p>把通知里的几种可能折成纸签封存。读完十月材料后，逐张标出已有下文和仍未知的事项。</p><p class="note">出发时没有人拿着十月的纪要。事后有结果的几件事，仍可翻回八月当时的口气。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-05/1">赴渝前的估量 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-06/0">《关于重庆谈判》 四十三天的谈判 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-05/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-05/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-05/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-06" data-vol="4" data-type="制" data-state="scene" data-names="关于重庆谈判 On the Chongqing Negotiations 重慶交渉について ">
+  <div class="place"><span>Ⅳ · 06</span><time>1945-10-17</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-06/0">关于重庆谈判</a></h3>
+  <div class="leaf"><strong>构想　县长的公章</strong><span>照章办事</span></div>
+  <p>照双方公布的纪要给一个县试办政府承认手续，翻到编注逐句比对双方原话。</p><p class="note">有的意见已经写进纪要，县长的公章却不能据此盖下去。原文和编注各标说话人。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-06/0">谈妥的事 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-06/11">地方政府的地位 §12</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/talks/2">进现场　一封家书 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/talks/2">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/talks/2">日本語</a></div><small>3 步对读</small></div>
+ </article>
+<article id="v4-07" data-vol="4" data-type="路" data-state="study" data-names="国民党进攻的真相 The Truth About the Kuomintang Offensive 国民党の進攻の真相 铁路修通的头一班车|The first train through|開通した線路の一番列車">
+  <div class="place"><span>Ⅳ · 07</span><time>1945-11-5</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-07/0">国民党进攻的真相</a></h3>
+  <div class="leaf"><strong>试做　铁路修通的头一班车</strong><span>通路与运输</span></div>
+  <p>在同一列火车上换挂客车、货车或军车，再扳信号放行。翻到中共发言人的答话和篇末第一条编注。</p><p class="note">一条线路能为几种完全不同的出行所用。乘客和货包是设例，发言人争的运兵问题可回查原段。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-07/2">发言人答复 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-07/0">记者的来意 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-07/4">编注〔1〕的铁路去向 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-07#read/v4-07/0">试一试　铁路修通的头一班车 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v4-07#read/v4-07/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v4-07#read/v4-07/0">日本語</a></div><small>设例</small></div>
+ </article>
+<article id="v4-08" data-vol="4" data-type="席" data-state="plan" data-names="减租和生产是保卫解放区的两件大事 Rent Reduction and Production Are Essential to Defending the Liberated Areas 減租と生産は解放区を守る二つの要である ">
+  <div class="place"><span>Ⅳ · 08</span><time>1945-11-7</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-08/0">减租和生产是保卫解放区的两件大事</a></h3>
+  <div class="leaf"><strong>构想　村里减租，城里开工</strong><span>换座位</span></div>
+  <p>先在乡里找熟悉田租的人议事，再去工厂接班。手里只有任命书时，请出原来经手的人。</p><p class="note">一份任命书不能代替行里的本领。乡间谁出面，城里向谁学，各落一笔。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-08/2">乡下的减租 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-08/4">城里的行家 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-08/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-08/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-08/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-09" data-vol="4" data-type="账" data-state="plan" data-names="一九四六年解放区工作的方针 Guidelines for Work in the Liberated Areas in 1946 一九四六年の解放区の活動方針 ">
+  <div class="place"><span>Ⅳ · 09</span><time>1945-12-15</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-09/0">一九四六年解放区工作的方针</a></h3>
+  <div class="leaf"><strong>构想　来年的工数</strong><span>算一笔账</span></div>
+  <p>在头年腊月试排来年的生产、开会和休息。给参加好几样工作的人各留一本日历。</p><p class="note">几项计划分开看都办得到，合在一个人身上会撞日子。文件说的疲劳落到了具体工日上。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-09/4">减租、加工资 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-09/5">疲劳从何而来 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-09/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-09/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-09/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-10" data-vol="4" data-type="账" data-state="plan" data-names="建立巩固的东北根据地 Build Consolidated Base Areas in the Northeast 東北に確固たる根拠地を築こう ">
+  <div class="place"><span>Ⅳ · 10</span><time>1945-12-28</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-10/0">建立巩固的东北根据地</a></h3>
+  <div class="leaf"><strong>构想　四十万人以上</strong><span>算一笔账</span></div>
+  <p>将原文中脱离生产的人数估计铺开，改动每人需粮的假定值，把需要供给的总数写进月账。</p><p class="note">原数带着“以上”。模型只能给出下限，缺少当地存粮便不能断言够吃几个月。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-10/3">外来干部 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-10/5">四十万人的估计 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-10/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-10/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-10/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-11" data-vol="4" data-type="席" data-state="plan" data-names="关于目前国际形势的几点估计 Some Assessments of the Current International Situation 当面の国際情勢に関するいくつかの評価 ">
+  <div class="place"><span>Ⅳ · 11</span><time>1946-4</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-11/0">关于目前国际形势的几点估计</a></h3>
+  <div class="leaf"><strong>构想　两张桌上的“妥协”</strong><span>换座位</span></div>
+  <p>把国际谈判桌和各国内部的分歧放在两侧。每遇“妥协”二字便标出交涉的双方。</p><p class="note">国家之间可能达成安排，同国内各方应该怎样行动，分属两个判断。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-11/0">大战的危险 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-11/2">两种妥协 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-11/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-11/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-11/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-12" data-vol="4" data-type="时" data-state="plan" data-names="以自卫战争粉碎蒋介石的进攻 Smash Chiang Kai-shek’s Offensive in a War of Self-Defence 自衛戦争によって蒋介石の進攻を粉砕しよう ">
+  <div class="place"><span>Ⅳ · 12</span><time>1946-7-20</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-12/0">以自卫战争粉碎蒋介石的进攻</a></h3>
+  <div class="leaf"><strong>构想　一月的协定，七月的布匹</strong><span>排年月</span></div>
+  <p>把停战协定和七月的粮布安排投到同一本半年历，按先后查看所预备的是多久的日子。</p><p class="note">协定的存在同后来预备长期用度并列。物资安排写在指示里，实际库存没有凭空增加。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-12/0">一月的约定 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-12/4">七月的用度 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-12/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-12/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-12/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-13" data-vol="4" data-type="证" data-state="plan" data-names="和美国记者安娜·路易斯·斯特朗的谈话 Interview with the American Journalist Anna Louise Strong アメリカ人記者アンナ・ルイーズ・ストロングとの談話 ">
+  <div class="place"><span>Ⅳ · 13</span><time>1946-8-6</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-13/0">和美国记者安娜·路易斯·斯特朗的谈话</a></h3>
+  <div class="leaf"><strong>构想　把记者的问话装回去</strong><span>查证据</span></div>
+  <p>先遮住问句读“纸老虎”，再展开斯特朗提到的地点和下一轮追问，分别圈出杀伤与胜负。</p><p class="note">一件武器能造成的伤亡和它能否决定全局，原文分作两层答。比喻没有抹去前一层。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-13/17">记者追问原子弹 §18</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-13/18">纸老虎的比方 §19</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-13/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-13/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-13/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-14" data-vol="4" data-type="图" data-state="plan" data-names="集中优势兵力，各个歼灭敌人 Concentrate a Superior Force to Destroy Enemy Forces One by One 優勢な兵力を集中し、敵を各個に撃破する ">
+  <div class="place"><span>Ⅳ · 14</span><time>1946-9-16</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-14/0">集中优势兵力，各个歼灭敌人</a></h3>
+  <div class="leaf"><strong>构想　报上得失的地名</strong><span>对照地图</span></div>
+  <p>把报道中易手的城镇逐一着色，再换成文章用来评价一段战事的另一套记录。</p><p class="note">只读地名有一种印象。把随后关于延安的材料摆上桌，考察作者怎样解释两种得失。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-14/8">地图上的得失 §9</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-18/1">《中共中央关于暂时放弃延安和保卫陕甘宁边区的两个文件》 两个月后说延安 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-14/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-14/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-14/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-15" data-vol="4" data-type="文" data-state="plan" data-names="美国“调解”真相和中国内战前途 The Truth About US “Mediation” and the Prospects for Civil War in China アメリカの「調停」の真相と中国内戦の前途 ">
+  <div class="place"><span>Ⅳ · 15</span><time>1946-9-29</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-15/0">美国“调解”真相和中国内战前途</a></h3>
+  <div class="leaf"><strong>构想　给“调解”加上引号</strong><span>读两份文书</span></div>
+  <p>把标题排成有引号和没有引号的两版，再按记者提问和答话的先后校样。</p><p class="note">提问先问成败，回答先争这项行动算不算调解。引号带出了发言人的立场。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-15/0">记者问成败 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-15/1">答话先论名目 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-15/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-15/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-15/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-16" data-vol="4" data-type="证" data-state="plan" data-names="三个月总结 A Three-Month Review 三か月の総括 ">
+  <div class="place"><span>Ⅳ · 16</span><time>1946-10-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-16/0">三个月总结</a></h3>
+  <div class="leaf"><strong>构想　把十月的引句送回七月</strong><span>查证据</span></div>
+  <p>沿总结的引文返回三个月前，把旧有根据和这三个月新增的材料用两色纸签分开。</p><p class="note">“已经证明”是十月的判断。哪一项后来才知道，不能补写到七月那一栏。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-16/0">十月回看 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-12/1">《以自卫战争粉碎蒋介石的进攻》 七月原话 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-16/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-16/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-16/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-17" data-vol="4" data-type="图" data-state="plan" data-names="迎接中国革命的新高潮 Welcome a New High Tide of the Chinese Revolution 中国革命の新たな高揚を迎えよう ">
+  <div class="place"><span>Ⅳ · 17</span><time>1947-2-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-17/0">迎接中国革命的新高潮</a></h3>
+  <div class="leaf"><strong>构想　分过田的地方也有人来信</strong><span>对照地图</span></div>
+  <p>把报告约略说到的各类地区列成面积相同的示意格，再按是否满意添上申诉纸签。</p><p class="note">办过分田与农户满意是两件事。约数只画比例，不能拿来给具体县份上色。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-17/0">局势的估计 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-17/12">三分之一的地方 §13</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-17/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-17/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-17/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-18" data-vol="4" data-type="图" data-state="plan" data-names="中共中央关于暂时放弃延安和保卫陕甘宁边区的两个文件 Two CPC Central Committee Documents on the Temporary Evacuation of Yan’an and the Defence of the Border Region 延安の一時放棄と陝甘寧辺区の防衛に関する党中央の二文書 ">
+  <div class="place"><span>Ⅳ · 18</span><time>1946-11/1947-4</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-18/0">中共中央关于暂时放弃延安和保卫陕甘宁边区的两个文件</a></h3>
+  <div class="leaf"><strong>构想　延安和边区</strong><span>对照地图</span></div>
+  <p>从延安城向外展开边区范围。把两份文件按发表日复位，先后移走城里和区域里的机关标记。</p><p class="note">撤出一座城同离开整个边区是两层意思。第一份文件发出时，撤出尚未发生。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-18/1">城还在手里 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-18/7">中央留在边区 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-18/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-18/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-18/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-19" data-vol="4" data-type="文" data-state="plan" data-names="关于西北战场的作战方针 Operational Policy for the Northwest 西北戦場の作戦方針 ">
+  <div class="place"><span>Ⅳ · 19</span><time>1947-4-15</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-19/0">关于西北战场的作战方针</a></h3>
+  <div class="leaf"><strong>构想　电报里的“尚未”</strong><span>读两份文书</span></div>
+  <p>把开头两句话的程度词一个个抽去，再排回原处。末尾那一栏等收报人答复。</p><p class="note">删去限定词，估计就变成了断言。原电哪些地方还等前线核实，一眼可见。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-19/0">相当和尚未 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-19/5">等候复电 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-19/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-19/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-19/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-20" data-vol="4" data-type="账" data-state="study" data-names="蒋介石政府已处在全民的包围中 Chiang Kai-shek’s Government Is Besieged by the Entire People 蒋介石政府はすでに全国人民に包囲されている 教员发薪日|A teacher’s payday|先生の給料日">
+  <div class="place"><span>Ⅳ · 20</span><time>1947-5-30</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-20/0">蒋介石政府已处在全民的包围中</a></h3>
+  <div class="leaf"><strong>试做　教员发薪日</strong><span>算一笔账</span></div>
+  <p>把发薪日能买的米折成一袋一袋，再换到另一个米价。将同样的钱拿到米铺，看还能带回多少。</p><p class="note">价钱若涨，钱数照旧，米袋便少了。试算的米价另标设例。文章谈生活恶化，编注记下街头的学生运动。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-20/4">文中所说的物价 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-20/11">编注〔1〕的学生运动 §12</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-20#read/v4-20/0">试一试　教员发薪日 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v4-20#read/v4-20/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v4-20#read/v4-20/0">日本語</a></div><small>设例</small></div>
+ </article>
+<article id="v4-21" data-vol="4" data-type="时" data-state="plan" data-names="解放战争第二年的战略方针 The Strategy for the Second Year of the War of Liberation 解放戦争第二年の戦略方針 ">
+  <div class="place"><span>Ⅳ · 21</span><time>1947-9-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-21/0">解放战争第二年的战略方针</a></h3>
+  <div class="leaf"><strong>构想　这一年从七月算起</strong><span>排年月</span></div>
+  <p>换用公历年和文件里的战事年度，各给总账圈一次日期。再按文件的范围送出不同的抄件。</p><p class="note">总数所括的月份不同，不能硬作同年比较。数字标明统计方，收件人另按原文列出。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-21/0">一年的起讫 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-21/7">文件传给谁 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-21/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-21/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-21/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-22" data-vol="4" data-type="制" data-state="plan" data-names="中国人民解放军宣言 Manifesto of the Chinese People’s Liberation Army 中国人民解放軍宣言 ">
+  <div class="place"><span>Ⅳ · 22</span><time>1947-10-10</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-22/0">中国人民解放军宣言</a></h3>
+  <div class="leaf"><strong>构想　一间铺子，一间厂，一块地</strong><span>照章办事</span></div>
+  <p>拿着不同性质的财产凭证，到宣言第五、第六条下核对处置办法。</p><p class="note">原文对不同资本和土地分别用了没收、发展等说法。仅凭铺面大小不能定性。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-22/9">城里的产业 §10</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-22/10">乡下的田 §11</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-22/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-22/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-22/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-23" data-vol="4" data-type="景" data-state="plan" data-names="中国人民解放军总部关于重行颁布三大纪律八项注意的训令 Order Reissuing the Three Main Rules of Discipline and the Eight Points for Attention 三大規律・八項注意を再公布する中国人民解放軍総司令部の訓令 ">
+  <div class="place"><span>Ⅳ · 23</span><time>1947-10-10</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-23/0">中国人民解放军总部关于重行颁布三大纪律八项注意的训令</a></h3>
+  <div class="leaf"><strong>构想　队伍开拔前还锅</strong><span>走进现场</span></div>
+  <p>把借来的锅原样送回，或送回打破的锅，再处理尚未了结的赔偿。让出借人逐项核查。</p><p class="note">借还和损坏赔偿是两件事。手里的收条做完一栏，还有另一栏可查。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-23/0">重行颁布 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-23/4">借还与赔偿 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-23/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-23/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-23/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-24" data-vol="4" data-type="账" data-state="plan" data-names="目前形势和我们的任务 The Present Situation and Our Tasks 当面の情勢とわれわれの任務 ">
+  <div class="place"><span>Ⅳ · 24</span><time>1947-12-25</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-24/0">目前形势和我们的任务</a></h3>
+  <div class="leaf"><strong>构想　两笔“没收”往哪去</strong><span>算一笔账</span></div>
+  <p>把土地、大资本和工商业分列在三张清册上，替每笔处理写明去向。</p><p class="note">原文连着两个“没收”，接收者却不同。再看单列保护的一项。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-24/7">从减租到分田 §8</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-24/11">三项经济纲领 §12</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-24/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-24/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-24/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-25" data-vol="4" data-type="文" data-state="plan" data-names="关于建立报告制度 On Establishing a System of Reports 報告制度の確立について ">
+  <div class="place"><span>Ⅳ · 25</span><time>1948-1-7</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-25/0">关于建立报告制度</a></h3>
+  <div class="leaf"><strong>构想　两个月挤进一千字</strong><span>读两份文书</span></div>
+  <p>在两个月的来文中勾选要写进报告的事项，按千字上下估算篇幅，寄出后检查哪些大事漏了。</p><p class="note">报告可以按时送到，却没写明上级想知道的事。原文所定的执笔人、周期、内容分别核对。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-25/2">书记自己动笔 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-25/3">中央不知道的事 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-25/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-25/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-25/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-26" data-vol="4" data-type="时" data-state="plan" data-names="关于目前党的政策中的几个重要问题 On Certain Important Questions of Current Party Policy 党の当面の政策に関するいくつかの重要問題 ">
+  <div class="place"><span>Ⅳ · 26</span><time>1948-1-18</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-26/0">关于目前党的政策中的几个重要问题</a></h3>
+  <div class="leaf"><strong>构想　开店以后还按旧籍办么</strong><span>排年月</span></div>
+  <p>把一户人的田产、店货和参加劳动的年份分开登记，逐年翻看适用的条文。</p><p class="note">处置货物所据的条件和重新认定成分所据的条件各有一栏。一项变化不能自动改写另一项。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-26/6">转去开店 §7</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-26/10">转去劳动 §11</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-26/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-26/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-26/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-27" data-vol="4" data-type="制" data-state="plan" data-names="军队内部的民主运动 The Democratic Movement in the Army 軍隊内の民主運動 ">
+  <div class="place"><span>Ⅳ · 27</span><time>1948-1-30</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-27/0">军队内部的民主运动</a></h3>
+  <div class="leaf"><strong>构想　一张伙食单，一张任命书</strong><span>照章办事</span></div>
+  <p>以普通士兵的身份先查伙食账，再跟着一名候选人走过推举和正式委任的手续。</p><p class="note">前一张单据上代表可过问哪些事，后一张要经谁任命，界线列在收尾处。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-27/1">伙食由谁管 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-27/3">下级干部由谁选 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-27/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-27/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-27/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-28" data-vol="4" data-type="图" data-state="scene" data-names="在不同地区实施土地法的不同策略 Different Land Reform Tactics for Different Regions 地域に応じた土地改革の戦術 ">
+  <div class="place"><span>Ⅳ · 28</span><time>1948-2-3</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-28/0">在不同地区实施土地法的不同策略</a></h3>
+  <div class="leaf"><strong>构想　三处乡村的来历</strong><span>对照地图</span></div>
+  <p>依次打开日本投降和大反攻两条时间界线，再看三地组织农民、分过田的记录。</p><p class="note">同一部土地法，工作起点有先有后。对已经分过的地方，原文另有办法。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-28/1">老区调田 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-28/3">新区分期 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/land/0">进现场　重新分田 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/land/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/land/0">日本語</a></div><small>3 步对读</small></div>
+ </article>
+<article id="v4-29" data-vol="4" data-type="文" data-state="plan" data-names="纠正土地改革宣传中的“左”倾错误 Correcting “Left” Errors in Land Reform Publicity 土地改革宣伝における「左」の誤りを正す ">
+  <div class="place"><span>Ⅳ · 29</span><time>1948-2-11</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-29/0">纠正土地改革宣传中的“左”倾错误</a></h3>
+  <div class="leaf"><strong>构想　一份漏登了中农的报纸</strong><span>读两份文书</span></div>
+  <p>把报纸上一周提及的人分栏点数，再请中农、店员、农户找一找同自己有关的消息。</p><p class="note">反复出现的人在版面上占了大半。把漏下的人补进校样，重读作者批评的几种偏差。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-29/1">漏掉的中农 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-29/4">报上赞扬的事 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-29/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-29/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-29/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-30" data-vol="4" data-type="账" data-state="sketch" data-names="新解放区土地改革要点 Essential Points of Land Reform in the Newly Liberated Areas 新解放区における土地改革の要点 两本户口账|Two village registers|二冊の戸籍簿">
+  <div class="place"><span>Ⅳ · 30</span><time>1948-2-15</time><span class="badge">篇内图解</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-30/0">新解放区土地改革要点</a></h3>
+  <div class="leaf"><strong>构想　按户过一遍，按人再过一遍</strong><span>算一笔账</span></div>
+  <p>在同样七户里换两份人口册，将两项比例同时投到尺上。</p><p class="note">一栏还在限内，另一栏可能已经越线。揭开“一般不能超过”几字，界限不能当成要凑足的数。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-30/0">两三年的期限 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-30/1">户数和人口 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-30#read/v4-30/0">看图解　两本户口账 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v4-30#read/v4-30/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v4-30#read/v4-30/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-31" data-vol="4" data-type="路" data-state="plan" data-names="关于工商业政策 On Policy Towards Industry and Commerce 商工業政策について ">
+  <div class="place"><span>Ⅳ · 31</span><time>1948-2-27</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-31/0">关于工商业政策</a></h3>
+  <div class="leaf"><strong>构想　铺子等不及总结会</strong><span>通路与运输</span></div>
+  <p>把纠正错误的消息分别交给电话、电报、骑马送信和下次开会四条途径。</p><p class="note">收信顺序改变，铺子等待的天数也变。传递用时是设例，原文所列的办法可以逐一查到。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-31/0">已经受了损失 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-31/2">几时才算账 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-31/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-31/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-31/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-32" data-vol="4" data-type="席" data-state="plan" data-names="关于民族资产阶级和开明绅士问题 On the National Bourgeoisie and Enlightened Gentry 民族ブルジョアジーと開明的な紳士について ">
+  <div class="place"><span>Ⅳ · 32</span><time>1948-3-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-32/0">关于民族资产阶级和开明绅士问题</a></h3>
+  <div class="leaf"><strong>构想　李鼎铭的两张纸</strong><span>换座位</span></div>
+  <p>桌上一张是共同办事的名单，一张是地亩册。给同一个人分别找出正文和括号里的规定。</p><p class="note">承认他的贡献，邀他继续共事，他名下的土地仍另依政策处理。括号里的话也起作用。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-32/1">两位合作者 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-32/3">他们的田 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-32/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-32/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-32/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-33" data-vol="4" data-type="声" data-state="plan" data-names="评西北大捷兼论解放军的新式整军运动 On the Great Victory in the Northwest and the New Ideological Education Campaign in the Liberation Army 西北の大勝と解放軍の新しい整軍運動を評す ">
+  <div class="place"><span>Ⅳ · 33</span><time>1948-3-7</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-33/0">评西北大捷兼论解放军的新式整军运动</a></h3>
+  <div class="leaf"><strong>构想　一份战报里提到的冬天</strong><span>听各方说</span></div>
+  <p>从宜川战报退回冬天的会场，找出士兵说话的地方，再读一月关于军队民主的规定。</p><p class="note">开会的办法、会上所讲的经历和发言人解释战果的理由分开显示。原因多少无法从报道里量出。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-33/5">冬季的诉苦 §6</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-27/1">《军队内部的民主运动》 连队的伙食 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-33/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-33/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-33/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-34" data-vol="4" data-type="时" data-state="plan" data-names="关于情况的通报 A Circular on the Situation 情勢に関する通報 ">
+  <div class="place"><span>Ⅳ · 34</span><time>1948-3-20</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-34/0">关于情况的通报</a></h3>
+  <div class="leaf"><strong>构想　今年先不办</strong><span>排年月</span></div>
+  <p>把成立中央人民政府的几个先决条件挂在三月日历上。按通报原话标出已办和待办。</p><p class="note">一张写着将来计划的日历，同时留着眼前急着纠正的事。先决条件不能换算为确切日期。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-34/0">眼下的偏差 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-34/2">建政府的时机 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-34/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-34/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-34/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-35" data-vol="4" data-type="制" data-state="plan" data-names="在晋绥干部会议上的讲话 Speech at a Conference of Cadres in the Shanxi–Suiyuan Liberated Area 晋綏幹部会議での演説 ">
+  <div class="place"><span>Ⅳ · 35</span><time>1948-4-1</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-35/0">在晋绥干部会议上的讲话</a></h3>
+  <div class="leaf"><strong>构想　村里的三块牌子</strong><span>照章办事</span></div>
+  <p>给贫农团、农会、人民代表会议挂上各自的牌子，将发动、议事和往后经常办理的事项逐件送入。</p><p class="note">动员人的团体和有权经常办事的机关，名单可以重叠，职权并不相同。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-35/13">村里的权力 §14</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-35/29">土改的总路线 §30</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-35/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-35/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-35/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-36" data-vol="4" data-type="声" data-state="plan" data-names="对晋绥日报编辑人员的谈话 Talk to the Editorial Staff of the Jin-Sui Daily 『晋綏日報』編集部との談話 ">
+  <div class="place"><span>Ⅳ · 36</span><time>1948-4-2</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-36/0">对晋绥日报编辑人员的谈话</a></h3>
+  <div class="leaf"><strong>构想　崞县会议的五天</strong><span>听各方说</span></div>
+  <p>让编辑先读旧册子判断两户人家的情形，再补入会上由本地人说出的生活细节。</p><p class="note">会分类和熟悉各家的实际生活有距离。“两个礼拜”是谈话中的估量，不能当成另一场会的实测。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-36/4">编辑读不懂的小册子 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v1-09/1">《怎样分析农村阶级》 小册子第一条 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-36/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-36/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-36/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-37" data-vol="4" data-type="图" data-state="plan" data-names="再克洛阳后给洛阳前线指挥部的电报 Telegram to the Luoyang Front Command After the Recapture of Luoyang 洛陽再占領後、洛陽前線司令部に送った電報 ">
+  <div class="place"><span>Ⅳ · 37</span><time>1948-4-8</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-37/0">再克洛阳后给洛阳前线指挥部的电报</a></h3>
+  <div class="leaf"><strong>构想　洛阳城门口的来件</strong><span>对照地图</span></div>
+  <p>在城墙内外分别钉上住宅和田地，拖进两份请示，一份来拿人，一份来议工资。</p><p class="note">田地所在和人所住的地方分开以后，乡里的办法不能原封送进城里。分别翻看电报中的处理意见。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-37/4">城里住的地主 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-37/5">工厂里的工资 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-37/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-37/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-37/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-38" data-vol="4" data-type="账" data-state="plan" data-names="新解放区农村工作的策略问题 Tactics for Rural Work in the Newly Liberated Areas 新解放区の農村活動の戦術問題 ">
+  <div class="place"><span>Ⅳ · 38</span><time>1948-5-24</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-38/0">新解放区农村工作的策略问题</a></h3>
+  <div class="leaf"><strong>构想　提早分田以后</strong><span>算一笔账</span></div>
+  <p>在两份相隔一天的指示之间来回翻，先把分地日期前移，再添上同时可能到来的负担。</p><p class="note">分得土地的时日和担负军需的时日可能一齐提早。第二份文件列出的条件逐项可查。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-38/0">五月二十四日的指示 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-39/3">《一九四八年的土地改革工作和整党工作》 次日开出的条件 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-38/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-38/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-38/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-39" data-vol="4" data-type="时" data-state="plan" data-names="一九四八年的土地改革工作和整党工作 Land Reform and Party Consolidation in 1948 一九四八年の土地改革と整党活動 ">
+  <div class="place"><span>Ⅳ · 39</span><time>1948-5-25</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-39/0">一九四八年的土地改革工作和整党工作</a></h3>
+  <div class="leaf"><strong>构想　过了秋收才开会</strong><span>排年月</span></div>
+  <p>把筹备、秋收、土地工作和春耕排到两年的农事日历上，另放一处已经完成工作的地方。</p><p class="note">有的村庄九月才开办，有的虽还有差异，文件已不主张再分。日历只适用于具备条件的地方。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-39/1">秋冬七个月 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-39/7">到哪里为止 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-39/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-39/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-39/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-40" data-vol="4" data-type="时" data-state="sketch" data-names="关于辽沈战役的作战方针 Operational Policy for the Liaoshen Campaign 遼瀋戦役の作戦方針 两回预计|Two forecasts|二度の予測">
+  <div class="place"><span>Ⅳ · 40</span><time>1948-9/10</time><span class="badge">篇内图解</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-40/0">关于辽沈战役的作战方针</a></h3>
+  <div class="leaf"><strong>构想　五年从哪一天算起</strong><span>排年月</span></div>
+  <p>把第一条时间尺的左端安在一九四六年七月，再把第二条安在两个月后那篇文章的写作日。</p><p class="note">对齐末端才看得出两次估计的差距。五年与一年各有起算日，不能直接相减。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-40/1">九月估计五年 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-45/2">《中国军事形势的重大变化》 十一月再估 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-40#read/v4-40/0">看图解　两回预计 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v4-40#read/v4-40/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v4-40#read/v4-40/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-41" data-vol="4" data-type="制" data-state="plan" data-names="关于健全党委制 On Strengthening the Party Committee System 党委員会制度の整備について ">
+  <div class="place"><span>Ⅳ · 41</span><time>1948-9-20</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-41/0">关于健全党委制</a></h3>
+  <div class="leaf"><strong>构想　委员到了，事情谁定的</strong><span>照章办事</span></div>
+  <p>替同一件事先后填入个人决定簿、集体讨论簿，标出哪些意见在散会以后才听见。</p><p class="note">有委员名册和真正经过讨论各有记录。半年后谈工作方法时，又提出了会上不说的毛病。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-41/0">定下开会的规矩 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-59/1">《党委会的工作方法》 分歧摆到桌面上 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-41/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-41/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-41/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-42" data-vol="4" data-type="席" data-state="plan" data-names="中共中央关于九月会议的通知 Circular on the September Meeting 九月会議に関する通知 ">
+  <div class="place"><span>Ⅳ · 42</span><time>1948-10-10</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-42/0">中共中央关于九月会议的通知</a></h3>
+  <div class="leaf"><strong>构想　两次会议的名册</strong><span>换座位</span></div>
+  <p>按通知开头登记已经到会的人，再将末尾提到的妇女、青年等另排为筹备中的会议名单。</p><p class="note">座位图一换，出席者的身份和会议的性质都要重写。不能用一张名单充作另一张。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-42/0">九月到会的人 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-42/18">来年要开的会 §19</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-42/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-42/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-42/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-43" data-vol="4" data-type="文" data-state="study" data-names="关于淮海战役的作战方针 Operational Policy for the Huaihai Campaign 淮海戦役の作戦方針 消失的第四点|The missing fourth point|消えた第四項">
+  <div class="place"><span>Ⅳ · 43</span><time>1948-10-11</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-43/0">关于淮海战役的作战方针</a></h3>
+  <div class="leaf"><strong>试做　消失的第四点</strong><span>读两份文书</span></div>
+  <p>翻到正文第四点，将注六中的说明覆到原编号上，按印本和原编号各读一次。</p><p class="note">印本第四点原列第五。注六保留了删去的第四点原文，注五另记一处短句删改。抽出两张纸签，可分别复原。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-43/5">印本第四点 §6</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-43/12">编注〔6〕所录原文 §13</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-43/11">编注〔5〕所记删句 §12</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-43#read/v4-43/0">试一试　消失的第四点 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v4-43#read/v4-43/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v4-43#read/v4-43/0">日本語</a></div><small>据本文</small></div>
+ </article>
+<article id="v4-44" data-vol="4" data-type="时" data-state="plan" data-names="全世界革命力量团结起来，反对帝国主义的侵略 Revolutionary Forces of the World, Unite Against Imperialist Aggression! 全世界の革命勢力は団結し、帝国主義の侵略に反対しよう ">
+  <div class="place"><span>Ⅳ · 44</span><time>1948-11</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-44/0">全世界革命力量团结起来，反对帝国主义的侵略</a></h3>
+  <div class="leaf"><strong>构想　周年纪念的旧引文</strong><span>排年月</span></div>
+  <p>让两篇纪念文章的年份相距三十格，再把引文和当时中国的战事各放回自己的年月。</p><p class="note">引用旧话的人另有要说明的新事。将引文收起后，能看清哪一段是后来者的解释。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-44/0">十月革命一周年 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-44/5">三十一周年的中国 §6</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-44/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-44/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-44/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-45" data-vol="4" data-type="账" data-state="sketch" data-names="中国军事形势的重大变化 A Major Change in China’s Military Situation 中国の軍事情勢の重大な変化 两回预计|Two forecasts|二度の予測">
+  <div class="place"><span>Ⅳ · 45</span><time>1948-11-14</time><span class="badge">篇内图解</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-45/0">中国军事形势的重大变化</a></h3>
+  <div class="leaf"><strong>构想　损失数和净减少数</strong><span>算一笔账</span></div>
+  <p>在兵员总账中先扣除约三百零九万人，再把约二百四十四万补入，单列两者之差。</p><p class="note">按文中估计，净减约六十五万。图上分别标出两年统计和对来年的推断。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-45/1">补充和损失 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-45/2">缩短了的估计 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-45#read/v4-45/0">看图解　两回预计 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v4-45#read/v4-45/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v4-45#read/v4-45/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-46" data-vol="4" data-type="时" data-state="plan" data-names="关于平津战役的作战方针 Operational Policy for the Beiping–Tianjin Campaign 平津戦役の作戦方針 ">
+  <div class="place"><span>Ⅳ · 46</span><time>1948-12-11</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-46/0">关于平津战役的作战方针</a></h3>
+  <div class="leaf"><strong>构想　一封尚等答复的电报</strong><span>排年月</span></div>
+  <p>把两处战场的消息放上并行日历，末条提到的问题逐项留出回电格。</p><p class="note">两地在同一日历上发生牵连。发出的电报里还没有收报人的答复，不能预填当时未定的事。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-46/7">两处战场 §8</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-46/15">电末的三问 §16</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-46/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-46/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-46/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-47" data-vol="4" data-type="声" data-state="plan" data-names="敦促杜聿明等投降书 A Call to Du Yuming and His Forces to Surrender 杜聿明らへの投降勧告書 ">
+  <div class="place"><span>Ⅳ · 47</span><time>1948-12-17</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-47/0">敦促杜聿明等投降书</a></h3>
+  <div class="leaf"><strong>构想　抬头三人，末段全军</strong><span>听各方说</span></div>
+  <p>把收信人从三位将领切换到普通士兵，逐句点亮称呼、数字和最后的保证。</p><p class="note">抬头只写了三个人，末尾承诺所及的人多得多。数字和保证都标明出自劝降书。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-47/1">写给三位将军 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-47/2">给全体官兵的保证 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-47/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-47/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-47/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-48" data-vol="4" data-type="文" data-state="plan" data-names="将革命进行到底 Carry the Revolution Through to the End 革命を最後まで遂行しよう ">
+  <div class="place"><span>Ⅳ · 48</span><time>1948-12-30</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-48/0">将革命进行到底</a></h3>
+  <div class="leaf"><strong>构想　把“将要”排回报纸</strong><span>读两份文书</span></div>
+  <p>将两次转引孙科的话按先后放入报纸，后半版的各项将来工作另上年历。</p><p class="note">新年献词付印时还是一九四八年。以下一年的成绩给当日动词盖章，会抹掉原来的语气。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-48/5">孙科说和平 §6</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-48/10">来年的铁路和工厂 §11</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-48/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-48/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-48/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-49" data-vol="4" data-type="声" data-state="plan" data-names="评战犯求和 On War Criminals Suing for Peace 戦犯の和平要求を評す ">
+  <div class="place"><span>Ⅳ · 49</span><time>1949-1-4</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-49/0">评战犯求和</a></h3>
+  <div class="leaf"><strong>构想　破折号前后</strong><span>听各方说</span></div>
+  <p>一句话分两人读，先读声明原句，再由评论者接读破折号后的话。将两处“人民”分别圈出。</p><p class="note">换了说话人，同一个名词所指也变了。关掉评论一轨，仍可单独看完整引句。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-49/0">元旦声明 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-49/6">谁的生活水准 §7</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-49/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-49/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-49/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-50" data-vol="4" data-type="制" data-state="plan" data-names="中共中央毛泽东主席关于时局的声明 Statement by Mao Zedong, Chairman of the CPC Central Committee, on the Present Situation 中国共産党中央委員会主席毛沢東の時局に関する声明 ">
+  <div class="place"><span>Ⅳ · 50</span><time>1949-1-14</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-50/0">中共中央毛泽东主席关于时局的声明</a></h3>
+  <div class="leaf"><strong>构想　先谈条件，先停战</strong><span>照章办事</span></div>
+  <p>摆出八条条件、商谈和停战三张纸，依次照一月十四日和十九日两份文件重排。</p><p class="note">开头的次序一换，下一步要由哪一方先做什么也换了。两边的条文逐件并列。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-50/0">一月十四日的八条 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-51/0">《中共发言人评南京行政院的决议》 十九日的决议 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-50/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-50/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-50/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-51" data-vol="4" data-type="文" data-state="plan" data-names="中共发言人评南京行政院的决议 A CPC Spokesman on the Resolution of the Nanjing Executive Yuan 南京行政院の決議に対する中国共産党報道官の論評 ">
+  <div class="place"><span>Ⅳ · 51</span><time>1949-1-21</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-51/0">中共发言人评南京行政院的决议</a></h3>
+  <div class="leaf"><strong>构想　一月里的三份公文</strong><span>读两份文书</span></div>
+  <p>把元旦、十四日、十九日关于停战的原句印到三条校样上，依日期拉齐“条件”二字。</p><p class="note">三份文件的落款和说法各有来处。把发言人的质问连到它所针对的一行。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-51/0">新提议 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-57/13">《评国民党对战争责任问题的几种答案》 二月再翻旧账 §14</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-51/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-51/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-51/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-52" data-vol="4" data-type="证" data-state="plan" data-names="中共发言人关于命令国民党反动政府重新逮捕前日本侵华军总司令冈村宁次和逮捕国民党内战罪犯的谈话 CPC Statement Demanding That the Nanjing Reactionary Government Rearrest Okamura Yasuji and Detain the Kuomintang’s Civil War Criminals 南京反動政府に岡村寧次の再逮捕と国民党内戦犯罪人の拘禁を要求する中国共産党報道官の談話 ">
+  <div class="place"><span>Ⅳ · 52</span><time>1949-1-28</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-52/0">中共发言人关于命令国民党反动政府重新逮捕前日本侵华军总司令冈村宁次和逮捕国民党内战罪犯的谈话</a></h3>
+  <div class="leaf"><strong>构想　判决消息和再捕要求</strong><span>查证据</span></div>
+  <p>按日期打开冈村宁次案的裁判消息、重新逮捕的要求和南京方面的答复，逐项标出消息来自哪里。</p><p class="note">已经作出的裁判、发言人的主张、对方答复分别显示。没有见到判决书全文时，只读书中转述。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-52/1">冈村宁次案 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-53/0">《中共发言人关于和平条件必须包括惩办日本战犯和国民党战犯的声明》 南京的答复 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-52/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-52/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-52/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-53" data-vol="4" data-type="制" data-state="plan" data-names="中共发言人关于和平条件必须包括惩办日本战犯和国民党战犯的声明 CPC Statement on Punishing Japanese and Kuomintang War Criminals as a Condition for Peace 日本と国民党の戦争犯罪人の処罰を和平条件に含めることについての中国共産党報道官の声明 ">
+  <div class="place"><span>Ⅳ · 53</span><time>1949-2-5</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-53/0">中共发言人关于和平条件必须包括惩办日本战犯和国民党战犯的声明</a></h3>
+  <div class="leaf"><strong>构想　和谈的第一项</strong><span>照章办事</span></div>
+  <p>把一月的八条条件摊开，把二月声明中提到的惩办要求逐项移到对应位置，另列两方答复。</p><p class="note">同一案件在不同文书里，一处归入司法，一处列为和谈条件。两种处理主张分开显示。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-53/0">司法和谈判 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-50/0">《中共中央毛泽东主席关于时局的声明》 八条的第一条 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-53/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-53/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-53/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-54" data-vol="4" data-type="席" data-state="plan" data-names="把军队变为工作队 Turn the Army Into a Working Force 軍隊を工作隊に変えよう ">
+  <div class="place"><span>Ⅳ · 54</span><time>1949-2-8</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-54/0">把军队变为工作队</a></h3>
+  <div class="leaf"><strong>构想　进城前的一张缺员单</strong><span>换座位</span></div>
+  <p>沿街摆出学校、报馆、电台、工会、商店，把能办这些事的人逐一接到门口。</p><p class="note">有了进城的队伍，接办的事情还缺行家。再翻到二中全会讨论工作重心的地方。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-54/0">军队进城以前 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-58/6">《在中国共产党第七届中央委员会第二次全体会议上的报告》 工作重心的转移 §7</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-54/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-54/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-54/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-55" data-vol="4" data-type="图" data-state="plan" data-names="四分五裂的反动派为什么还要空喊“全面和平”？ Why Do the Disintegrating Reactionaries Still Clamour for “Comprehensive Peace”? 四分五裂した反動派はなぜなお「全面和平」を叫ぶのか ">
+  <div class="place"><span>Ⅳ · 55</span><time>1949-2-15</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-55/0">四分五裂的反动派为什么还要空喊“全面和平”？</a></h3>
+  <div class="leaf"><strong>构想　北平以外的“全面”</strong><span>对照地图</span></div>
+  <p>先点亮北平已经达成的地方解决，再把白崇禧、蒋介石和南京行政院的说法分别钉到图边。</p><p class="note">一地已达成的办法不能直接涂满全国。哪些说法有关地方盘算，听各家的话再判。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-55/0">从北平说起 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-51/0">《中共发言人评南京行政院的决议》 南京各有说法 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-55/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-55/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-55/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-56" data-vol="4" data-type="文" data-state="plan" data-names="国民党反动派由“呼吁和平”变为呼吁战争 The Kuomintang Reactionaries Turn from Appeals for Peace to Appeals for War 国民党反動派は和平の呼びかけから戦争の呼びかけに転じた ">
+  <div class="place"><span>Ⅳ · 56</span><time>1949-2-16</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-56/0">国民党反动派由“呼吁和平”变为呼吁战争</a></h3>
+  <div class="leaf"><strong>构想　报馆的两封来稿</strong><span>读两份文书</span></div>
+  <p>先按日期，再按公开发表和发往各党部、党报的对象，把两段话排成对开版。</p><p class="note">缩短战争和作战到底出现在不同日期、面对不同收件人。被评论者说的话与评论分印两栏。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-56/0">给党报的指示 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-52/0">《中共发言人关于命令国民党反动政府重新逮捕前日本侵华军总司令冈村宁次和逮捕国民党内战罪犯的谈话》 给记者的声明 §1</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-56/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-56/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-56/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-57" data-vol="4" data-type="证" data-state="plan" data-names="评国民党对战争责任问题的几种答案 On Several Answers to the Question of War Responsibility in China 中国の戦争責任問題に対するいくつかの回答を評す ">
+  <div class="place"><span>Ⅳ · 57</span><time>1949-2-18</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-57/0">评国民党对战争责任问题的几种答案</a></h3>
+  <div class="leaf"><strong>构想　把答复按人归档</strong><span>查证据</span></div>
+  <p>将谈破坏和平责任的几种说法按发言人装订，再把八项条件的第一项放在册边。</p><p class="note">接受商谈的起点与承认某项具体责任有别。作者指出的矛盾可回查各家的措辞。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-57/1">蒋介石的说法 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-57/7">李宗仁的说法 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-57/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-57/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-57/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-58" data-vol="4" data-type="图" data-state="scene" data-names="在中国共产党第七届中央委员会第二次全体会议上的报告 Report to the Second Plenary Session of the Seventh CPC Central Committee 中国共産党第七期中央委員会第二回全体会議での報告 ">
+  <div class="place"><span>Ⅳ · 58</span><time>1949-3-5</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-58/0">在中国共产党第七届中央委员会第二次全体会议上的报告</a></h3>
+  <div class="leaf"><strong>构想　九成在乡，工作到城</strong><span>对照地图</span></div>
+  <p>给分散的农业手工业和另一部分经济各着一色，再把工作重心的指针从乡村移往城市。</p><p class="note">指针移动，九成的估数不跟着变。作者把工作重心和经济比重放在了两个尺度上。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-58/13">约一成的现代工业 §14</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-58/14">约九成的个体经济 §15</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/lights/0">进现场　上海，换班 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/lights/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/lights/0">日本語</a></div><small>2 步对读</small></div>
+ </article>
+<article id="v4-59" data-vol="4" data-type="文" data-state="plan" data-names="党委会的工作方法 Methods of Work of Party Committees 党委員会の活動方法 ">
+  <div class="place"><span>Ⅳ · 59</span><time>1949-3-13</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-59/0">党委会的工作方法</a></h3>
+  <div class="leaf"><strong>构想　把通知送在会前</strong><span>读两份文书</span></div>
+  <p>在会议前后两次投递同一份议程，再把长篇说明改成精简的发言提纲。</p><p class="note">收到议程的早晚，影响到会的人能否先做准备。用那一条很短的原文给自己的删稿作对照。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-59/7">会前的安民告示 §8</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-59/8">会上精兵简政 §9</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-59/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-59/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-59/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-60" data-vol="4" data-type="证" data-state="plan" data-names="南京政府向何处去？ Whither the Nanjing Government? 南京政府はどこへ行くのか ">
+  <div class="place"><span>Ⅳ · 60</span><time>1949-4-4</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-60/0">南京政府向何处去？</a></h3>
+  <div class="leaf"><strong>构想　“四月一日”这几个字</strong><span>查证据</span></div>
+  <p>在正文的日期下展开注二，按人、地点和行动补在页边，再把正文与注释分色收回。</p><p class="note">当日报纸的读者熟知的事，今天要靠编注补上。作者随后作的政治判断仍留在正文一栏。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-60/3">四月四日的评论 §4</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-60/7">注里的学生游行 §8</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-60/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-60/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-60/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-61" data-vol="4" data-type="文" data-state="plan" data-names="向全国进军的命令 Order to Advance Nationwide 全国進軍命令 ">
+  <div class="place"><span>Ⅳ · 61</span><time>1949-4-21</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-61/0">向全国进军的命令</a></h3>
+  <div class="leaf"><strong>构想　署名下面还有纸</strong><span>读两份文书</span></div>
+  <p>把进军命令在署名处折起。先辨地方另订协定的条款，再展开下附文件，比较说话人和行文日期。</p><p class="note">一份命令里仍保留地方议和的办法。附在命令下的材料属于另一份文件。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-61/1">全国协定被拒 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-61/4">地方另订协定 §5</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-61/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-61/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-61/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-62" data-vol="4" data-type="制" data-state="scene" data-names="中国人民解放军布告 Proclamation of the Chinese People’s Liberation Army 中国人民解放軍布告 ">
+  <div class="place"><span>Ⅳ · 62</span><time>1949-4-25</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-62/0">中国人民解放军布告</a></h3>
+  <div class="leaf"><strong>构想　隔街的两间厂房</strong><span>照章办事</span></div>
+  <p>先按招牌给工厂登记，再翻股东册，把私营、官僚资本及夹有私人股份的情形逐项送审。</p><p class="note">两个招牌相仿，处理条文却不同。股权未查清的部分只登记待查。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-62/2">照常营业 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-62/3">接管和私股 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/lights/1">进现场　上海，换班 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/lights/1">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/lights/1">日本語</a></div><small>1 步对读</small></div>
+ </article>
+<article id="v4-63" data-vol="4" data-type="时" data-state="plan" data-names="中国人民解放军总部发言人为英国军舰暴行发表的声明 A Statement by the People’s Liberation Army Headquarters on British Warships’ Use of Force イギリス軍艦の暴行に関する中国人民解放軍総司令部報道官の声明 ">
+  <div class="place"><span>Ⅳ · 63</span><time>1949-4-30</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-63/0">中国人民解放军总部发言人为英国军舰暴行发表的声明</a></h3>
+  <div class="leaf"><strong>构想　长江上的四月和七月</strong><span>排年月</span></div>
+  <p>沿江标出声明提到的舰只和地点。先停在四月底，再翻到编注里七月的消息。</p><p class="note">军舰行动的经过和声明对航行权的主张分别可读。补叙的后事不能提前作当日的根据。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-63/0">四月的声明 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-63/2">七月的后事 §3</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-63/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-63/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-63/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-64" data-vol="4" data-type="席" data-state="plan" data-names="在新政治协商会议筹备会上的讲话 Speech at the Preparatory Meeting for the New Political Consultative Conference 新政治協商会議準備会での演説 ">
+  <div class="place"><span>Ⅳ · 64</span><time>1949-6-15</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-64/0">在新政治协商会议筹备会上的讲话</a></h3>
+  <div class="leaf"><strong>构想　筹备会发出请柬</strong><span>换座位</span></div>
+  <p>从六月十五日这张筹备会桌子出发，分别放置拟参加新政协的人、发言人所说的朋友和被排除者。</p><p class="note">筹备、开会和成立政府各是一步。讲话里列的对象不直接当作正式出席名单。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-64/1">筹备会的任务 §2</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-64/6">参加的范围 §7</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-64/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-64/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-64/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-65" data-vol="4" data-type="制" data-state="plan" data-names="论人民民主专政——纪念中国共产党二十八周年 On the People’s Democratic Dictatorship 人民民主独裁について ">
+  <div class="place"><span>Ⅳ · 65</span><time>1949-6-30</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-65/0">论人民民主专政——纪念中国共产党二十八周年</a></h3>
+  <div class="leaf"><strong>构想　一九四九年六月的名单</strong><span>照章办事</span></div>
+  <p>把作者列出的几类人同上下两段所列的权利逐行相连，保留“现阶段”字样。</p><p class="note">定义所包括的人和被排除的人同时看得见。每项权利都回指本文的主张和写作时间。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-65/15">对独裁的诘问 §16</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-65/16">人民的范围 §17</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-65/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-65/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-65/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-66" data-vol="4" data-type="文" data-state="plan" data-names="丢掉幻想，准备斗争 Discard Illusions and Prepare for Struggle 幻想を捨て、闘争に備えよ ">
+  <div class="place"><span>Ⅳ · 66</span><time>1949-8-14</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-66/0">丢掉幻想，准备斗争</a></h3>
+  <div class="leaf"><strong>构想　从一封信里剪出两条</strong><span>读两份文书</span></div>
+  <p>把艾奇逊信中谈已经发生的结局和谈今后做法的两处引文印在同一张纸上，划出时态。</p><p class="note">一处谈能否控制过去，一处谈以后应当怎样做。作者的质问另列在两条引文下。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-66/7">所不能控制的 §8</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-66/16">还要鼓励的 §17</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-66/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-66/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-66/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-67" data-vol="4" data-type="声" data-state="plan" data-names="别了，司徒雷登 Farewell, Leighton Stuart さらば、スチュアート ">
+  <div class="place"><span>Ⅳ · 67</span><time>1949-8-18</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-67/0">别了，司徒雷登</a></h3>
+  <div class="leaf"><strong>构想　送别的对象，劝说的对象</strong><span>听各方说</span></div>
+  <p>先循标题读到美国大使，再顺着闻一多、朱自清两段往下读，换一个听众重听结尾。</p><p class="note">文章说到的人未必是作者想劝说的人。切换听众会把不同的指称连到页边。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-67/0">大使离开南京 §1</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-67/13">闻一多和朱自清 §14</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-67/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-67/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-67/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-68" data-vol="4" data-type="证" data-state="plan" data-names="为什么要讨论白皮书？ Why It Is Necessary to Discuss the White Paper なぜ白書を論じる必要があるのか ">
+  <div class="place"><span>Ⅳ · 68</span><time>1949-8-28</time><span class="badge">待制作</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-68/0">为什么要讨论白皮书？</a></h3>
+  <div class="leaf"><strong>构想　白皮书的选稿桌</strong><span>查证据</span></div>
+  <p>照信中关于编书的说法给材料登记，逐一标明材料出自谁，有没有反对意见，还有哪些声音待查。</p><p class="note">收进批评材料和听取了哪些人是两道问题。只凭本文能核实到的引句，不能替整部白皮书编完目录。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-68/4">谁编的记录 §5</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-68/6">谁的舆论 §7</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#read/v4-68/0">先读原文 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#read/v4-68/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#read/v4-68/0">日本語</a></div><small></small></div>
+ </article>
+<article id="v4-69" data-vol="4" data-type="账" data-state="study" data-names="“友谊”，还是侵略？ “Friendship” or Aggression? 「友好」か、侵略か 两种援助总数|Two totals for aid|援助総額が二つある">
+  <div class="place"><span>Ⅳ · 69</span><time>1949-8-30</time><span class="badge">新试做</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-69/0">“友谊”，还是侵略？</a></h3>
+  <div class="leaf"><strong>试做　两种援助总数</strong><span>算一笔账</span></div>
+  <p>把文中转述的白皮书数字和作者一方的统计分别排到账尺上，统一换算到同一单位，再试着对账。</p><p class="note">可以比较两个概数，却不能从带“余”的总数推出精确差额。差在哪一项，仍须另找明细。</p>
+  <div class="sources"><span>互动出处</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-69/6">两项统计 §7</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-69/1">文中引艾奇逊来信 §2</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh&amp;study=v4-69#read/v4-69/0">试一试　两种援助总数 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en&amp;study=v4-69#read/v4-69/0">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja&amp;study=v4-69#read/v4-69/0">日本語</a></div><small>据本文</small></div>
+ </article>
+<article id="v4-70" data-vol="4" data-type="文" data-state="scene" data-names="唯心历史观的破产 The Bankruptcy of the Idealist Conception of History 観念論的歴史観の破綻 ">
+  <div class="place"><span>Ⅳ · 70</span><time>1949-9-16</time><span class="badge">原有现场</span></div>
+  <div class="piece"><h3><a class="open" href="../../落笔之前·木刻版.html?lang=zh#read/v4-70/0">唯心历史观的破产</a></h3>
+  <div class="leaf"><strong>构想　引号在何处收住</strong><span>读两份文书</span></div>
+  <p>让读者先在艾奇逊来信引句末尾合上引号，再把紧跟着的简括和评论分别排在下面。</p><p class="note">人口、土地和革命的关系到了下一句，已有作者自己的归纳。移动引号，便改变了一句话的归属。</p>
+  <div class="sources"><span>篇前对读</span><a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-70/2">信里说的吃饭问题 §3</a> <a class="source" href="../../落笔之前·木刻版.html?lang=zh#read/v4-70/3">毛泽东的概括 §4</a></div></div>
+  <div class="visit"><a class="enter" href="../../落笔之前·木刻版.html?lang=zh#walk/paper/1">进现场　落笔之前 ↗</a>
+  <div><a class="idiom" href="../../落笔之前·木刻版.html?lang=en#walk/paper/1">EN</a> <a class="idiom" href="../../落笔之前·木刻版.html?lang=ja#walk/paper/1">日本語</a></div><small>4 步对读</small></div>
+ </article></div>
+ <p id="empty" hidden>没有相符的篇目。可换个词，或清除筛选。</p>
+</main>
+<footer><span>段号从 1 起算，计入标题和编注。英、日文为工作译稿。构想中的场面与人物须另行核实。</span><a href="#lookup">回到筛选 ↑</a><a href="../mobile/index.html">手机试读记录</a></footer>
+<a id="return" hidden href="#lookup">↑ 筛选</a>
+<script>
+const el=id=>document.getElementById(id)
+const rows=Array.from(document.querySelectorAll('article'),node=>({node,text:(node.innerText+' '+node.dataset.names+' '+node.id).toLowerCase()}))
+const selectors=['q','vol','state','type']
+const buttons=[...document.querySelectorAll('.atlas button')]
+const query=new URLSearchParams(location.search)
+for(const id of selectors){
+ const field=el(id)
+ if(query.has(id))field.value=query.get(id)
+ field.addEventListener('input',()=>apply(true))
+}
+function apply(remember){
+ const q=el('q').value.trim().toLowerCase(),v=el('vol').value,s=el('state').value,t=el('type').value
+ let n=0,done=0
+ for(const {node,text} of rows){
+   const cur=node.dataset
+   node.hidden=!!((v&&cur.vol!==v)||(t&&cur.type!==t)||(s==='ready'?cur.state==='plan':s&&cur.state!==s)||(q&&!text.includes(q)))
+   if(!node.hidden){n++;if(cur.state!=='plan')done++}
+ }
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.vol?b.dataset.vol===v:b.dataset.state===s))
+ el('count').textContent=n+' / 159 篇　其中 '+done+' 篇可操作'
+ el('empty').hidden=!!n
+ if(remember){
+   const url=new URL(location.href)
+   for(const id of selectors)el(id).value?url.searchParams.set(id,el(id).value):url.searchParams.delete(id)
+   url.hash=''
+   try{history.replaceState(null,'',url)}catch{}
+ }
+}
+for(const b of buttons)b.addEventListener('click',()=>{
+ const id=b.dataset.vol?'vol':'state'
+ el(id).value=el(id).value===b.dataset[id]?'':b.dataset[id]
+ apply(true)
+ el('lookup').focus({preventScroll:true})
+ el('lookup').scrollIntoView()
+})
+el('clear').onclick=()=>{for(const id of selectors)el(id).value='';apply(true)}
+addEventListener('scroll',()=>{el('return').hidden=el('lookup').getBoundingClientRect().bottom>0},{passive:true})
+apply(false)
+</script>
+</body>
+</html>

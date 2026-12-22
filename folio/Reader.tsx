@@ -10,6 +10,8 @@ import {trail,nearby,safe,report,type Point} from './catalog'
 import {preface} from './preface'
 import {Fold} from './Fold'
 import {Sketch,SketchLink,sketches} from './Sketches'
+import {studies} from './studies'
+import {Study,StudyBack} from './Study'
 import './fold.css'
 import {cut} from './Cabinet'
 
@@ -109,7 +111,8 @@ export function Reader(){
  const positioned=useRef(-1)
  const offset=26
  const {speaking,play}=useVoice(id,l)
- const guide=preface(a), sketch=sketches[id]
+ const guide=preface(a), sketch=sketches[id],study=studies[id]
+ const [expandedStudy,setExpandedStudy]=useState(false)
  const toc=useMemo(()=>blocks.flatMap(([kind],n)=>kind==='h'?[n]:[]),[id])
  const refIndex=useMemo(()=>endnotes(id,blocks),[id])
  const readlines=useMemo(()=>blocks.map(([kind,raw],n)=>{
@@ -125,6 +128,7 @@ export function Reader(){
     </div>
     {((id==='v2-10'&&n===29)||(id==='v3-09'&&n===8))&&<EditionDetail id={id} n={n}/>}
     {sketch?.at===n&&<Sketch spec={sketch}/>}
+    {study?.sources.some(([i])=>i===n)&&<StudyBack spec={study}/>}
     {m?.note&&<button className="memo" onClick={()=>examine([id,n])}><NotebookPen/> {cut(m.note,'',94)}</button>}
     {!!entry.length&&<div className="inset">{entry.map(({visit:k,step})=><button key={k} data-walk={trail[k].id} onClick={()=>enter(k,step,n)}>
      <img loading="lazy" width="52" height="34" src={plate(trail[k].art)} alt=""/>
@@ -234,6 +238,7 @@ export function Reader(){
       </button>
      </div>
      {hasVariants(id)&&<p className="draft">{t(variantText)}</p>}
+     {study&&<Study spec={study} onExpanded={setExpandedStudy}/>}
      <Fold key={a.id} pair={guide.pair}/>
     </header>
     {readlines}
@@ -246,7 +251,7 @@ export function Reader(){
    <div className="after-book"/>
   </div>
   <nav className="book-foot">
-   <button data-back onClick={back} aria-label={sceneCaption+' · '+t(visit.name)} title={t(mem.moments[visit.id]!==undefined?'上次行程|Last scene|前の場面':'相关现场|Related scene|関連場面')+' · '+t(visit.name)}><CornerUpLeft/><span className="scene-short">{sceneCaption}</span><span className="scene-long">{t(visit.name)}</span></button>
+   {study&&expandedStudy?<StudyBack spec={study} bar/>:<button data-back onClick={back} aria-label={sceneCaption+' · '+t(visit.name)} title={t(mem.moments[visit.id]!==undefined?'上次行程|Last scene|前の場面':'相关现场|Related scene|関連場面')+' · '+t(visit.name)}><CornerUpLeft/><span className="scene-short">{sceneCaption}</span><span className="scene-long">{t(visit.name)}</span></button>}
    <button className="first" onClick={()=>read(id,0)}>{t('篇首|Top|冒頭')}</button>
    <PositionControl max={max}/>
 

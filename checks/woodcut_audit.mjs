@@ -18,6 +18,9 @@ const bundle=await build({
   "export {annotations} from './folio/annotations'",
   "export {eras,further,extraReading,forArticle} from './folio/atlas'",
   "export {sketches} from './folio/Sketches'",
+  "export {Study} from './folio/Study'",
+  "export {studies,studyLimits} from './folio/studies'",
+  "export * from './folio/studyMath'",
   "export {validDecision,isNoteMarker,normalMemory,getRoute,eraFor} from './folio/model'",
   "export {towns,tones,color,palette,familyOf,shape} from './src/epochs'",
   "export {tables,trans} from './src/book'",
@@ -116,6 +119,8 @@ for(const [id,{title,at,kind}] of Object.entries(sketches)){
 }
 assert.equal(Object.keys(sketches).length,6)
 console.log('Openings',ids.length,'passage pairs ·',cross,'across works ·',Object.keys(rules).length,'interactive diagrams on',Object.keys(sketches).length,'works')
+const {studyChecks,planData}=await import('./studies.mjs')
+studyChecks(mod.exports)
 
 const sources=new Set()
 function source(key,list){
@@ -220,7 +225,9 @@ if(process.argv.includes('--render')){
  const {renderChecks}=await import('./woodcut_render.mjs')
  renderChecks(mod.exports)
 }
+const {makeHistory}=await import('../folio/make-history.mjs')
+makeHistory(mod.exports,planData,process.argv.includes('--index'))
 if(process.argv.includes('--index')){
  const {makeIndex}=await import('../folio/make-index.mjs')
- makeIndex({rows,chapters,trail,eras,annotations,sketches,sourceBook,further,extraReading,tables,towns,includedNote})
+ makeIndex({rows,chapters,trail,eras,annotations,sketches,studies:mod.exports.studies,sourceBook,further,extraReading,tables,towns,includedNote})
 }

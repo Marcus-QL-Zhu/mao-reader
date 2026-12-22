@@ -65,6 +65,25 @@ export function MapDesk(){
  const [dual,split]=useState(false),[value,slide]=useState(45)
  const box=useRef<HTMLDivElement>(null)
  const chart=useRef<HTMLDivElement>(null)
+ useLayoutEffect(()=>{
+   const frame=chart.current,body=frame?.closest<HTMLElement>('.desk-body')
+   if(!frame||!body)return
+   // Keep the top of the chart in sight when a reader rotates after "Back to map".
+   const top=()=>frame.getBoundingClientRect().top-body.getBoundingClientRect().top
+   let w=frame.clientWidth,h=frame.clientHeight,aligned=false
+   const remember=()=>{
+     if(w===frame.clientWidth&&h===frame.clientHeight)aligned=Math.abs(top())<20
+   }
+   const observer=new ResizeObserver(()=>{
+     const next=frame.clientWidth
+     if(!next||!body.clientWidth||w===next&&h===frame.clientHeight)return
+     w=next;h=frame.clientHeight
+     if(aligned&&compact())body.scrollBy({top:top()-6,behavior:'instant'})
+   })
+   observer.observe(frame)
+   body.addEventListener('scroll',remember,{passive:true})
+   return ()=>{observer.disconnect();body.removeEventListener('scroll',remember)}
+ },[])
  const toRegion=(target:HTMLElement|null)=>{
    if(!target)return
    const body=target.closest<HTMLElement>('.desk-body')

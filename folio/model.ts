@@ -4,6 +4,7 @@ import {type Translate,type Words,type Visit,type Cue,type Point,trail,seat,safe
 import {relevant} from '../src/epochs'
 import {forArticle} from './atlas'
 import {annotations} from './annotations'
+import {studyLimits} from './studies'
 
 export const key='ink-woodcut.v3'
 export type Drawer='route'|'library'|'map'|'journal'|'guide'|'outline'|'note'|'settings'|'sources'|'fourteen'|'about'|''
@@ -15,12 +16,12 @@ export type Memory={
  last:string;read:string;point:number;focus:number;column?:Column
 }
 export type NoteVariant={printed:string;missing:boolean}
-export type Route={mode:'walk'|'read';id:string;at:number;fraction:number;column?:Column;visit:number;cue:number;pos:number}
+export type Route={mode:'walk'|'read';id:string;at:number;fraction:number;column?:Column;tryPage?:boolean;visit:number;cue:number;pos:number}
 export type Ink={
  t:Translate;mem:Memory;lang:Lang;route:Route;visit:Visit;cue:Cue;article:Article;
  patch:(p:Partial<Memory>)=>void;langTo:(l:Lang)=>void;setChoice:(id:string,n:number)=>void;choice:(id:string,defaultN?:number)=>number;
  draft:(id:string,s:string)=>void;toggleMark:(id:string,line:number,props?:Partial<Saved>)=>void;
- enter:(n:number,at?:number,from?:number)=>void;seek:(n:number)=>void;read:(id?:string,n?:number,exact?:boolean)=>void;back:()=>void;
+ enter:(n:number,at?:number,from?:number)=>void;seek:(n:number)=>void;read:(id?:string,n?:number,exact?:boolean)=>void;tryPage:(id:string)=>void;back:()=>void;
  drawer:Drawer;open:(d:Drawer)=>void;sources:(which?:Point)=>void;examine:(which:Point,variant?:NoteVariant)=>void;select:(n:number)=>void;
  mapFocus?:[string,string];inspectMap:(era:string,group:string)=>void;
  note:Point;variant?:NoteVariant;line:number;focus:(n:number,fraction:number,column?:Column)=>void;notify:(s:string)=>void;
@@ -69,6 +70,7 @@ export function validDecision(k:string,n:number){
  if(!/^[a-z][a-z0-9-]{0,40}$/.test(k)||!Number.isInteger(n)||n<(floors[k]??0))return false
  if(/^(?:lens|fields|clause|view)\d+$/.test(k))return n<=2
  if(/^(?:gate|saltline|marchsplit|shanghai|warcut|imprint|ridgearea|pressmap\w+|(?:ricepos|citypos|scrollvalley)\d+)$/.test(k))return n<=100
+ if(k.startsWith('study-'))return Object.hasOwn(studyLimits,k)&&n<=studyLimits[k]
  return n<=(bounds[k]??1)
 }
 export function normalMemory(s:Partial<Memory>,force?:string|null):Memory{

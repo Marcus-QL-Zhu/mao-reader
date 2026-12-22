@@ -30,8 +30,8 @@ function Opening(){
    <div id="shutter"/>
    <article id="page" className="paper">
     <span className="eyebrow">{t('第九件　农民诸禁|IX　Prohibitions imposed by the peasants|第九項　農民のさまざまな禁令')}</span>
-    <h2>{t(article.titles)}</h2>
-    <small>{t('毛泽东|Mao Zedong|毛沢東')}　·　{issued(article.date,lang)}　·　{t('原文节选|Working translation|試訳')}</small>
+    <h2>{lang==='en'?<><span className="full-heading">{t(article.titles)}</span><span className="pocket-heading" title={t(article.titles)}>The Peasant Movement in Hunan</span></>:t(article.titles)}</h2>
+    <small>{t('毛泽东|Mao Zedong|毛沢東')} · {issued(article.date,lang)} · {t('原文节选|Working translation|試訳')}</small>
     <p id="quotation">{ix<0?value:<>{value.slice(0,ix)}<mark>{mark}</mark>{value.slice(ix+mark.length)}</>}</p>
      <div className="note-plain">{t('农民协会，农民自己结的团体，乡下人简称农会。|Local peasants formed organisations known as peasant associations.|農民が自らつくった団体を農民協会といい、農会と略す。')}</div>
    <div className="actions"><button className="red" onClick={()=>read()}><BookOpen/>{t('接读全文|Full text|全文へ')} §76</button><button className="link" onClick={()=>sources()}>{t('版本与出处|Sources|出典')}</button></div>

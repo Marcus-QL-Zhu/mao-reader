@@ -1,0 +1,382 @@
+{
+  "html": "43eb92bb33980d7ba2012c04fa3bb30c4b967496d061006c39ae41a288239d1f",
+  "runs": [
+    [
+      "index",
+      320,
+      568,
+      "159 entries, filters, offline Japanese study"
+    ],
+    [
+      "index",
+      390,
+      844,
+      "159 entries, filters, offline Japanese study"
+    ],
+    [
+      "index",
+      1280,
+      810,
+      "159 entries, filters, offline Japanese study"
+    ],
+    [
+      "study",
+      "zh",
+      320,
+      568,
+      true,
+      {
+        "studies": 10,
+        "anchors": 25
+      }
+    ],
+    [
+      "study",
+      "zh",
+      390,
+      844,
+      true,
+      {
+        "studies": 10,
+        "anchors": 25
+      }
+    ],
+    [
+      "study",
+      "zh",
+      740,
+      360,
+      false,
+      {
+        "studies": 10,
+        "anchors": 10
+      }
+    ],
+    [
+      "study",
+      "zh",
+      1280,
+      810,
+      false,
+      {
+        "studies": 10,
+        "anchors": 10
+      }
+    ],
+    [
+      "study",
+      "en",
+      320,
+      568,
+      true,
+      {
+        "studies": 10,
+        "anchors": 25
+      }
+    ],
+    [
+      "study",
+      "en",
+      390,
+      844,
+      true,
+      {
+        "studies": 10,
+        "anchors": 25
+      }
+    ],
+    [
+      "study",
+      "en",
+      740,
+      360,
+      false,
+      {
+        "studies": 10,
+        "anchors": 10
+      }
+    ],
+    [
+      "study",
+      "en",
+      1280,
+      810,
+      false,
+      {
+        "studies": 10,
+        "anchors": 10
+      }
+    ],
+    [
+      "study",
+      "ja",
+      320,
+      568,
+      true,
+      {
+        "studies": 10,
+        "anchors": 25
+      }
+    ],
+    [
+      "study",
+      "ja",
+      390,
+      844,
+      true,
+      {
+        "studies": 10,
+        "anchors": 25
+      }
+    ],
+    [
+      "study",
+      "ja",
+      740,
+      360,
+      false,
+      {
+        "studies": 10,
+        "anchors": 10
+      }
+    ],
+    [
+      "study",
+      "ja",
+      1280,
+      810,
+      false,
+      {
+        "studies": 10,
+        "anchors": 10
+      }
+    ],
+    [
+      "continuity",
+      "zh",
+      null
+    ],
+    [
+      "continuity",
+      "en",
+      null
+    ],
+    [
+      "continuity",
+      "ja",
+      null
+    ],
+    [
+      "touch",
+      "zh",
+      320,
+      568,
+      null
+    ],
+    [
+      "touch",
+      "en",
+      320,
+      568,
+      null
+    ],
+    [
+      "touch",
+      "ja",
+      320,
+      568,
+      null
+    ],
+    [
+      "touch",
+      "ja",
+      360,
+      740,
+      null
+    ],
+    [
+      "touch",
+      "zh",
+      390,
+      844,
+      null
+    ],
+    [
+      "touch",
+      "en",
+      390,
+      844,
+      null
+    ],
+    [
+      "touch",
+      "ja",
+      390,
+      844,
+      null
+    ],
+    [
+      "touch",
+      "en",
+      430,
+      932,
+      null
+    ],
+    [
+      "layout",
+      "zh",
+      320,
+      568,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "en",
+      320,
+      568,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "ja",
+      320,
+      568,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "ja",
+      360,
+      740,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "zh",
+      390,
+      844,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "en",
+      390,
+      844,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "ja",
+      390,
+      844,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "en",
+      430,
+      932,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "zh",
+      568,
+      320,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "en",
+      568,
+      320,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "ja",
+      568,
+      320,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "ja",
+      740,
+      360,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "zh",
+      844,
+      390,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ],
+    [
+      "layout",
+      "en",
+      932,
+      430,
+      true,
+      {
+        "stops": 66,
+        "buttons": 132
+      }
+    ]
+  ],
+  "errors": [],
+  "edge": "159.0.4402.72"
+}

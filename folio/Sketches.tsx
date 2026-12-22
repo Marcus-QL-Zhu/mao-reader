@@ -1,4 +1,4 @@
-import {useRef,type ReactNode} from 'react'
+import {useRef,useLayoutEffect,type ReactNode} from 'react'
 import {ArrowUp,ChevronDown,FoldVertical} from 'lucide-react'
 import {useInk} from './model'
 import {safe,type Point} from './catalog'
@@ -53,9 +53,14 @@ function Go({to,children}:{to:Point;children:ReactNode}){
  return <button className="sketch-to" onClick={()=>read(...to,true)}>{children}<span>§ {to[1]+1} ↗</span></button>
 }
 export function Sketch({spec}:{spec:SketchDef}){
- const {t,read,article}=useInk()
+ const {t,read,route,article}=useInk()
  const ref=useRef<HTMLDetailsElement>(null)
  const {kind}=spec
+ useLayoutEffect(()=>{
+  if(!route.tryPage||!ref.current)return
+  if(ref.current.open)bringHere(ref.current)
+  else ref.current.open=true
+ },[route])
  const illustrative=kind==='council'||kind==='counts'
  return <details id="reading-plate" className="sketch" ref={ref} data-sketch={kind} onToggle={e=>{if(e.currentTarget.open)bringHere(ref.current)}}>
   <summary>

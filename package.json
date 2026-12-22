@@ -9,6 +9,7 @@
     "verify:woodcut": "python -X utf8 checks/folio_verify.py",
     "test:woodcut:gestures": "node checks/woodcut_playback.mjs",
     "verify:woodcut:mobile": "python -X utf8 checks/mobile_woodcut.py",
+    "verify:woodcut:studies": "python -X utf8 checks/study_verify.py",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build && node scripts/portable.mjs",
     "preview": "vite preview --host 127.0.0.1",

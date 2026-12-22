@@ -96,6 +96,11 @@ def test_touch(browser,lang,w,h):
         p.wait_for_selector('#page:not([inert])')
         mark('paper')
         assert p.locator('#page .actions').evaluate('el=>el.clientWidth>=el.parentElement.clientWidth-1')
+        assert p.locator('#quotation').evaluate("""q=>{
+            const actions=q.parentNode.querySelector('.actions'),s=getComputedStyle(q)
+            const room=actions.getBoundingClientRect().top-q.getBoundingClientRect().top-parseFloat(s.paddingTop)
+            return room>=2*parseFloat(s.lineHeight)-1
+        }"""),(label,'excerpt header hides the quotation')
         tap(p,'#page .red')
         p.wait_for_selector('#reader[data-article="v1-02"]')
         assert p.input_value('.book-foot input')=='75'
@@ -174,9 +179,21 @@ def test_touch(browser,lang,w,h):
         assert p.locator('.map-slot').evaluate('el=>el.getBoundingClientRect().top<innerHeight*.5')
         resize(h,w)
         mark('rotated-map')
+        assert p.locator('.map-slot').evaluate("""chart=>{
+            const scale=chart.querySelector('[data-scale]').getBoundingClientRect()
+            const north=chart.querySelector('[data-north]').getBoundingClientRect()
+            const body=chart.closest('.desk-body').getBoundingClientRect()
+            const labels=[...chart.querySelectorAll('.chart-point')].map(n=>n.getBoundingClientRect())
+            return north.top>=body.top-1&&scale.bottom<=body.bottom+1&&
+                !labels.some(b=>b.top<scale.bottom&&b.left<scale.right&&b.bottom>scale.top&&b.right>scale.left)
+        }"""),(label,'map edge or overlapping scale')
         p.go_back()
         p.wait_for_selector('#desk',state='detached')
         mark('rotated-scene')
+        assert p.locator('[data-pick="cooperative"] button[aria-pressed=true]').evaluate("""b=>{
+            const r=b.getBoundingClientRect(),pane=b.closest('.script-roll').getBoundingClientRect()
+            return r.top>=pane.top-.6&&r.bottom<=pane.bottom+.6&&b.contains(document.elementFromPoint(r.right-4,r.top+r.height*.5))
+        }"""),(label,'selected action hidden on rotation')
         tap(p,'.read-this')
         assert p.input_value('.book-foot input')=='41'
         mark('rotated-book')

@@ -47,9 +47,32 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
    const roll=ref.current!,key=visit.id+'/'+route.cue
    expand(false)
    roll.scrollTop=scrolls.get(key)||0
-   const save=()=>{if(roll.clientWidth)scrolls.set(key,roll.scrollTop)}
+   let anchor:HTMLButtonElement|null=null, width=roll.clientWidth, height=roll.clientHeight
+   const save=()=>{
+     if(!roll.clientWidth||roll.clientWidth!==width||roll.clientHeight!==height)return
+     scrolls.set(key,roll.scrollTop)
+     if(anchor){
+       const {top,bottom}=anchor.getBoundingClientRect(),pane=roll.getBoundingClientRect()
+       if(top>=pane.bottom||bottom<=pane.top)anchor=null
+     }
+   }
+   const remember=(event:MouseEvent)=>{
+     anchor=event.target instanceof Element?event.target.closest<HTMLButtonElement>('[data-pick] button'):null
+   }
+   // Keep the last choice under the reader's eyes through a rotation, including while the map is open.
+   const resize=new ResizeObserver(()=>{
+     if(!roll.clientWidth||!roll.clientHeight)return
+     if(width===roll.clientWidth&&height===roll.clientHeight)return
+     width=roll.clientWidth;height=roll.clientHeight
+     if(!anchor?.isConnected)return
+     const {top,bottom}=anchor.getBoundingClientRect(),pane=roll.getBoundingClientRect()
+     if(bottom>pane.bottom-8)roll.scrollBy({top:bottom-pane.bottom+8,behavior:'instant'})
+     else if(top<pane.top+8)roll.scrollBy({top:top-pane.top-8,behavior:'instant'})
+   })
+   resize.observe(roll)
+   roll.addEventListener('click',remember,true)
    roll.addEventListener('scroll',save,{passive:true})
-   return ()=>{roll.removeEventListener('scroll',save)}
+   return ()=>{resize.disconnect();roll.removeEventListener('scroll',save);roll.removeEventListener('click',remember,true)}
  },[route.cue])
  useLayoutEffect(()=>{
    const roll=ref.current!,foot=roll.parentElement!
@@ -76,10 +99,11 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
      {children}
     </div>
    </div>
-   <div className="roll-more"><button onClick={()=>ref.current?.scrollBy({top:ref.current.clientHeight*.72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})} aria-label={t('向下读本幕|Read further|続きを読む')}>↓</button></div>
+
    <div className="frame-print">
     <button className="read-this" onClick={()=>read(...aid,true)} title={t(article.titles)}>
      <BookOpen/><span><small>{t(foot(aid)?'读编注|Edition note|編者注':'读原段|In the text|本文へ')}　·　§ {aid[1]+1}{lang!=='zh'?'　'+t('译稿|Draft|試訳'):''}</small><b>{t(article.titles)}</b></span><ArrowRight/>
+   <div className="roll-more"><button onClick={()=>ref.current?.scrollBy({top:ref.current.clientHeight*.72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})} aria-label={t('向下读本幕|Read further|続きを読む')}>↓</button></div>
     </button>
     <button className="icon expand-text" title={viewLabel} aria-label={viewLabel} aria-expanded={wideText} onClick={()=>expand(!wideText)}>{wideText?<PanelTopOpen/>:<PanelTopClose/>}</button>
     <button className="icon" title={t('本幕出处|Scene sources|この場面の出典')} onClick={()=>sources(aid)}><ScrollText/></button>

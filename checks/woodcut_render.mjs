@@ -37,6 +37,9 @@ export function renderChecks(api){
        const body=draw(path,Reader,{prefs})
        same(decode(body.match(/<h1>(.*?)<\/h1>/s)[1]),t(a.titles),id+' title')
        assert(body.includes('class="orientation"')&&body.includes('class="front-scene"'),id+' orientation')
+        const spec=api.studies[id]
+        assert.equal((body.match(/data-study="/g)||[]).length,spec?1:0,id+' study link')
+        assert.equal((body.match(/class="study-back"/g)||[]).length,spec?.sources.length??0,id+' return links')
        assert.equal((body.match(/class="edition-detail"/g)||[]).length,['v2-10','v3-09'].includes(id)?1:0,id+' editorial annotation')
        if(id==='v2-10')assert.match(body,/遵议会议[\s\S]*?遵[义義]/)
        if(id==='v3-09')assert.match(body,/㘎[\s\S]*?www\.shidianguji\.com/)

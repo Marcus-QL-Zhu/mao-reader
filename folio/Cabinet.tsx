@@ -1,4 +1,6 @@
 import {useRef,useState,useLayoutEffect,useMemo,useDeferredValue} from 'react'
+import {studies} from './studies'
+import {sketches} from './Sketches'
 import {compact} from './mobile'
 import {ArrowDownRight,ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,Bookmark,BookMarked,ChevronDown,ChevronLeft,ChevronRight,Compass,Download,FileText,Languages,LibraryBig,Map as MapIcon,NotebookPen,Search,Upload,X,BookmarkCheck,Settings2,ScrollText,Volume2,Play} from 'lucide-react'
 import {languages,locales,tables,num,vol,saveFile,issued,find,linkKey,type Article,type Lang,type Saved} from '../src/book'
@@ -118,42 +120,51 @@ function RouteList(){
   <button className="link" onClick={()=>open('about')}>{t(ui.about)} <ArrowRight/></button>
  </div>
 }
-const shelf={text:'',vol:0}
+const shelf={text:'',vol:0,activities:false}
+const activity=(id:string)=>studies[id]||sketches[id]
 export function cut(s:string,q='',chars=72){
  const at=q?s.toLowerCase().indexOf(q.toLowerCase()):-1
  const start=at<0?0:Math.max(0,at-20),end=start+Math.max(chars,q.length+30)
  return <>{start>0?'…':''}{at<0?s.slice(0,end):<>{s.slice(start,at)}<mark>{s.slice(at,at+q.length)}</mark>{s.slice(at+q.length,end)}</>}{end<s.length?'…':''}</>
 }
 function Library(){
- const {t,lang,mem,read,open,route}=useInk()
+ const {t,lang,mem,read,tryPage,open,route}=useInk()
  const [q,search]=useState(shelf.text),[which,volume]=useState(shelf.vol)
+ const [only,restrict]=useState(shelf.activities)
  const filter=useDeferredValue(q).trim().toLowerCase()
- const results=useMemo(()=>tables.meta.filter(a=>!which||a.vol===which).flatMap(a=>{
-  if(!filter||a.titles.some(x=>x.toLowerCase().includes(filter)))return [{a,i:-1,s:''}]
+ const results=useMemo(()=>tables.meta.filter(a=>(!which||a.vol===which)&&(!only||activity(a.id))).flatMap(a=>{
+   const name=activity(a.id)?.title
+   if(filter&&name&&name.split('|').some(s=>s.toLowerCase().includes(filter)))return [{a,i:-2,s:''}]
+   if(!filter||a.titles.some(x=>x.toLowerCase().includes(filter)))return [{a,i:-1,s:''}]
   const i=tables.cn[a.id].findIndex(([,s],n)=>s.toLowerCase().includes(filter)||atText([a.id,n],lang).toLowerCase().includes(filter))
   if(i===-1)return []
   const x=atText([a.id,i],lang)
   return [{a,i,s:x.toLowerCase().includes(filter)?x:zh(a.id,i)}]
- }),[lang,which,filter])
+ }),[lang,which,filter,only])
  const resume=Object.values(mem.spots).sort((x,y)=>y.when-x.when).slice(0,3)
  return <div className="library">
   <div className="fixed-tools">
    <div className="fields"><Search/><input value={q} type="search" placeholder={t('查篇名或全文|Search titles and text|題名・全文を検索')} aria-label={t(ui.filter)} onChange={e=>{shelf.text=e.target.value;search(shelf.text)}}/></div>
    <div className="volumes">{[0,1,2,3,4].map(k=><button key={k} aria-pressed={which===k} onClick={()=>{shelf.vol=k;volume(k)}}>{k?vol(k,lang):t(ui.all)}</button>)}</div>
   </div>
-  {!filter&&resume.length>0&&<div className="resume-list">
+  <button className="only-activities" aria-pressed={only} onClick={()=>{shelf.activities=!only;restrict(!only)}}>
+    <i aria-hidden="true">{only?'✓':''}</i>
+    <span>{t('只看有篇内互动的文章|Only works with activities|体験付きの篇だけを表示')}</span>
+  </button>
+  {!only&&!filter&&resume.length>0&&<div className="resume-list">
    <b>{t(ui.resume)}</b>
    {resume.map(v=><button onClick={()=>read(v.id)} key={v.id}>{t(find(v.id)!.titles)} <small>§ {v.line+1}</small></button>)}
   </div>}
-  <div className="result-count"><span>{filter?t('含此词的篇目|Works with a match|該当作品'):t(collection)}　<b>{results.length}</b> / 159</span><button onClick={()=>open('about')}>{t('版本|Edition|版について')} <ArrowUpRight/></button></div>
-  <ol className="work-list" key={filter+which}>
+  <div className="result-count"><span>{only?t('篇内互动|In-text activities|本文で体験'):filter?t('含此词的篇目|Works with a match|該当作品'):t(collection)}　<b>{results.length}</b> / 159</span><button onClick={()=>open('about')}>{t('版本|Edition|版について')} <ArrowUpRight/></button></div>
+  <ol className="work-list" key={filter+which+only}>
    {results.map(({a,i,s},index)=><li key={a.id}>
     {(!index||a.vol!==results[index-1].a.vol)&&<h3>{vol(a.vol,lang)}</h3>}
-    <button data-work={a.id} aria-current={route.mode==='read'&&route.id===a.id?'page':undefined} onClick={()=>read(a.id,filter&&i>=0?i:undefined,!!filter&&i>=0)}>
+    <button data-work={a.id} aria-current={route.mode==='read'&&route.id===a.id?'page':undefined} onClick={()=>(only&&i<0)||i===-2?tryPage(a.id):read(a.id,filter&&i>=0?i:undefined,!!filter&&i>=0)}>
      <span>{num(a.order)}</span>
-     <div><b>{cut(t(a.titles),filter,220)}</b><small>{issued(a.date,lang)}{mem.spots[a.id]&&!filter?'　·　'+t('接读|Resume|続き')+' § '+(mem.spots[a.id].line+1):''}</small>{s&&<p>{cut(s,filter,lang==='en'?125:56)}</p>}</div>
+     <div><b>{cut(t(a.titles),filter,220)}</b><small>{issued(a.date,lang)}{mem.spots[a.id]&&!only&&!filter?'　·　'+t('接读|Resume|続き')+' § '+(mem.spots[a.id].line+1):''}</small>{(only||i===-2)&&activity(a.id)&&<em>{t('互动|Activity|体験')}　{cut(t(activity(a.id).title),filter,140)}</em>}{s&&<p>{cut(s,filter,lang==='en'?125:56)}</p>}</div>
      <ChevronRight/>
     </button>
+    {!only&&i!==-2&&activity(a.id)&&<button className="try-here" onClick={()=>tryPage(a.id)}><em>{t('互动|Activity|体験')}　{t(activity(a.id).title)}</em><ArrowUpRight/></button>}
    </li>)}
   </ol>
   {filter&&!results.length&&<p className="micro">{t('试试较短的词，或换一卷。|Try a shorter phrase or another volume.|短い語か、ほかの巻でお試しください。')}</p>}
