@@ -1,0 +1,15 @@
+{
+  "suite": "hosted",
+  "exit": 0,
+  "seconds": 21.39,
+  "artifacts": {
+    "落笔之前.html": "470fcd353b2dd6f21319e7c11709cbb1f3192ab3a9cee1bf7ea0618c54379755",
+    "before-the-ink-web.zip": "9e47a3a7bd5d6032e04c402bd15fd03e9d257c458553a9eb7660cb87eeb7497e"
+  },
+  "output": [
+    "Pass: direct hash, language selector, hosted bilingual format and reading position.",
+    "Pass: layers, zoom, drag, recenter, overlay.",
+    "Pass: Back dismisses map, quote detour returns to the active scene, animated village walk.",
+    "Pass: static assets, 13 text files, fonts, source list, no unrequested remote connections."
+  ]
+}

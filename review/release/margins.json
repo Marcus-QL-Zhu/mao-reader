@@ -1,0 +1,17 @@
+{
+  "suite": "margins",
+  "exit": 0,
+  "seconds": 40.97,
+  "artifacts": {
+    "落笔之前.html": "470fcd353b2dd6f21319e7c11709cbb1f3192ab3a9cee1bf7ea0618c54379755",
+    "before-the-ink-web.zip": "9e47a3a7bd5d6032e04c402bd15fd03e9d257c458553a9eb7660cb87eeb7497e"
+  },
+  "output": [
+    "zh extract position 395.09375 395.09375",
+    "OK two-way reading, history and privacy zh 1440",
+    "en extract position 287.015625 287.015625",
+    "OK two-way reading, history and privacy en 390",
+    "ja extract position 441.84375 441.84375",
+    "OK two-way reading, history and privacy ja 768"
+  ]
+}

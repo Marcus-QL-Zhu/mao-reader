@@ -1,0 +1,46 @@
+.primer-invite{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;gap:16px;border-block:1px solid var(--line);padding:16px 0;margin:2px 0 15px;}
+.primer-invite div span,.primer-invite>span,.lexicon-head,.lexicon-head label,.primer-lexicon summary,.term-names{display:flex;align-items:center;gap:8px}
+.primer-invite span{font:500 13px/1.6 var(--sans);color:var(--red);flex-shrink:0}
+.primer-invite span svg{flex:none}
+.primer-invite strong{display:block;font:560 17px/1.65 var(--serif);margin-top:4px;text-wrap:pretty;}
+.primer-invite:hover strong,.primer-lexicon summary:hover{color:var(--red)}
+.primer-main h3{margin:10px 0 13px;font:620 22px/1.55 var(--serif)}
+.primer-main p,.primer-lexicon p{font-size:16px;line-height:1.85;margin:0 0 16px}
+.primer-main .source-list{flex-direction:row;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.primer-main .source-link{font-size:13px;text-align:left}
+.primer-links{display:grid;justify-items:start;gap:14px;margin:15px 0 18px}
+.primer-sheet .text-btn{text-align:left;font-size:14px;line-height:1.6}
+.primer-sheet .text-btn svg{flex:none}
+.lexicon-head{padding:12px 0;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line)}
+.lexicon-head .cluster{gap:18px}
+.lexicon-head button{font-size:14px;border-bottom:2px solid transparent;padding:7px 0;color:var(--muted)}
+.lexicon-head button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+.lexicon-head label{border:1px solid var(--line);padding:7px 12px;border-radius:4px;font-size:13px;color:var(--muted);max-width:100%}
+.lexicon-head input{font-size:14px;border:none;background:none;color:var(--ink);width:min(205px,55vw);padding:3px}
+.primer-lexicon summary{cursor:pointer;font:560 17px/1.4 var(--serif);padding:13px 0;list-style:none}
+.primer-lexicon summary::-webkit-details-marker{display:none}
+.primer-lexicon summary svg{flex:none}
+.primer-lexicon summary small{font:13px var(--sans);white-space:nowrap;color:var(--muted);margin-left:auto}
+.primer-lexicon details{border-bottom:1px solid var(--line)}
+.primer-lexicon details[open]{padding-bottom:16px}
+.primer-lexicon details[open] summary svg{transform:rotate(90deg)}
+.primer-lexicon details[open] summary{color:var(--red)}
+.primer-lexicon details p{margin-bottom:9px;font-size:15px}
+.term-names{gap:9px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.term-names span+span:before{content:'·';margin-right:9px}
+.primer-lexicon .text-btn{margin-top:12px}
+.source-warning{font-size:13px;line-height:1.75;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;margin:15px 0}
+.read-settings select{font:15px var(--sans);color:var(--ink);padding:7px 14px;background:var(--paper);border:1px solid var(--line);border-radius:3px}
+.paired .primer-invite{margin-bottom:0;border-bottom:none}
+@media(max-width:660px){
+ .primer-invite{flex-direction:column;gap:6px;align-items:stretch;padding:12px 0;margin:5px 0}
+ .primer-invite>span{align-self:flex-end}
+ .primer-invite strong{font-size:16px}
+ .primer-main h3{font-size:19px}
+ .lexicon-head label{width:100%}
+ .lexicon-head input{width:100%}
+}
+@media(max-width:379px){.read-actions .percent{display:none}.reader-tools .read-nav .quiet{padding:0;width:27px}.read-actions .icon,.read-nav .icon{width:33px}}
+.context-map{display:flex;align-items:center;gap:8px;margin:12px 0 8px;color:var(--red);font-size:14px;line-height:1.6;text-align:left}
+.context-map svg{flex-shrink:0}
+.raid-dates{font:15px/1.9 var(--serif);color:var(--green)}

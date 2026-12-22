@@ -1,0 +1,159 @@
+v1-01|An Analysis of the Classes in Chinese Society|中国社会の各階級の分析
+v1-02|Report on an Investigation of the Peasant Movement in Hunan|湖南農民運動視察報告
+v1-03|Why Can Red Political Power Exist in China?|中国の赤色政権はなぜ存続できるのか
+v1-04|The Struggle in the Jinggang Mountains|井岡山の闘争
+v1-05|On Correcting Mistaken Ideas in the Party|党内の誤った思想を正すことについて
+v1-06|A Single Spark Can Start a Prairie Fire|小さな火花もやがて野原を焼きつくす
+v1-07|Oppose Book Worship|書物崇拝に反対する
+v1-08|We Must Pay Attention to Economic Work|経済活動に注意を払わなければならない
+v1-09|How to Analyse the Classes in the Countryside|農村の階級をどう分析するか
+v1-10|Our Economic Policy|われわれの経済政策
+v1-11|Care for the People’s Livelihood and Pay Attention to Methods of Work|大衆の生活に関心をもち、活動方法に注意を払おう
+v1-12|On Tactics Against Japanese Imperialism|日本帝国主義に反対する戦術について
+v1-13|Problems of Strategy in China’s Revolutionary War|中国革命戦争の戦略問題
+v1-14|A Statement on Chiang Kai-shek’s Statement|蒋介石の声明に関する声明
+v1-15|The Tasks of the Chinese Communist Party in the Period of Resistance to Japan|抗日戦争期における中国共産党の任務
+v1-16|Win the Millions for the United National Front Against Japan|幾千万の大衆を抗日民族統一戦線に結集するために
+v1-17|On Practice|実践論
+v1-18|On Contradiction|矛盾論
+v2-01|Policies, Measures and Prospects for Resisting Japan’s Invasion|日本の進攻に抵抗する方針、方策と前途
+v2-02|Mobilise All Forces for Victory in the War of Resistance|すべての力を動員して抗戦の勝利をかちとろう
+v2-03|Combat Liberalism|自由主義に反対する
+v2-04|Urgent Tasks Following Cooperation Between the Kuomintang and the Communist Party|国共合作成立後の差し迫った任務
+v2-05|Interview with the British Journalist James Bertram|イギリス人記者ベルトラムとの談話
+v2-06|The Situation and Tasks After the Fall of Shanghai and Taiyuan|上海・太原陥落後の抗日戦争の情勢と任務
+v2-07|Proclamation of the Shaanxi–Gansu–Ningxia Border Region Government and the Rear Administration of the Eighth Route Army|陝甘寧辺区政府・八路軍後方留守処の布告
+v2-08|Problems of Strategy in Guerrilla War Against Japan|抗日遊撃戦争の戦略問題
+v2-09|On Protracted War|持久戦論
+v2-10|The Role of the Chinese Communist Party in the National War|民族戦争における中国共産党の地位
+v2-11|Independence and Initiative Within the United Front|統一戦線における独立自主の問題
+v2-12|Problems of War and Strategy|戦争と戦略の問題
+v2-13|The May Fourth Movement|五四運動
+v2-14|The Direction of the Youth Movement|青年運動の方向
+v2-15|Oppose Activities Aimed at Capitulation|投降活動に反対する
+v2-16|Reactionaries Must Be Punished|反動派を制裁しなければならない
+v2-17|Interview with a New China Daily Reporter on the New International Situation|新しい国際情勢について『新華日報』記者と語る
+v2-18|Interview with Three Correspondents from the Central News Agency, Saodang Bao and Xinmin Bao|中央通信社・『掃蕩報』・『新民報』の三記者との談話
+v2-19|The Identity of Interests Between the Soviet Union and All Humanity|ソ連の利益と全人類の利益の一致
+v2-20|Introducing The Communist|『共産党人』創刊の辞
+v2-21|The Present Situation and the Party’s Tasks|当面の情勢と党の任務
+v2-22|Recruit Large Numbers of Intellectuals|知識人を大いに受け入れよう
+v2-23|The Chinese Revolution and the Chinese Communist Party|中国革命と中国共産党
+v2-24|Stalin Is a Friend of the Chinese People|スターリンは中国人民の友人である
+v2-25|In Memory of Norman Bethune|ベチューンをしのぶ
+v2-26|On New Democracy|新民主主義論
+v2-27|Overcome the Danger of Capitulation and Strive for a Turn for the Better|投降の危険を克服し、時局の好転をめざそう
+v2-28|Unite All Anti-Japanese Forces and Oppose the Anti-Communist Diehards|すべての抗日勢力を団結させ、反共頑迷派に反対しよう
+v2-29|Ten Demands on the Kuomintang|国民党に対する十項目の要求
+v2-30|Introducing The Chinese Worker|『中国工人』創刊の辞
+v2-31|We Must Emphasise Unity and Progress|団結と進歩を強調しなければならない
+v2-32|New Democratic Constitutional Government|新民主主義の憲政
+v2-33|Political Power in the Anti-Japanese Base Areas|抗日根拠地の政権問題
+v2-34|Current Problems of Tactics in the Anti-Japanese United Front|当面の抗日統一戦線における戦術問題
+v2-35|Boldly Expand the Anti-Japanese Forces and Resist Attacks by the Anti-Communist Diehards|抗日勢力を大胆に拡大し、反共頑迷派の攻撃に抵抗しよう
+v2-36|Unity to the End|最後まで団結しよう
+v2-37|On Policy|政策について
+v2-38|Order and Statement on the Southern Anhui Incident|皖南事件に関する命令と談話
+v2-39|The Situation After Repulsing the Second Anti-Communist Onslaught|第二次反共高潮を撃退した後の時局
+v2-40|A Review of the Repulse of the Second Anti-Communist Onslaught|第二次反共高潮撃退の総括
+v3-01|Preface and Postscript to Rural Surveys|『農村調査』の序文とあとがき
+v3-02|Reform Our Study|われわれの学習を改造しよう
+v3-03|Expose the Plot for a Munich in the Far East|極東のミュンヘンをもくろむ陰謀を暴露せよ
+v3-04|On the International United Front Against Fascism|反ファシズム国際統一戦線について
+v3-05|Speech at the Shaanxi–Gansu–Ningxia Border Region Assembly|陝甘寧辺区参議会での演説
+v3-06|Rectify the Party’s Style of Work|党の活動作風を正そう
+v3-07|Oppose Stereotyped Party Writing|党八股に反対する
+v3-08|Talks at the Yan’an Forum on Literature and Art|延安文芸座談会での講話
+v3-09|A Policy of Vital Importance|きわめて重要な一政策
+v3-10|The Turning Point in the Second World War|第二次世界大戦の転換点
+v3-11|Celebrating the Twenty-Fifth Anniversary of the October Revolution|十月革命二十五周年を祝う
+v3-12|Economic and Financial Problems in the War of Resistance|抗日戦争期の経済問題と財政問題
+v3-13|Some Questions Concerning Methods of Leadership|指導方法に関する若干の問題
+v3-14|Challenge to the Kuomintang|国民党にただす
+v3-15|Launch Campaigns for Rent Reduction, Production, Support for Government and Care for the People in the Base Areas|根拠地で減租、生産、政府支持・人民愛護の運動を展開しよう
+v3-16|On the Eleventh Plenary Session of the Kuomintang Central Executive Committee and the Second Session of the Third People’s Political Council|国民党第十一回中央総会と第三期国民参政会第二回会議を評す
+v3-17|Get Organised!|組織しよう
+v3-18|Our Study and the Current Situation|学習と時局
+v3-19|Serve the People|人民に奉仕する
+v3-20|On Chiang Kai-shek’s Double Tenth Speech|蒋介石の双十節演説を評す
+v3-21|The United Front in Cultural Work|文化活動における統一戦線
+v3-22|We Must Learn to Do Economic Work|経済活動を学ばなければならない
+v3-23|Guerrilla Areas Can Also Engage in Production|遊撃区でも生産活動はできる
+v3-24|Two Possible Destinies for China|中国の二つの運命
+v3-25|On Coalition Government|連合政府論
+v3-26|The Foolish Old Man Who Moved the Mountains|愚公、山を移す
+v3-27|On Army Production for Self-Sufficiency and the Importance of Rectification and Production Campaigns|軍隊の自給生産と整風・生産運動の重要性
+v3-28|The Hurley–Chiang Kai-shek Farce Has Collapsed|ハーレーと蒋介石の茶番劇は破綻した
+v3-29|On the Danger of Hurley’s Policy|ハーレーの政策の危険性を評す
+v3-30|Telegram to William Z. Foster|フォスター同志への電報
+v3-31|The Last Round Against the Japanese Invaders|日本侵略軍との最後の戦い
+v4-01|The Situation and Our Policy After Victory in the War of Resistance|抗日戦争勝利後の時局とわれわれの方針
+v4-02|Chiang Kai-shek Is Provoking Civil War|蒋介石は内戦を挑発している
+v4-03|Two Telegrams from the Commander-in-Chief of the Eighteenth Group Army to Chiang Kai-shek|第十八集団軍総司令から蒋介石への二通の電報
+v4-04|On a Statement by Chiang Kai-shek’s Spokesman|蒋介石の代弁者の談話を評す
+v4-05|CPC Central Committee Notice on Peace Negotiations with the Kuomintang|国民党との和平交渉に関する中国共産党中央の通知
+v4-06|On the Chongqing Negotiations|重慶交渉について
+v4-07|The Truth About the Kuomintang Offensive|国民党の進攻の真相
+v4-08|Rent Reduction and Production Are Essential to Defending the Liberated Areas|減租と生産は解放区を守る二つの要である
+v4-09|Guidelines for Work in the Liberated Areas in 1946|一九四六年の解放区の活動方針
+v4-10|Build Consolidated Base Areas in the Northeast|東北に確固たる根拠地を築こう
+v4-11|Some Assessments of the Current International Situation|当面の国際情勢に関するいくつかの評価
+v4-12|Smash Chiang Kai-shek’s Offensive in a War of Self-Defence|自衛戦争によって蒋介石の進攻を粉砕しよう
+v4-13|Interview with the American Journalist Anna Louise Strong|アメリカ人記者アンナ・ルイーズ・ストロングとの談話
+v4-14|Concentrate a Superior Force to Destroy Enemy Forces One by One|優勢な兵力を集中し、敵を各個に撃破する
+v4-15|The Truth About US “Mediation” and the Prospects for Civil War in China|アメリカの「調停」の真相と中国内戦の前途
+v4-16|A Three-Month Review|三か月の総括
+v4-17|Welcome a New High Tide of the Chinese Revolution|中国革命の新たな高揚を迎えよう
+v4-18|Two CPC Central Committee Documents on the Temporary Evacuation of Yan’an and the Defence of the Border Region|延安の一時放棄と陝甘寧辺区の防衛に関する党中央の二文書
+v4-19|Operational Policy for the Northwest|西北戦場の作戦方針
+v4-20|Chiang Kai-shek’s Government Is Besieged by the Entire People|蒋介石政府はすでに全国人民に包囲されている
+v4-21|The Strategy for the Second Year of the War of Liberation|解放戦争第二年の戦略方針
+v4-22|Manifesto of the Chinese People’s Liberation Army|中国人民解放軍宣言
+v4-23|Order Reissuing the Three Main Rules of Discipline and the Eight Points for Attention|三大規律・八項注意を再公布する中国人民解放軍総司令部の訓令
+v4-24|The Present Situation and Our Tasks|当面の情勢とわれわれの任務
+v4-25|On Establishing a System of Reports|報告制度の確立について
+v4-26|On Certain Important Questions of Current Party Policy|党の当面の政策に関するいくつかの重要問題
+v4-27|The Democratic Movement in the Army|軍隊内の民主運動
+v4-28|Different Land Reform Tactics for Different Regions|地域に応じた土地改革の戦術
+v4-29|Correcting “Left” Errors in Land Reform Publicity|土地改革宣伝における「左」の誤りを正す
+v4-30|Essential Points of Land Reform in the Newly Liberated Areas|新解放区における土地改革の要点
+v4-31|On Policy Towards Industry and Commerce|商工業政策について
+v4-32|On the National Bourgeoisie and Enlightened Gentry|民族ブルジョアジーと開明的な紳士について
+v4-33|On the Great Victory in the Northwest and the New Ideological Education Campaign in the Liberation Army|西北の大勝と解放軍の新しい整軍運動を評す
+v4-34|A Circular on the Situation|情勢に関する通報
+v4-35|Speech at a Conference of Cadres in the Shanxi–Suiyuan Liberated Area|晋綏幹部会議での演説
+v4-36|Talk to the Editorial Staff of the Jin-Sui Daily|『晋綏日報』編集部との談話
+v4-37|Telegram to the Luoyang Front Command After the Recapture of Luoyang|洛陽再占領後、洛陽前線司令部に送った電報
+v4-38|Tactics for Rural Work in the Newly Liberated Areas|新解放区の農村活動の戦術問題
+v4-39|Land Reform and Party Consolidation in 1948|一九四八年の土地改革と整党活動
+v4-40|Operational Policy for the Liaoshen Campaign|遼瀋戦役の作戦方針
+v4-41|On Strengthening the Party Committee System|党委員会制度の整備について
+v4-42|Circular on the September Meeting|九月会議に関する通知
+v4-43|Operational Policy for the Huaihai Campaign|淮海戦役の作戦方針
+v4-44|Revolutionary Forces of the World, Unite Against Imperialist Aggression!|全世界の革命勢力は団結し、帝国主義の侵略に反対しよう
+v4-45|A Major Change in China’s Military Situation|中国の軍事情勢の重大な変化
+v4-46|Operational Policy for the Beiping–Tianjin Campaign|平津戦役の作戦方針
+v4-47|A Call to Du Yuming and His Forces to Surrender|杜聿明らへの投降勧告書
+v4-48|Carry the Revolution Through to the End|革命を最後まで遂行しよう
+v4-49|On War Criminals Suing for Peace|戦犯の和平要求を評す
+v4-50|Statement by Mao Zedong, Chairman of the CPC Central Committee, on the Present Situation|中国共産党中央委員会主席毛沢東の時局に関する声明
+v4-51|A CPC Spokesman on the Resolution of the Nanjing Executive Yuan|南京行政院の決議に対する中国共産党報道官の論評
+v4-52|CPC Statement Demanding That the Nanjing Reactionary Government Rearrest Okamura Yasuji and Detain the Kuomintang’s Civil War Criminals|南京反動政府に岡村寧次の再逮捕と国民党内戦犯罪人の拘禁を要求する中国共産党報道官の談話
+v4-53|CPC Statement on Punishing Japanese and Kuomintang War Criminals as a Condition for Peace|日本と国民党の戦争犯罪人の処罰を和平条件に含めることについての中国共産党報道官の声明
+v4-54|Turn the Army Into a Working Force|軍隊を工作隊に変えよう
+v4-55|Why Do the Disintegrating Reactionaries Still Clamour for “Comprehensive Peace”?|四分五裂した反動派はなぜなお「全面和平」を叫ぶのか
+v4-56|The Kuomintang Reactionaries Turn from Appeals for Peace to Appeals for War|国民党反動派は和平の呼びかけから戦争の呼びかけに転じた
+v4-57|On Several Answers to the Question of War Responsibility in China|中国の戦争責任問題に対するいくつかの回答を評す
+v4-58|Report to the Second Plenary Session of the Seventh CPC Central Committee|中国共産党第七期中央委員会第二回全体会議での報告
+v4-59|Methods of Work of Party Committees|党委員会の活動方法
+v4-60|Whither the Nanjing Government?|南京政府はどこへ行くのか
+v4-61|Order to Advance Nationwide|全国進軍命令
+v4-62|Proclamation of the Chinese People’s Liberation Army|中国人民解放軍布告
+v4-63|A Statement by the People’s Liberation Army Headquarters on British Warships’ Use of Force|イギリス軍艦の暴行に関する中国人民解放軍総司令部報道官の声明
+v4-64|Speech at the Preparatory Meeting for the New Political Consultative Conference|新政治協商会議準備会での演説
+v4-65|On the People’s Democratic Dictatorship|人民民主独裁について
+v4-66|Discard Illusions and Prepare for Struggle|幻想を捨て、闘争に備えよ
+v4-67|Farewell, Leighton Stuart|さらば、スチュアート
+v4-68|Why It Is Necessary to Discuss the White Paper|なぜ白書を論じる必要があるのか
+v4-69|“Friendship” or Aggression?|「友好」か、侵略か
+v4-70|The Bankruptcy of the Idealist Conception of History|観念論的歴史観の破綻

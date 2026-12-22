@@ -1,0 +1,53 @@
+.dispatch-card{display:flex;justify-content:space-between;gap:28px;align-items:center;text-align:left;width:100%;margin:-12px 0 46px;padding:26px clamp(25px,3vw,55px);background:linear-gradient(110deg,var(--card),transparent);border-block:1px solid var(--line)}
+.dispatch-card h2{margin:10px 0 8px}
+.dispatch-card .link-line{flex:none}
+.dispatch-card p{font:500 16px/1.65 var(--serif)}
+.dispatch-card:hover h2{color:var(--red)}
+.archive-top,.archive-top div,.blind-picks,.archive-next,.archive-memo label{display:flex;align-items:center;gap:12px}
+.archive-top{justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:38px}
+.archive-top div button{padding:5px 14px;border-bottom:2px solid transparent;font:590 18px var(--western);color:var(--muted)}
+.archive-top button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+.dossier{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,50fr);gap:min(6vw,105px);align-items:start;padding:0 0 60px}
+.dossier aside{position:sticky;top:24px}
+.dossier figure{position:relative;aspect-ratio:1.65;max-height:42vh;margin:0 0 24px;overflow:hidden}
+.dossier figure img{object-position:50% 48%;width:100%;height:100%;object-fit:cover}
+.dossier figure figcaption{position:absolute;right:10px;bottom:10px;color:white;background:#0d211bbf;font-size:11px;padding:5px 8px;border-radius:2px}
+.dossier aside h1{font:700 clamp(30px,3vw,54px)/1.3 var(--serif);margin:10px 0 18px;text-wrap:balance}
+.dossier aside>p:last-child{font:470 18px/1.75 var(--serif);max-width:38em}
+.archive-quotes{display:grid;gap:16px;margin:0 0 12px}
+.archive-quotes blockquote{border:1px solid var(--line);background:var(--card);padding:26px clamp(25px,2.6vw,56px);display:grid;grid-template-columns:24px 1fr;gap:12px;box-shadow:0 2px 4px #39231008;align-items:baseline}
+.archive-quotes b{color:var(--red);font:500 17px var(--western)}
+.archive-quotes span{font:540 clamp(21px,1.65vw,29px)/1.5 var(--western);text-align:left}
+.archive-quotes small{grid-column:2;color:var(--muted);font-size:16px;line-height:1.7}
+.dossier-body>h3,.dossier .prose h3{font:600 21px/1.6 var(--serif);margin:26px 0 14px}
+.dossier-body .prose h2{font-size:clamp(22px,1.8vw,36px);margin:6px 0 18px;line-height:1.42}
+.dossier-body .prose>.kicker:not(:first-child){margin-top:30px}
+.dossier-body .prose>.source-link{margin:-5px 0 18px}
+.dossier-body .prose>.quote-link{margin:0 0 16px}
+.dossier-body .prose>small{font:14px/1.6 var(--sans);color:var(--muted)}
+.blind-picks{flex-wrap:wrap;gap:9px;margin:8px 0 24px}
+.blind-picks .secondary{padding:10px 13px;font-size:15px;line-height:1.5}
+.blind-picks [aria-pressed=true]{background:var(--green);color:white}
+.archive-reply{border-left:2px solid var(--red);padding-left:12px}
+.archive-memo{border-block:1px solid var(--line);margin:24px 0;padding:25px 0}
+.archive-memo label{font-size:16px}
+.archive-memo textarea{margin:15px 0 10px}
+.archive-next{text-align:left;margin:32px 0 10px;font:550 18px/1.6 var(--serif);color:var(--red)}
+.archive-next svg{flex:none}
+@media(max-width:900px){
+ .dossier{display:block;width:min(100%,640px);margin:auto;padding-bottom:35px}
+ .dossier aside{position:static;margin-bottom:24px}
+ .dossier figure{aspect-ratio:2.25;margin-bottom:17px}
+ .dossier aside h1{margin:8px 0 10px}
+ .archive-top{padding:12px 0;margin-bottom:18px}
+ .dispatch-card{display:block;margin-top:0;padding:21px 0;background:none}
+ .dispatch-card .link-line{margin-top:14px}
+}
+@media(max-width:580px){
+ .archive-quotes blockquote{padding:18px;grid-template-columns:14px 1fr;gap:8px}
+ .archive-quotes span{font-size:19px}
+ .archive-quotes small{font-size:15px}
+ .dossier aside>p:last-child{font-size:16px}
+ .dispatch-card h2{font-size:22px}
+ .dispatch-card .kicker{font-size:12px;letter-spacing:0}
+}

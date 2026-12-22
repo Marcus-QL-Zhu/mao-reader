@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>落笔之前 · 木刻版实机预览</title>
+<link rel="icon" href="./web/seal.svg">
+<style>
+@font-face{font-family:Book;src:url(./web/fonts/SC.woff2) format("woff2");font-display:swap;font-weight:400 900}
+*{box-sizing:border-box}
+:root{--page:#191914;--paper:#f5e6c7;--red:#ec794f;--dim:#c5b493;--rule:#c9ad7740;color-scheme:dark}
+body,h1,p,figure,nav{margin:0}
+body{font:16px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;background:radial-gradient(ellipse at center,#38352b,transparent 75%),var(--page);color:var(--paper)}
+a,button{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation}
+button{cursor:pointer;background:none;border:none;padding:0}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#folio{max-width:2200px;min-height:100vh;min-height:100svh;margin:auto;padding-inline:clamp(18px,3vw,64px);display:flex;flex-direction:column}
+header,header a,footer,.change,nav,.number,.action{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:20px}
+header{min-height:72px;border-bottom:1px solid var(--rule);letter-spacing:.08em;font-size:14px}
+header a{gap:12px}header strong{font:800 21px/1.1 Book,serif;letter-spacing:.145em}
+header img{width:29px;transform:rotate(-3deg)}
+header small{margin-left:8px;padding-left:22px;border-left:1px solid var(--rule);font-size:13px;letter-spacing:.15em;color:var(--dim)}
+header .begin{font-size:14px;white-space:nowrap}
+main{display:grid;flex:1;gap:clamp(22px,3vw,60px);grid-template-columns:minmax(0,1fr) clamp(255px,21vw,395px);align-items:center;padding-block:clamp(18px,2vw,45px)}
+figure{display:flex;align-items:center;justify-content:center;gap:min(1.3vw,26px);min-width:0}
+figure a{min-width:0;display:block;box-shadow:0 24px 48px #05060453,0 0 0 1px var(--rule);cursor:zoom-in}
+figure img{width:auto;max-width:100%;height:auto;max-height:calc(100svh - 210px);display:block}
+figcaption{font:14px/1.5 "Segoe UI",sans-serif}
+aside{align-self:center;display:flex;flex-direction:column;align-items:flex-start}
+.number{font-size:13px;color:var(--dim);gap:15px;font-variant-numeric:tabular-nums;letter-spacing:.12em}
+.number span{color:var(--red);font:italic 39px Georgia,serif}
+small#caption{display:block;color:#e4a97d;font-size:13px;line-height:1.6;letter-spacing:.18em;margin-top:36px;border-top:2px solid #b44b30;padding-top:14px}
+h1{font:760 clamp(33px,2.73vw,62px)/1.28 Book,serif;letter-spacing:.04em;text-wrap:balance;margin:14px 0 16px}
+p{font:500 clamp(17px,1.27vw,24px)/1.89 Book,serif;color:#eadabd;text-wrap:pretty}
+.action{gap:24px;background:#a53720;border:1px solid #fae7bc1f;color:#fff3da;font-size:15px;padding:11px 19px;margin-top:30px}
+.action:hover{background:#c44529;color:#fff}
+.action b{font-size:18px}
+.change{gap:15px;margin-top:36px;width:100%}
+.change button{border:1px solid #e4c99866;display:inline-flex;align-items:center;justify-content:center;width:49px;height:44px;font-size:23px}
+.change small{font-size:12px;color:#ccbc9d;line-height:1.6}
+footer{flex-wrap:wrap;border-top:1px solid var(--rule);padding-block:16px;font-size:12px;color:#baa98b}
+footer span{letter-spacing:.12em}nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{padding:9px 8px;color:#d4c09e;line-height:1.4;font-size:13px;letter-spacing:.04em;position:relative}
+nav button[aria-current]{background:#943a26;color:var(--paper)}nav button[data-divider]{margin-left:14px}
+@media (max-height:630px) and (min-width:881px){header{min-height:52px}.change{margin-top:18px}small#caption{margin-top:13px;padding-top:9px}.action{margin-top:14px}h1{font-size:29px;margin:7px 0}p{font-size:16px}figure img{max-height:none}}
+@media(max-width:1070px){footer{gap:9px}footer span{display:none}}
+@media(max-width:880px){
+ #folio{width:min(100%,790px);padding-inline:clamp(14px,4vw,28px)}
+ header{min-height:59px;font-size:12px}header img{width:24px}header strong{font-size:18px}header small{letter-spacing:.04em;padding-left:12px;margin:0}
+ main{display:flex;flex-direction:column;padding-block:21px;justify-content:center;gap:20px}
+ figure{width:100%;gap:10px}figure img{max-height:52svh}
+ aside{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px}
+ .number{grid-column:2;grid-row:1;justify-self:end;gap:8px;font-size:11px}.number span{font-size:24px}
+ small#caption{grid-row:1;grid-column:1;font-size:12px;border:0;margin:0;padding:0}
+ h1,p{grid-column:1/-1;margin:0}h1{font-size:29px}p{font-size:16px;line-height:1.72}
+ .change,.action{margin-top:6px}.action{width:fit-content;font-size:14px;gap:13px;padding:7px 15px}.change small{display:none}.change{gap:10px}.change button{width:42px;height:42px}
+ nav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:100%;gap:3px}
+ nav button,nav button[data-divider]{padding:10px 0;margin:0}
+}
+@media(max-width:510px){header small{display:none}header .begin{font-size:13px}}
+</style>
+</head>
+<body><div id="folio">
+<header><a href="../落笔之前·木刻版.html"><img alt="" src="./web/seal.svg"><strong>落笔之前</strong><small>木刻版　·　浏览器实机截图</small></a><a class="begin" href="../落笔之前·木刻版.html#walk/chair/0">从头开始　↗</a></header>
+<main>
+ <figure id="frame" aria-label="点图查看原尺寸"></figure>
+ <aside>
+  <div class="number"><span id="count">01</span><div id="total"></div></div>
+  <small id="caption"></small>
+  <h1 aria-live="polite" id="title"></h1>
+  <p id="lead"></p>
+  <a class="action" id="open">进入这一页 <b>↗</b></a>
+  <div class="change"><button id="prev" aria-label="上一幅">←</button><button id="next" aria-label="下一幅">→</button><small>左右键翻看<br>点图查看原尺寸</small></div>
+ </aside>
+</main>
+<footer><nav aria-label="画面序号"></nav><span>电脑与模拟窄屏　·　插图为创作</span></footer>
+</div>
+<script>
+const shots=[
+ [
+  "第一段　·　湖南五县",
+  "换肩",
+  "人坐在轿里，轿杠压在别人的肩上。先把帘子拉开，再到轿外去。",
+  "walk/chair/0",
+  "open"
+ ],
+ [
+  "第一段　·　湖南五县",
+  "轿外",
+  "禁人坐轿，轿夫跟着失业。读到下一页，看看他们自己主张怎么办。",
+  "walk/chair/2",
+  "bearer"
+ ],
+ [
+  "第一段　·　湖南五县",
+  "三笔账",
+  "拦下米船。米留在了本地，挑夫这一趟的脚钱却落了空。换个人，再算一遍。",
+  "walk/rice/2",
+  "walk-rice-2"
+ ],
+ [
+  "第一段　·　湖南五县",
+  "祠堂门里",
+  "推开门。一席酒，谁能上桌，谁能在族里开口，牵连着白果女子的一场争执。",
+  "walk/hall/0",
+  "walk-hall-0"
+ ],
+ [
+  "第二段　·　城乡之间",
+  "渡海的书",
+  "日历翻回一九〇五年。在东京试印《民报》报头，再追查一本书经过的几种语言。",
+  "walk/print/0",
+  "ink"
+ ],
+ [
+  "第二段　·　城乡之间",
+  "两处枪声",
+  "五月十五日的纱厂，五月三十日的街头。把两处枪声分开，再替工人选个收信人。",
+  "walk/mill/1",
+  "walk-mill-1"
+ ],
+ [
+  "第三段　·　抗战八年",
+  "两封急电",
+  "凭四月十一日的来电，先写一行标题。五月那封送到后，回头看看哪几个字写早了。",
+  "walk/war/0",
+  "received"
+ ],
+ [
+  "第三段　·　抗战八年",
+  "台下的人",
+  "米市的三个人走上了皮影戏台。他们听了同一句开场白，各有话说。",
+  "walk/stage/1",
+  "walk-stage-1"
+ ],
+ [
+  "第三段　·　抗战八年",
+  "两份记录",
+  "同一个人到延安第六天写的两句话，先分头读。翻过署名，再读九月的记录。",
+  "walk/observer/0",
+  "walk-observer-2"
+ ],
+ [
+  "第四段　·　战后四年",
+  "一封家书",
+  "重庆会谈纪要见了报。把签字同已经办到的事分开，再给家里写信。",
+  "walk/talks/0",
+  "walk-talks-2"
+ ],
+ [
+  "第四段　·　战后四年",
+  "重新分田",
+  "把同一份土地法带到三处村庄，看看各地从哪一步做起。田块为示意。",
+  "walk/land/1",
+  "walk-land-1"
+ ],
+ [
+  "第四段　·　战后四年",
+  "上海，换班",
+  "在一九二五年的上海设法叫机器停下。到了一九四九年，却要守住电厂，使机器照旧转动。",
+  "walk/lights/0",
+  "walk-lights-0"
+ ],
+ [
+  "第四段　·　战后四年",
+  "落笔之前",
+  "挑几幅画，把赞同的、怀疑的、还得查一查的分开记。最后保存一册带图的札记。",
+  "walk/paper/2",
+  "walk-paper-2"
+ ],
+ [
+  "书中　·　时局图",
+  "泾县与盐城",
+  "读到皖南事变这一篇，点“时局图”。图上的署名、地点和日期可以对着左边的文字看。",
+  "read/v2-38/1",
+  "map-jan41"
+ ],
+ [
+  "书中　·　两段对读",
+  "两家都租种田地",
+  "点篇首的“对读”，把富农和中农的两段摆在一起。换个先后次序，再看各家的收入从哪里来。",
+  "read/v1-09/0",
+  "both"
+ ],
+ [
+  "书中　·　设例",
+  "两本户口账",
+  "同样是七户，人口却不同。打开篇首小图，换一本册子，比较户数和人数各占全村几成。",
+  "read/v4-30/0",
+  "diagram-counts"
+ ],
+ [
+  "窄屏　·　英日文",
+  "在手机上读",
+  "英文和日文各有自己的排版。这里是浏览器模拟的手机尺寸。点任一张看原图。",
+  "read/v3-12/0",
+  [
+   "en-390-diagram-council",
+   "ja-390-diagram-grain",
+   "en-390-map-may47"
+  ],
+  "ja"
+ ]
+]
+const $=s=>document.querySelector(s)
+const actions=shots.map(([c,h],i)=>{
+ const button=document.createElement('button')
+ button.textContent=String(i+1).padStart(2,'0')
+ button.title=h;button.setAttribute('aria-label',(i+1)+'　'+h)
+ if(i&&shots[i-1][0]!==c)button.setAttribute('data-divider','')
+ button.onclick=()=>select(i)
+ $('nav').append(button)
+ return button
+})
+let current=0
+$('#total').textContent='/ '+shots.length+'　幅'
+function select(n){
+ const i=current=(n+shots.length)%shots.length
+ const [c,h,p,path,art,lang='zh']=shots[i]
+ $('#count').textContent=actions[i].textContent
+ $('#caption').textContent=c
+ $('#title').textContent=h;$('#lead').textContent=p
+ $('#open').href='../落笔之前·木刻版.html?lang='+lang+'#'+path
+ $('#frame').replaceChildren()
+ for(const src of (Array.isArray(art)?art:['zh-1440-'+art])){
+  const a=document.createElement('a')
+  a.href='./proofs/'+src+'.png'
+  const img=document.createElement('img')
+  img.src=a.href;img.alt=h+'　'+(src.includes('-390-')?src.startsWith('ja')?'日文窄屏':'英文窄屏':'中文桌面')
+  a.append(img);$('#frame').append(a)
+ }
+ actions.forEach((btn,j)=>{if(i===j)btn.setAttribute('aria-current','true');else btn.removeAttribute('aria-current')})
+ try{history.replaceState(null,'','#'+(i+1))}catch{}
+}
+$('#prev').onclick=()=>select(current-1)
+$('#next').onclick=()=>select(current+1)
+window.addEventListener('keydown',ev=>{
+ if(ev.metaKey||ev.ctrlKey||ev.altKey)return
+ if(ev.key==='ArrowLeft')select(current-1)
+ if(ev.key==='ArrowRight')select(current+1)
+})
+const resume=()=>{const i=Number(location.hash.slice(1));select(i>0&&i<=shots.length&&Number.isInteger(i)?i-1:0)}
+resume();window.addEventListener('hashchange',resume)
+</script>
+</body>
+</html>

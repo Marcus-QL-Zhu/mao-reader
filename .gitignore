@@ -1,0 +1,45 @@
+.cache/
+node_modules/
+dist/
+checks/screens/
+*.zip
+*.log
+__pycache__/
+*.pyc
+落笔之前.html
+
+# Generated distributions, rebuilt from the tracked sources
+/落笔之前·木刻版.html
+/一张租帖·试读.html
+/换肩·美术与技术提案.html
+/folio/web/
+
+# Keep the curated gallery, ignore repeated browser captures
+/folio/proofs/*
+!/folio/proofs/zh-1440-open.png
+!/folio/proofs/zh-1440-bearer.png
+!/folio/proofs/zh-1440-walk-rice-2.png
+!/folio/proofs/zh-1440-walk-hall-0.png
+!/folio/proofs/zh-1440-ink.png
+!/folio/proofs/zh-1440-walk-mill-1.png
+!/folio/proofs/zh-1440-received.png
+!/folio/proofs/zh-1440-walk-stage-1.png
+!/folio/proofs/zh-1440-walk-observer-2.png
+!/folio/proofs/zh-1440-walk-talks-2.png
+!/folio/proofs/zh-1440-walk-land-1.png
+!/folio/proofs/zh-1440-walk-lights-0.png
+!/folio/proofs/zh-1440-walk-paper-2.png
+!/folio/proofs/zh-1440-map-jan41.png
+!/folio/proofs/zh-1440-both.png
+!/folio/proofs/zh-1440-diagram-counts.png
+!/folio/proofs/en-390-diagram-council.png
+!/folio/proofs/ja-390-diagram-grain.png
+!/folio/proofs/en-390-map-may47.png
+
+# Developer-local environment
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171714">
+<title>换肩　｜　落笔之前　视觉与技术提案</title>
+<style>@fonts@
+@css@</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4V20M16 4V20" stroke-width="4"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 4.5 17M3 4V10H9"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M3 12H21 M14 5L21 12L14 19"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 9L22 15M22 9L16 15"/></symbol>
+ <symbol id="loud" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M15 8Q20 12 15 16M18 5Q26 12 18 19"/></symbol>
+ <symbol id="mesh" viewBox="0 0 24 24"><path d="M3 5L11 2L21 6L19 21L9 18L2 20Z M11 2L9 18M3 5L9 18L21 6M11 2L19 21M2 20L11 2"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M5 9L12 16L19 9"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15"/></symbol>
+</defs></svg>
+<main>
+<section id="film" aria-label="《换肩》分镜与材质实验">
+ <header class="mast">
+  <div class="brand"><img src="@seal@" width="32" alt=""><b>落笔之前</b><span>美术与技术提案</span></div>
+  <div class="issue"><i></i> 试镜　01<span>／</span>湖南农民运动考察报告</div>
+  <a class="goBelow" href="#method">看制作拆解 <svg><use href="#down"/></svg></a>
+ </header>
+ <div class="stage" id="stage" data-phase="0" aria-label="向右拖动帘布，也可用下方时间轴、左右键和空格键">
+  <div id="inside">
+   <img class="plate" src="@field@" alt="木刻构想。田间的农人抬起头，远处有人挑担经过。" draggable="false">
+   <div class="jamb jambLeft"></div><div class="jamb jambTop"></div><div class="jamb jambBottom"></div>
+   <div class="matte"></div>
+   <div id="backup"></div><canvas id="cloth" aria-hidden="true"></canvas>
+   <div id="title">
+    <div class="coverType"><div class="date">湖南 · 湘乡<br>一九二六至一九二七</div><h1>换肩</h1>
+     <div class="swatch"><i></i><i></i><i></i><i></i></div>
+    </div>
+   </div>
+   <div class="gesture" id="gesture"><span><svg><use href="#next"/></svg></span><b>向右拖开轿帘</b></div>
+   <div id="gloss">布面拆解　/　<span id="technical">网格</span></div>
+  </div>
+  <div id="outside">
+    <img class="plate" src="@shoulder@" alt="木刻构想。肩上压着轿杠的轿工，右后方露出一小角朱红帘布。" draggable="false">
+    <div class="caption"><small>湘乡　·　轿外</small><strong>“你们打轿子，<br>反倒替阔人省了钱……”</strong><span>《湖南农民运动考察报告》节录</span></div>
+  </div>
+  <div id="shutter"></div>
+  <article id="page" aria-hidden="true" inert>
+   <div class="bookbar"><span>毛泽东选集　第一卷</span><nav id="languages" aria-label="原文及试译"><button data-lang="zh" aria-pressed="true">中</button><button data-lang="en" aria-pressed="false" lang="en">EN</button><button data-lang="ja" aria-pressed="false" lang="ja">日</button></nav></div>
+   <div class="story"><p class="rubric" id="rubric"></p><h2 id="paperTitle"></h2><div id="quotation"></div></div>
+   <div class="source"><span id="credit"></span><a target="_blank" rel="noreferrer" href="@source@">查底本 <svg><use href="#arrow"/></svg></a></div>
+  </article>
+  <span class="label" id="label">原画构想　·　非史料影像</span>
+  <div class="tag" id="fallback" hidden>静帧模式</div>
+ </div>
+ <div class="transport">
+  <div class="time"><button id="playBtn" aria-label="播放"><svg><use href="#play"/></svg><span>播放</span></button>
+    <div class="nums"><span id="elapsed">00.0</span><small> / 12.0 s</small></div>
+  </div>
+  <div class="track">
+    <div class="strip"><input type="range" aria-label="分镜进度" id="seek" min="0" max="1200" value="0" step="1">
+     <div class="stops"><button class="stop" data-stop="0" aria-current="step">轿中</button><button class="stop" data-stop="1">掀帘</button><button class="stop" data-stop="2">轿外</button><button class="stop" data-stop="3">原文</button></div>
+    </div>
+  </div>
+  <div class="tools">
+   <button id="grid" aria-pressed="false" title="查看帘布网格"><svg><use href="#mesh"/></svg><span>看网格</span></button>
+   <button id="sound" aria-label="开启声场" aria-pressed="false" title="开启声场"><svg><use href="#silent"/></svg></button>
+   <button id="expand" aria-label="全屏" title="全屏"><svg><use href="#full"/></svg></button>
+  </div>
+ </div>
+</section>
+<section class="sheet" id="method">
+ <div class="inner">
+  <div class="superline"><span>落笔之前　/　制作手记</span><a href="#film">回到试镜 ↑</a></div>
+  <header class="editorial"><div><div class="eyebrow">第一张　　视觉与运动</div><h2>两幅木刻，<br>一帘之隔。</h2></div>
+   <div><p>在轿里，乘客看得见秧田，听得见脚步，却看不见是谁在走。到了轿外，帘子只剩拳头大的一角。前一镜里最不起眼的声音，到这一镜，才看见它的来处。</p>
+    <p class="fine">这份分镜用两幅静态原画定机位，浏览器负责画朱红帘布、处理拖动和合成声音。人物步态、面部表演及实地录音均未制作。</p></div>
+  </header>
+  <section class="storyboard">
+   <article><b class="number">01</b><div><small>0 — 5 秒 　/　遮挡</small><h3>从轿里望出去</h3><p>远景留纸白，用灰蓝压低山势。近处一幅帘布挡住半边田。横向拖动会改变帘布的展开宽度、褶深和露出的田野。试把帘子收拢，再拖回来。</p><button type="button" data-cue="grid">只看三维网格 <svg><use href="#arrow"/></svg></button></div></article>
+   <article><b class="number">02</b><div><small>5 — 9 秒 　/　遮幅切镜</small><h3>在落脚的一刻换位</h3><p>一笔浓黑扫过画面，切到肩头特写。轿杠从左下斜穿画面，衣褶和刻痕朝受力点聚拢。两幅版画靠同一抹红和同一串脚步连起来。打开声音，能听见竹木的低响移到近处。</p><button type="button" data-cue="cut">从换位前开始放映 <svg><use href="#arrow"/></svg></button></div></article>
+   <article><b class="number">03</b><div><small>9 — 12 秒 　/　落版</small><h3>轿工留在字旁</h3><p>右侧让出纸面。报告说到砸轿子，轿工的脸还在眼前。中文按底本排印。英、日文分别校译“轿工”和“轿工价”。声音在这里退下去，文字可以选取、复制和放大。</p><button type="button" data-cue="read">看原文与两种试译 <svg><use href="#arrow"/></svg></button></div></article>
+  </section>
+  <div class="chips" aria-label="画面用色">
+   <span>纸白　/　天光</span><span>灰蓝　/　远处</span><span>墨黑　/　近景</span><span>朱红　/　视线的落点</span>
+  </div>
+ </div>
+</section>
+<section class="sheet night" id="system">
+ <div class="inner">
+  <div class="superline"><span>第二张　/　把镜头用到别处</span><a href="#film">回到试镜 ↑</a></div>
+  <header class="editorial">
+   <div><div class="eyebrow">下阶段构想　　未接入阅读器</div><h2>三种画法，<br>一条阅读线。</h2></div>
+   <div><p>近处写人，用木刻。到乡里看一群人怎样行动，用横向长卷。出了县，把路、河流和军队放到地图上。读者在同一位置调动这三种尺度。</p><p class="fine">以下三张图是调度示意。可以切换“动作前”和“动作后”，看构图如何变化。人数、路线及位置均不作史实数据。</p></div>
+  </header>
+  <div class="technique">
+   <div class="fig" aria-label="祠堂场面调度图">
+    <svg viewBox="0 0 460 275" role="img" aria-label="衡山白果。门外的人结队进入祠堂，视线从门外推进到桌前。">
+     <defs><g id="guest" fill="currentColor"><circle cy="-14" r="6"/><path d="M-10 11L-8 -4Q0 -11 8 -4L10 11Z"/></g>
+     <g id="banquet"><circle r="28" stroke="currentColor" stroke-width="1.6"/><circle r="15" stroke-dasharray="4 6" stroke="currentColor" stroke-width="5"/></g></defs>
+     <g fill="none" stroke="#baa886"><path d="M55 12H405V169H282M178 169H55V12M55 20H405M55 146H91V169M405 146H369V169" stroke-width="2.5"/><path d="M175 241H284M175 249H284M175 257H284"/><g color="#b8a885"><use href="#banquet" x="138" y="92"/><use href="#banquet" x="322" y="92"/></g></g>
+     <g fill="currentColor" color="#9eaeb3"><use href="#guest" x="138" y="50"/><use href="#guest" x="95" y="93"/><use href="#guest" x="322" y="50"/><use href="#guest" x="365" y="93"/></g>
+     <path d="M230 238V75M220 86L230 75L240 86" stroke="#d48b64" stroke-dasharray="5 4" stroke-width="1.7" fill="none"/>
+     <g color="#eee0bf" class="women"><use href="#guest" x="211" y="193"/><use href="#guest" x="248" y="193"/><use href="#guest" x="187" y="224"/><use href="#guest" x="272" y="224"/></g>
+     <g class="figtext"><text x="68" y="205">门槛</text><text x="346" y="205">白果</text><text x="230" y="43" text-anchor="middle">祠 堂</text></g>
+    </svg>
+    <button class="two" data-label="随众入席" aria-pressed="false">随众入席　→</button>
+   </div>
+   <div><small>人物与空间　 ·　报告第七件</small><h3>衡山白果，跟着妇女进祠堂</h3><p>先从门外拍。门框遮住坐席，听得见碗筷，隔着墙听不清说话。随着队伍跨过门槛，近处的门柱退出视野，桌上的人抬头。跨过去的头一步，是场面的重心。</p><p class="spec">Blender 设置门框和桌椅的真实尺度。人物用手绘关键姿势逐帧换版，近处门柱负责遮挡。把本镜帘布的拖动进度，换成穿越门槛的镜头位置。</p></div>
+  </div>
+  <div class="technique">
+   <div class="fig" aria-label="乡村关系长卷示意">
+    <svg viewBox="0 0 460 275" role="img" aria-label="田、塘和人家。切换筹修方式后可见出谷或出工的责任。">
+     <g fill="none" stroke="#7b826f" stroke-width="1.35"><path d="M16 150L161 111L263 134L153 193Z M153 193L263 134L409 178L282 244Z M16 150L10 175L147 224L153 193M147 224L278 269L282 244 M282 244L409 178V204L278 269M53 141L188 174M103 126L225 152 M212 161L342 211 M253 193L362 161M224 167L325 211 M147 224L153 193"/><path d="M28 86H119L106 105H41ZM37 66H111V86H37ZM25 66L45 42H107L123 66Z" stroke="#dcc89f"/></g>
+     <path d="M260 41Q310 6 381 34T413 90Q375 119 309 99T260 41" fill="#668493" opacity=".82"/><g class="figtext"><text x="76" y="30" text-anchor="middle">地主</text><text x="333" y="70" text-anchor="middle">塘坝</text><text x="121" y="250">佃田</text></g>
+     <g class="before"><path d="M140 171L79 95M95 101L79 95L80 116" fill="none" stroke="#e7cb96" stroke-width="2"/><text class="figtext" x="138" y="120">交租</text></g>
+     <g class="after"><path d="M118 65H259L245 55M259 65L245 75" fill="none" stroke="#e7cb96" stroke-width="2.4"/><text class="figtext" x="149" y="52">出工或出谷</text><path d="M316 92Q314 127 227 147T122 160M227 147Q214 182 280 227" fill="none" stroke="#91bccc" stroke-width="5" stroke-dasharray="5 4"/></g>
+    </svg>
+    <button class="two" data-label="叠上修塘义务" aria-pressed="false">叠上修塘义务　→</button>
+   </div>
+   <div><small>乡里与权力　 ·　报告第十四件</small><h3>同一片田，两套规矩</h3><p>横向移动长卷，先沿谷担走到收租人家。把同一张画里的水渠点亮，再看上游的塘坝归谁管。农会要求地主修塘，不修便按工出谷。让两种办法落实在同一段水渠上。</p><p class="spec">一张有景深的乡村长卷，加 SVG 路径、遮罩和文字。田地归属、租谷去向、修塘责任各占一层。路线随叙述变化，房屋位置保持不动。</p></div>
+  </div>
+  <div class="technique">
+   <div class="fig" aria-label="贸易与战争示意">
+    <svg viewBox="0 0 460 275" role="img" aria-label="长江商路中断，湖南盐贵，农民办合作社。仅示意联系。">
+     <g fill="none" stroke="#687979" stroke-width="1.5" opacity=".45"><path d="M0 48L130 32L212 65L293 23L450 30 M32 22L80 60L64 170L117 248 M300 271L329 168L411 188L452 244M342 6L355 32L341 95L391 157M199 17L172 73L224 126L159 171L192 252"/></g>
+     <path d="M-12 120 C86 114 61 52 137 90 S242 124 280 88 S333 19 378 64 S420 78 492 56 M190 295 C187 241 225 233 214 194 S168 169 209 109" fill="none" stroke="#698695" stroke-width="7"/>
+     <g class="travel"><path d="M411 82C345 70 367 16 290 88 Q270 111 211 120 Q186 146 215 191" fill="none" stroke="#eed596" stroke-width="2.7" stroke-dasharray="5 5"/></g>
+     <g fill="#e3c58e"><circle cx="412" cy="82" r="5"/><circle cx="211" cy="120" r="5"/><circle cx="214" cy="191" r="5"/></g>
+     <g class="figtext"><text x="63" y="60">长 江</text><text x="245" y="144">商路</text><text x="148" y="210">湖南</text></g>
+     <g class="after"><path d="M279 77L302 100M280 100L301 77" stroke="#ecd2a0" stroke-width="5"/><text class="figtext" x="224" y="54">战事阻断</text><text class="figtext" x="237" y="204">盐贵</text></g>
+    </svg>
+    <button class="two" data-label="叠上战事" aria-pressed="false">叠上战事　→</button>
+   </div>
+   <div><small>全国与日用　 ·　报告第十三件</small><h3>一包盐，带出长江战事</h3><p>从秤盘里的一点盐拉到渡口，再从渡口展开商路图。路断以后回到原来的秤盘。此时才读毛泽东写湖南盐贵、农民组织合作社的那一段。</p><p class="spec">沿用现有二维时局图，另叠商路、阻断时段和史料出处。军阀采用褐色，外国军队及殖民地用蓝色，中共和各支抵抗力量用有区分的红色。没有依据的运输量或涨幅留空。</p></div>
+  </div>
+ </div>
+</section>
+<section class="sheet" id="pipeline">
+ <div class="inner">
+  <div class="superline"><span>第三张　/　技术选型与制作边界</span><a href="#film">回到试镜 ↑</a></div>
+  <header class="editorial"><div><div class="eyebrow">工程安排</div><h2>一场戏的<br>制作取舍。</h2></div><div><p>每一镜先定一个动作，再决定哪一块值得做成三维。前期用原画和简模定机位，能让初读者看懂了，再做人物动作、方言录音和精细光影。</p></div></header>
+  <div class="pipeline">
+   <article><b>01 / 页面与进度</b><h3>TypeScript · React · Vite</h3><p>这份试镜用 TypeScript 和 esbuild 打成离线单页。正式版本沿用现有 React 与 Vite。以文章、段落、镜号、镜头进度记录位置。读者临时查图、保存手记或切换语言，回来仍停在同一处。</p></article>
+   <article><b>02 / 场景与材质</b><h3>Three.js · WebGL 2 · GLSL</h3><p>本镜把布面分成 168 列、60 行。拖动时重算每一处的朝向，明暗分档，再顺着褶皱叠刀痕。网格视图只显示每三列、每两行的轮廓线。布料沿设定轨道收放，未求解重力和碰撞。将来需要绕行的门框、轿杠才用 Blender 建模并导出 glTF。</p></article>
+   <article><b>03 / 画面与信息</b><h3>套色木刻 · SVG · HTML</h3><p>人物近景采用静态版画接片。运动分镜可少量补画姿势，保持刀痕方向。地图保留可单独开关的道路和势力图层。正文和译文由浏览器排字，史料、推演和创作各有明示。</p></article>
+   <article><b>04 / 声音与操作</b><h3>Web Audio · Pointer Events</h3><p>拉帘进度同时驱动滤波、脚步远近和切镜位置。静音也能读懂。拖、点、方向键都可以前后看。设备不支持 WebGL 2 时，用两幅静态分镜和正文保留完整叙事。</p></article>
+  </div>
+  <div class="budget"><b>制作成本从哪里省</b><p>每篇先把读者最难理解的转折挑出来。像轿子这样，换了视点才看清人物利害的，值得单画一组镜头。地点变了，沿用行程图。说话的人变了，沿用对读排版。读者需要查一句原话时，直接到原段。全书共享时间轴、声场控制、地图和段落定位。</p></div><div class="end"><div><b>取材与限度</b><p>轿子一节出自《湖南农民运动考察报告》“第九件　农民诸禁”。场景取意于报告中对湘乡的叙述。轿中视点、人物外貌、帘布与声音为创作。两幅原画使用内置 imagegen 生成，非史料影像。简图只示美术调度。原阅读器及其译稿未修改。</p></div><a href="#film">再看试镜 ↑</a></div>
+ </div>
+</section>
+</main>
+<script id="editions" type="application/json">@editions@</script>
+<script>@javascript@</script>
+<script type="text/plain" id="attribution">@license@</script>
+</body></html>

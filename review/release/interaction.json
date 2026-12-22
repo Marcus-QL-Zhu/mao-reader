@@ -1,0 +1,31 @@
+{
+  "suite": "interaction",
+  "exit": 0,
+  "seconds": 101.25,
+  "artifacts": {
+    "落笔之前.html": "470fcd353b2dd6f21319e7c11709cbb1f3192ab3a9cee1bf7ea0618c54379755",
+    "before-the-ink-web.zip": "9e47a3a7bd5d6032e04c402bd15fd03e9d257c458553a9eb7660cb87eeb7497e"
+  },
+  "output": [
+    "Checking thread",
+    "Pass: two children, ten cases, back from passage, testimony over time, preserved calculations",
+    "Checking scene",
+    "Pass: 20 scenes in 6 works, sources, terms, wires, stages, clause corrections, comparison, return",
+    "Checking reader",
+    "Pass: optional spacing leaves every character of a long paragraph unchanged",
+    "Glossary jump: 3 3",
+    "Pass: paired text, Japanese switch at same paragraph, themes, notes, search, glossary and resume",
+    "Pass: normal notes, variant numbers, ambiguity, and separately numbered appendix",
+    "Checking features",
+    "Pass: international features, primary source anchors and marginal notes",
+    "Checking library",
+    "Pass: 4 volumes, trilingual search, year, text and exact passage result",
+    "Checking maps",
+    "Pass: atlas, political groups and year comparisons",
+    "Checking notebook",
+    "Pass: Markdown export, JSON round-trip across languages, mobile menu, invalid import protection",
+    "Checking flat",
+    "Pass: 16 dates, 98 profiles, both comparisons, mobile without WebGL",
+    "All requested checks passed. No remote HTTP requests and no console errors."
+  ]
+}

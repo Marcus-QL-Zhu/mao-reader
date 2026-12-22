@@ -1,0 +1,29 @@
+{
+  "name": "before-the-ink",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:woodcut": "tsc -p folio/tsconfig.json && node folio/build.mjs",
+    "check:woodcut": "node checks/woodcut_audit.mjs",
+    "verify:woodcut": "python -X utf8 checks/folio_verify.py",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/portable.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "package": "npm run check && npm run build && python scripts/package.py",
+    "check": "python scripts/audit.py && tsc --noEmit && node checks/properties.mjs && node scripts/sources.mjs --check"
+  },
+  "dependencies": {
+    "lucide-react": "0.563.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.1"
+  }
+}

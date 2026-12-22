@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--black:#171815;--ink:#25231d;--paper:#f3e0c1;--muted:#baa98d;--blood:#ae3822;--red:#ef8c62;--rule:#d2b78940;--sc:InkSC,InkSCExtra,InkJPExtra,STSong,SimSun,InkJP,serif;--sans:"Segoe UI","Microsoft YaHei UI","PingFang SC",InkSCExtra,InkJPExtra,InkSC,InkJP,sans-serif;--roman:Georgia,"Times New Roman",InkSCExtra,InkJPExtra,serif;background:var(--black);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased}
+:root:lang(ja),[lang=ja-JP]{--sc:InkJP,InkJPExtra,InkSCExtra,"Yu Mincho",InkSC,serif;--sans:"Yu Gothic UI","Hiragino Sans",InkJPExtra,InkSCExtra,InkJP,InkSC,sans-serif}
+:root:lang(en){--sc:var(--roman)}
+body,h1,h2,h3,h4,figure,figcaption,ul,ol,p,blockquote,button,nav,dl,dd{margin:0;padding:0}
+html,body,#root{overflow:hidden;height:100%;width:100%}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select,textarea,a{color:inherit;font:inherit;touch-action:manipulation}
+button,a{transition:color .15s,background-color .15s,border-color .15s;text-decoration:none}
+button{border:0;cursor:pointer;background:none;line-height:1.38}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #e17848;outline-offset:-2px}
+[hidden]{display:none!important}
+svg.lucide{width:19px;height:19px;stroke-width:1.7;vertical-align:middle;flex:none}
+img{display:block;max-width:100%}
+button svg,a svg{flex:none}
+input[type=range]{cursor:ew-resize;accent-color:var(--blood);touch-action:none}
+h1,h2,h3,h4{font-family:var(--sc);line-height:1.34;text-wrap:balance}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+.loading{height:100dvh;display:grid;place-items:center;color:#e1cca6;font:500 clamp(13px,3vw,24px)/2 var(--sc)}
+#folio{--pad:clamp(18px,2.8vw,62px);display:flex;flex-direction:column;height:100%;height:100dvh;width:100%;background:var(--black);min-width:0}
+#workspace{display:flex;flex:1;min-height:0;position:relative}
+#main{container-type:inline-size;container-name:main;flex:1 1 0;min-width:0;min-height:0;position:relative}
+.paper{--rule:#61462240;--muted:#746349;--red:#a33120;--ink:#27231c;color-scheme:light;color:var(--ink);background:radial-gradient(ellipse at 86% 8%,#fcf1db,transparent 72%),#f2e3c8;scrollbar-color:#bbad92 transparent;scrollbar-width:thin}
+.paper button:hover:not(:disabled,:is(.red,.action),[aria-pressed=true]),.paper a:hover{color:var(--red)}
+.icon,.link,.red,.action,.actions,.inline-ref,.cite{display:inline-flex;justify-content:center;align-items:center;gap:8px}
+.icon{min-width:36px;min-height:38px;flex:none}
+.link{font:550 14px/1.55 var(--sans);gap:6px;min-height:40px}
+.red,.action{background-color:var(--blood);color:#fff0d0;padding:11px 17px;min-height:43px;font:650 14px/1.6 var(--sans);letter-spacing:.035em}
+.red:hover,.action:hover{background:#8b2819;color:#fff6de}
+.actions{flex-wrap:wrap;gap:12px 20px;justify-content:flex-start}
+.eyebrow,.micro{font:540 12.5px/1.65 var(--sans);color:var(--muted);letter-spacing:.07em}
+.eyebrow{color:var(--red);letter-spacing:.12em}
+.eyebrow:lang(en),.micro:lang(en){letter-spacing:.018em}
+mark{background:linear-gradient(0deg,transparent 5%,#e0a36b7a 5% 50%,transparent 50%);color:inherit}
+textarea,input[type=search],.paper select{background:#fff9ed88;color:var(--ink);border-radius:0;border:1px solid var(--rule);padding:10px 12px;min-width:0;width:100%;font:15px/1.45 var(--sans)}
+input::placeholder,textarea::placeholder{color:#86775e}
+textarea{resize:vertical;font:17px/1.77 var(--sc)}
+.toast,.warning{font-size:14px;background:#953722;color:#fff9e6;text-align:center;padding:6px 14px}
+.toast{position:absolute;bottom:9%;left:50%;translate:-50% 0;box-shadow:0 4px 22px #1209002d;z-index:10}
+@keyframes rise{from{opacity:.15;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:830px){
+ #folio[data-desk] #main{display:none}
+ #workspace{display:block}
+ #main{width:100%;height:100%}
+ .toast{max-width:92%;width:max-content}
+}

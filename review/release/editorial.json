@@ -1,0 +1,14 @@
+{
+  "suite": "editorial",
+  "exit": 0,
+  "seconds": 21.59,
+  "artifacts": {
+    "落笔之前.html": "470fcd353b2dd6f21319e7c11709cbb1f3192ab3a9cee1bf7ea0618c54379755",
+    "before-the-ink-web.zip": "9e47a3a7bd5d6032e04c402bd15fd03e9d257c458553a9eb7660cb87eeb7497e"
+  },
+  "output": [
+    "OK zh 1440 proof 4488 characters, private notes excluded, inert markup, PDF 97322 bytes, Markdown verified",
+    "OK en 390 proof 5053 characters, private notes excluded, inert markup, PDF 82800 bytes, Markdown verified",
+    "OK ja 768 proof 4514 characters, private notes excluded, inert markup, PDF 85662 bytes, Markdown verified"
+  ]
+}
