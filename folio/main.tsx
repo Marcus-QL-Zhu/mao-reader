@@ -3,8 +3,8 @@ import {useCallback,useRef,useState,useEffect,useLayoutEffect} from 'react'
 import {boot,locales,loadTranslation,find,linkKey,getUser,trans,tables,type Lang,type Saved} from '../src/book'
 import {brand,collection} from '../src/edition'
 import {AppContext} from '../src/common'
-import {trail,translate,phase,stops,safe,type Point} from './catalog'
-import {key,ink,getMemory,getRoute,pathAt,pathOn,normalMemory,type Memory,type Route,type Ink,type Drawer,type NoteVariant} from './model'
+import {trail,translate,phase,restAt,stops,safe,type Point} from './catalog'
+import {key,ink,getMemory,getRoute,pathAt,pathOn,normalMemory,type Column,type Memory,type Route,type Ink,type Drawer,type NoteVariant} from './model'
 import {Top,Companion} from './Cabinet'
 import {Reader} from './Reader'
 import {Theatre} from './Theatre'
@@ -16,8 +16,11 @@ import './objects.css'
 import './desk.css'
 import './reading.css'
 import './after.css'
+import {compact,compactQuery,useMobileViewport} from './mobile'
+import './mobile.css'
 
 function App(){
+ useMobileViewport()
  const [mem,change]=useState(getMemory)
  const [oldUser]=useState(getUser)
  const [route,move]=useState(()=>getRoute(location.hash.slice(1)||mem.last,mem))
@@ -33,6 +36,33 @@ function App(){
  const current=useRef(mem),here=useRef(route)
  // A narrow companion covers the page. Back dismisses that one layer.
  const mobileLayer=useRef(false)
+ const trigger=useRef<HTMLElement|null>(null)
+ const previousDrawer=useRef<Drawer>('')
+ useLayoutEffect(()=>{
+   if(previousDrawer.current&&!drawer){
+     const from=trigger.current
+     if(from?.isConnected&&from.getClientRects().length)from.focus({preventScroll:true})
+     trigger.current=null
+   }
+   previousDrawer.current=drawer
+ },[drawer])
+ useLayoutEffect(()=>{
+   if(!drawer)return
+   const media=matchMedia(compactQuery)
+   const resize=()=>{
+     if(!media.matches){
+       // Drop only the temporary history entry. Keep the same map beside the now visible book.
+       if(mobileLayer.current&&history.state?.woodcut){mobileLayer.current=false;history.back()}
+       return
+     }
+     if(!mobileLayer.current){
+       try{history.pushState({woodcut:drawer},'',location.href);mobileLayer.current=true}catch{}
+     }
+     if(!document.activeElement?.closest('#desk'))document.querySelector<HTMLElement>('#desk .close')?.focus({preventScroll:true})
+   }
+   media.addEventListener('change',resize)
+   return ()=>media.removeEventListener('change',resize)
+ },[drawer])
  const dismiss=()=>{
    drawerTo('')
    if(mobileLayer.current&&history.state?.woodcut){
@@ -42,7 +72,9 @@ function App(){
  }
  const show=(d:Drawer)=>{
    if(!d){dismiss();return}
-   if(mobileLayer.current||matchMedia('(max-width:830px)').matches){
+   change(current.current)
+   if(!drawer&&document.activeElement instanceof HTMLElement)trigger.current=document.activeElement
+   if(mobileLayer.current||compact()){
     try{
      const state={woodcut:d}
      if(mobileLayer.current)history.replaceState(state,'',location.href)
@@ -69,6 +101,7 @@ function App(){
  function writeHash(path:string,replace:boolean){
    if(mobileLayer.current&&history.state?.woodcut){
     if(!replace){
+      if(location.hash==='#'+path){dismiss();return}
       mobileLayer.current=false
       try{history.replaceState(null,'','#'+path);return}catch{}
     }else if(location.hash!=='#'+path){
@@ -85,7 +118,7 @@ function App(){
    const m=current.current
    if(policy!=='pop')writeHash(last,policy==='replace')
    if(walk)stage({last,point:r.visit,moments:{...m.moments,[trail[r.visit].id]:r.pos}})
-   else stage({last,read:r.id,focus:r.fraction,spots:{...m.spots,[r.id]:{id:r.id,line:r.at,when:Date.now()}}})
+   else stage({last,read:r.id,focus:r.fraction,column:r.column,spots:{...m.spots,[r.id]:{id:r.id,line:r.at,when:Date.now()}}})
    here.current=r
    move(r);select(r.at)
    if(policy!=='replace')drawerTo('')
@@ -95,13 +128,14 @@ function App(){
    if(r.mode!=='walk'||r.visit!==0)return
    const n=phase(position)
    if(n!==r.cue){
-    commit({...r,cue:n,pos:position},'replace')
+     const [id,at]=trail[0].cues[n].at
+     commit({...r,id,at,cue:n,pos:position},'replace')
    }else{
     here.current={...r,pos:position}
     stage({moments:{...current.current.moments,chair:position}},true)
    }
  }
- const focus=(at:number,fraction:number)=>{
+ const focus=(at:number,fraction:number,column?:Column)=>{
    const r=here.current
    if(r.mode!=='read'||!tables.cn[r.id]?.[at])return
    const last=pathAt(r.id,at)
@@ -110,18 +144,18 @@ function App(){
     select(at)
     writeHash(last,true)
    }
-   stage({last,read:r.id,focus:fraction,spots:{...current.current.spots,[r.id]:{id:r.id,line:at,when:Date.now()}}},true)
+   stage({last,read:r.id,focus:fraction,column,spots:{...current.current.spots,[r.id]:{id:r.id,line:at,when:Date.now()}}},true)
  }
  const enter=(n:number,at?:number,from?:number)=>{
    const reader=here.current
    if(from!==undefined&&reader.mode==='read'&&tables.cn[reader.id]?.[from]){
     const id=reader.id
-    stage({read:id,spots:{...current.current.spots,[id]:{id,line:from,when:Date.now()}},focus:0},true)
+    stage({read:id,spots:{...current.current.spots,[id]:{id,line:from,when:Date.now()}},focus:0,column:undefined},true)
     writeHash(pathAt(id,from),true)
    }
    const i=safe(n,0,trail.length-1)
    const m=current.current
-   const s=trail[i],v=m.moments[s.id]||0
+   const s=trail[i],saved=m.moments[s.id]||0,v=i?saved:restAt(saved)
    const j=at===undefined?(i===0?phase(v):v):safe(at,0,s.cues.length-1)
    const [id,a]=s.cues[j].at
    commit({mode:'walk',id,at:a,fraction:0,visit:i,cue:j,pos:i===0?(at===undefined?v:stops[j]):j})
@@ -129,8 +163,8 @@ function App(){
  const seek=(n:number)=>{
    const j=safe(n,0,visit.cues.length-1)
    const [id,a]=visit.cues[j].at
-   if(mobileLayer.current) {dismiss();return}
-   commit({...route,id,at:a,cue:j,pos:route.visit?j:stops[j]},'replace')
+   if(mobileLayer.current&&compact()){dismiss();return}
+   commit({...route,id,at:a,cue:j,pos:route.visit?j:stops[j]},mobileLayer.current?'push':'replace')
  }
  const read=(target?:string,n?:number,exact=false)=>{
    const ref=route.mode==='walk'&&!target?document.querySelector<HTMLElement>('.frame[data-passage]')?.dataset:undefined
@@ -139,7 +173,8 @@ function App(){
    if(!find(id))return
    const m=current.current
    const at=n??(route.mode==='walk'&&!target?route.at:m.spots[id]?.line||0)
-   commit({...getRoute(pathAt(id,at),m),fraction:n===undefined&&m.read===id&&m.spots[id]?.line===at?m.focus:exact&&!at ? .0001:0})
+   const next=getRoute(pathAt(id,at),m)
+   commit(n===undefined?next:{...next,fraction:(exact||ref)&&!at ? .0001:0,column:undefined})
  }
  const back=()=>{const v=here.current;enter(v.visit,current.current.moments[trail[v.visit].id]===undefined?v.cue:undefined)}
  const langTo=(l:Lang)=>{
@@ -162,6 +197,7 @@ function App(){
    const onPop=(e:PopStateEvent)=>{
     if(e.state?.woodcut){
       mobileLayer.current=true
+      change(current.current)
       drawerTo(e.state.woodcut)
     }else if(mobileLayer.current){
       mobileLayer.current=false
@@ -169,8 +205,10 @@ function App(){
     }
    }
    const onHistory=()=>{
-    mobileLayer.current=false
+    const layer=history.state?.woodcut
+    mobileLayer.current=!!layer
     commit(getRoute(location.hash.slice(1)||'walk/chair/0',current.current),'pop')
+    if(layer)drawerTo(layer)
    }
    if(history.state?.woodcut)try{history.replaceState(null,'',location.href)}catch{}
    window.addEventListener('popstate',onPop)
@@ -210,6 +248,7 @@ function App(){
   <ink.Provider value={value}>
   <div id="folio" data-mode={route.mode} data-desk={drawer||undefined} lang={locales[lang]}>
    <Top/>
+   <button type="button" className="input-done" onPointerDown={e=>e.preventDefault()} onClick={()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}}>{t('完成|Done|完了')}</button>
    {blocked&&<div className="warning">{t('保存受限，关闭前请从手记导出备份。|Storage disabled. Export your notes before leaving.|保存できません。閉じる前にノートを書き出してください。')}</div>}
    <div id="workspace">
     <main id="main">{route.mode==='walk'?<Theatre key={visit.id}/>:<Reader key={route.id}/>}</main>

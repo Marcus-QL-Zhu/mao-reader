@@ -1,5 +1,5 @@
-import {type ReactNode,useRef,useLayoutEffect} from 'react'
-import {ArrowRight,ArrowUpRight,BookOpen,Map as MapIcon,ScrollText} from 'lucide-react'
+import {type ReactNode,useRef,useState,useLayoutEffect} from 'react'
+import {ArrowRight,ArrowUpRight,BookOpen,Map as MapIcon,PanelTopClose,PanelTopOpen,ScrollText} from 'lucide-react'
 import {num,find,tables} from '../src/book'
 import {includedNote} from '../src/references'
 import {sourceBook,type Ref} from '../src/edition'
@@ -41,8 +41,11 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
  const [date,place]=dateline(visit,route.cue,choice)
  const aid=at||cue.at,article=find(aid[0])!
  const ref=useRef<HTMLDivElement>(null)
+ const [wideText,expand]=useState(false)
+ const viewLabel=t(wideText?'还原图文|Show picture|絵を表示':'展开文字|Expand text|文章を広げる')
  useLayoutEffect(()=>{
    const roll=ref.current!,key=visit.id+'/'+route.cue
+   expand(false)
    roll.scrollTop=scrolls.get(key)||0
    const save=()=>{if(roll.clientWidth)scrolls.set(key,roll.scrollTop)}
    roll.addEventListener('scroll',save,{passive:true})
@@ -57,14 +60,14 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
    return ()=>{resize.disconnect();roll.removeEventListener('scroll',sync)}
  },[route.cue])
  const tags={read:'编者叙述|Editorial account|編者の叙述',try:'设例推演|Illustrative model|仮定の例',evidence:'材料对读|Source comparison|史料の比較',desk:'试写|Writing desk|試し書き'}
- return <section className={'frame '+decor} data-step={route.cue} data-work-id={aid[0]} data-passage={aid[1]}>
+ return <section className={'frame '+decor} data-wide={wideText||undefined} data-step={route.cue} data-work-id={aid[0]} data-passage={aid[1]}>
   <div className="panorama">
    {art!==''&&<img className="wood" src={plate(art||visit.art)} style={{objectPosition:position}} alt={t(visit.lead)} draggable="false"/>}
    {scene}
    {art!==''&&<span className="made">{t('木刻想象图|Imagined woodcut|創作版画')}</span>}
   </div>
   <div className="script paper">
-   <div className="script-roll" ref={ref} tabIndex={0}>
+   <div className="script-roll" aria-label={t(title)} role="region" ref={ref} tabIndex={0}>
     <div className="rubric"><span>{date}</span><span>{t(place)}</span></div>
     <div key={route.cue} className="frame-body">
      {top}
@@ -75,9 +78,10 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
    </div>
    <div className="roll-more"><button onClick={()=>ref.current?.scrollBy({top:ref.current.clientHeight*.72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})} aria-label={t('向下读本幕|Read further|続きを読む')}>↓</button></div>
    <div className="frame-print">
-    <button className="read-this" onClick={()=>read(...aid)} title={t(article.titles)}>
+    <button className="read-this" onClick={()=>read(...aid,true)} title={t(article.titles)}>
      <BookOpen/><span><small>{t(foot(aid)?'读编注|Edition note|編者注':'读原段|In the text|本文へ')}　·　§ {aid[1]+1}{lang!=='zh'?'　'+t('译稿|Draft|試訳'):''}</small><b>{t(article.titles)}</b></span><ArrowRight/>
     </button>
+    <button className="icon expand-text" title={viewLabel} aria-label={viewLabel} aria-expanded={wideText} onClick={()=>expand(!wideText)}>{wideText?<PanelTopOpen/>:<PanelTopClose/>}</button>
     <button className="icon" title={t('本幕出处|Scene sources|この場面の出典')} onClick={()=>sources(aid)}><ScrollText/></button>
    </div>
   </div>
@@ -97,13 +101,13 @@ export function Cite({k}:{k:Ref}){
 }
 export function Passage({n,id=report,children}:{n:number;id?:string;children:ReactNode}){
  const {read}=useInk()
- return <button className="inline-ref" onClick={()=>read(id,n)}>{children}<span>§ {n+1}</span><ArrowUpRight/></button>
+ return <button className="inline-ref" onClick={()=>read(id,n,true)}>{children}<span>§ {n+1}</span><ArrowUpRight/></button>
 }
 export function Quote({words,at}:{words:string;at?:Point}){
  const {t,cue,read,lang}=useInk()
  const aid=at||cue.at
  if(!zh(...aid).includes(words.split('|')[0]))throw new Error('Check excerpt: '+aid.join('/')+words)
- return <button className="pullquote" onClick={()=>read(...aid)}>
+ return <button className="pullquote" onClick={()=>read(...aid,true)}>
   <span>{t(words)}</span><small>{t(foot(aid)?'编者注|Edition note · Draft|編者注・試訳':'原文|Working translation|試訳')}　§ {aid[1]+1} <ArrowUpRight/></small>
  </button>
 }

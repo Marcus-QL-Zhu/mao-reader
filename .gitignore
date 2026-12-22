@@ -3,6 +3,7 @@ node_modules/
 dist/
 checks/screens/
 *.zip
+/*.bundle
 *.log
 __pycache__/
 *.pyc

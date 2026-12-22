@@ -4,7 +4,9 @@ import {Chart} from '../src/Chart'
 import {type Era,type Power,type Faction,palette,familyOf,ink,color,towns} from '../src/epochs'
 import {L} from '../src/edition'
 import {find,issued} from '../src/book'
-import {useInk,eraFor} from './model'
+import {useInk,eraFor,currentPassage} from './model'
+import {compact} from './mobile'
+import type {Point} from './catalog'
 import {Cite,ExtraSources} from './Frame'
 import {eras,byDate} from './atlas'
 const dates=eras.map(e=>e.id)
@@ -43,7 +45,14 @@ export function Wipe({a,b,value,set,change,chosen}:{a:string;b:string;value:numb
   </div>
 }
 export function MapDesk(){
- const {t,route,visit,article,read,line,lang,choice,mapFocus}=useInk()
+ const {t,route:base,visit,article:original,read,line:current,lang,choice,mapFocus,mem}=useInk()
+ const [active,point]=useState<Point>([base.id,current])
+ useLayoutEffect(()=>{
+   if(base.mode==='walk')point(currentPassage(base,current))
+ },[base,current,mem.decisions])
+ const route=base.mode==='walk'?{...base,id:active[0],at:active[1]}:base
+ const line=base.mode==='walk'?active[1]:current
+ const article=find(route.id)||original
  const play=route.mode==='walk'
  const origin=play&&visit.id==='judgment'&&route.cue===3&&choice('after')===1?'may27':
   play&&visit.id==='print'&&route.cue===2&&choice('empire')!==1?'print':
@@ -55,6 +64,14 @@ export function MapDesk(){
  const [family,filter]=useState<Faction|null>(null)
  const [dual,split]=useState(false),[value,slide]=useState(45)
  const box=useRef<HTMLDivElement>(null)
+ const chart=useRef<HTMLDivElement>(null)
+ const toRegion=(target:HTMLElement|null)=>{
+   if(!target)return
+   const body=target.closest<HTMLElement>('.desk-body')
+   if(!body)return
+   const offset=target.getBoundingClientRect().top-body.getBoundingClientRect().top
+   body.scrollBy({top:offset-6,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+ }
  const at=byDate(link?origin:which),index=dates.indexOf(at.id)
  const chair=at.id==='village'&&line===75&&route.id==='v1-02'
  const groups=at.groups.map((g):Power=>chair&&g.id==='court'?{
@@ -80,14 +97,15 @@ export function MapDesk(){
   requestAnimationFrame(()=>{
     const region=box.current,body=region?.closest('.desk-body')
     if(!region||!body)return
+    if(compact()){toRegion(region);return}
     const above=region.getBoundingClientRect().top+Math.min(165,region.offsetHeight)-body.getBoundingClientRect().bottom
     if(above>0)body.scrollBy({top:Math.min(above+20,body.clientHeight*.33),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
   })
  }
  const fams=Array.from(new Set(at.groups.map(familyOf)))
- return <div className="map-sheet">
+ return <div className="map-sheet" data-work-id={route.id} data-passage={line}>
   <div className="time-match">
-   <span>{play?t('本幕|Scene|場面')+'　'+t(visit.name):t('写于|Written|執筆')+'　'+issued(article.date,lang)+'　§ '+(line+1)}</span>
+   <span>{play?t('本幕|Scene|場面')+'　'+t(visit.name)+'　§ '+(line+1):t('写于|Written|執筆')+'　'+issued(article.date,lang)+'　§ '+(line+1)}</span>
    <strong>{t(compare?'对照图|Comparison|比較図':'参考图|Reference map|参考図')}　{compare?byDate(pairDates.a).when+' / '+byDate(pairDates.b).when:at.when}</strong>
   </div>
   <div className="mapdate"><button className="icon" disabled={!index} aria-label={t('上一期|Earlier|前の時期')} onClick={()=>ctx(dates[index-1])}><ChevronLeft/></button>
@@ -105,10 +123,11 @@ export function MapDesk(){
    <button aria-pressed={link} onClick={()=>{if(link)date(at.id);follow(!link)}}><LocateFixed/>{t(link?(play?'随场景选图|Scene map|場面に連動':'随原文选图|Linked to text|本文に連動'):'恢复联动|Relink map|連動に戻す')}</button>
    {pairDates&&<button aria-pressed={dual} onClick={()=>{filter(null);split(!dual)}}><ArrowLeftRight/>{t(dual?'收起对照|One date|比較終了':'两期叠看|Compare dates|二時点の比較')}</button>}
   </div>
-  <div className="map-slot">
+  <div ref={chart} className="map-slot">
    {compare?<Wipe {...pairDates} value={value} set={slide} chosen={group?.id} change={(ep,g)=>{follow(false);date(ep.id);select(g)}}/>:
    <Chart era={e} chosen={group?.id||''} onChange={select}/>}
   </div>
+  {group&&<button className="map-peek" onClick={()=>toRegion(box.current)}><b>{t(group.name)}</b><span>{t('看说明|Details|解説へ')} ↓</span></button>}
   <small className="micro">{t(compare?'拖动图中竖线比较两期。地名可点。|Drag the divider to compare. Select a place.|縦線を動かして比較。地名を選べます。':'点地名看势力，放大后拖动。色面为概略，斜线示交叠或间接控制。|Choose a place. Zoom, then pan. Areas are approximate. Hatching marks overlap or indirect control.|地名を選ぶ。拡大後ドラッグ。色面は概略、斜線は重複・間接支配。')}</small>
   {!compare&&<div className="families">{fams.map(f=><button style={{'--tone':palette[f].shades[0]} as CSSProperties} key={f} aria-pressed={family===f} onClick={()=>{filter(f===family?null:f);pick('')}}><i data-tone={f}/>{t(palette[f].label)}</button>)}</div>}
   {group&&<>
@@ -123,6 +142,7 @@ export function MapDesk(){
     </select>
    </div>
    <div className="power-detail" ref={box}>
+    <button className="return-chart" onClick={()=>toRegion(chart.current)}>↑ {t('回到地图|Back to map|地図に戻る')}</button>
     <div className="eyebrow" style={{color:ink[group.tone]}}>{at.when} · {t(palette[familyOf(group)].label)}</div>
     <h3>{/[？?]/.test(group.title[0])?t(group.name):t(group.title)}</h3>
     <span className="micro">{group.places.map(k=>t(towns[k].name)).join(' · ')}</span>

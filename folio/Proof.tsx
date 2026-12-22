@@ -90,10 +90,13 @@ export function Proof({name,action,children}:{name:string;action:Words;children:
    req.current=requestAnimationFrame(turn)
  }
  useLayoutEffect(()=>{
-   if(!still)try{roll.current=roller(bar.current!)}catch{backup(true)}
+   const canvas=bar.current
+   const lost=()=>{roll.current?.dispose();roll.current=null;backup(true)}
+   canvas?.addEventListener('webglcontextlost',lost)
+   if(!still)try{roll.current=roller(canvas!)}catch{backup(true)}
    const resize=()=>{roll.current?.size();update(progress.current)}
    const ro=new ResizeObserver(resize);ro.observe(track.current!);resize()
-   return ()=>{stop();ro.disconnect();roll.current?.dispose();roll.current=null}
+   return ()=>{canvas?.removeEventListener('webglcontextlost',lost);stop();ro.disconnect();roll.current?.dispose();roll.current=null}
  },[])
  useLayoutEffect(()=>{if(drawer){stop();setChoice(name,Math.round(100*progress.current))}},[drawer])
  return <div className="hand-print">

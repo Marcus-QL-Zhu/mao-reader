@@ -235,7 +235,7 @@
 .family-food em{font-style:normal;color:#c7d4bf;white-space:nowrap}
 .family-food em[data-hungry=true]{color:#ff9660}
 .family-food svg{width:11.4%;height:auto}
-.gather{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:4.2cqh 4.5cqw 5cqh;gap:2.6cqh;background:radial-gradient(ellipse at 70% 35%,#463829,#171612)}
+.gather{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:safe center;padding:4.2cqh 4.5cqw 5cqh;gap:2.6cqh;background:radial-gradient(ellipse at 70% 35%,#463829,#171612)}
 .gather-head{justify-content:space-between;color:#f2d7b6;border-block:1px solid #e5c2855c;padding:1.7cqh 0;flex-wrap:wrap}
 .gather-head b{font:650 clamp(17px,min(3.4cqw,3.8cqh),48px)/1.23 var(--sc)}
 .gather-head>span{color:#c9ae82;font-size:clamp(12px,1.94cqw,21px)}

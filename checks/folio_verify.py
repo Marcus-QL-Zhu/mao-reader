@@ -75,7 +75,7 @@ def wide_matrix(browser,lang,w,h,buttons=False):
          if(outside)alerts.push([info,node.id||node.className,[node.clientWidth,node.scrollWidth,node.clientHeight,node.scrollHeight]])
        }
        const scene=q('.panorama')?.getBoundingClientRect()
-       if(scene)for(const b of qa('.panorama .glass,.panorama .hand-print,.panorama .show-controls,.panorama .roll-drag,.panorama .gate-control,.panorama .chalkboard,.panorama .telegraph,.panorama .forecast,.panorama .handover,.panorama .fund-sheet,.panorama .shadow-stage .scrim,.panorama .date-over,.panorama .voice-tags')){
+       if(scene)for(const b of qa('.panorama .arrange,.panorama .glass,.panorama .hand-print,.panorama .show-controls,.panorama .roll-drag,.panorama .gate-control,.panorama .chalkboard,.panorama .telegraph,.panorama .forecast,.panorama .handover,.panorama .fund-sheet,.panorama .shadow-stage .scrim,.panorama .date-over,.panorama .voice-tags')){
          const r=b.getBoundingClientRect()
          if(r.width&&r.height&&(r.top<scene.top-4||r.bottom>scene.bottom+4||r.left<scene.left-6||r.right>scene.right+6))failures.push([info,b.className,Math.round(r.top-scene.top),Math.round(r.bottom-scene.bottom)])
        }
@@ -202,7 +202,7 @@ def reading(browser,lang='zh',width=1440,height=900):
     assert p.locator('.lang-block.parallel').count()>80
     assert marker()[3]<=3
     shot(p,lang+'-'+str(width)+'-parallel')
-    if width>640:trigger(p,'[data-idiom="en"]')
+    if p.is_visible('[data-idiom="en"]'):trigger(p,'[data-idiom="en"]')
     else:p.select_option('.mobile-lang select','en')
     p.wait_for_timeout(310)
     assert 'en' in p.get_attribute('#folio','lang')
@@ -586,7 +586,8 @@ def navigation(b):
         c,p,errs=load(b,w,h,lang,'read/v4-06/10',still=True)
         check_read(p,'v4-06',10)
         assert '1945' in p.inner_text('.pocket small') and '1' in p.inner_text('.pocket small')
-        assert p.locator('[data-back] span').inner_text() in ['A letter home','一封家书','家への手紙']
+        assert p.locator('[data-back] .scene-long').inner_text() in ['A letter home','一封家书','家への手紙']
+        assert p.locator('[data-back] .scene-short').is_visible() or p.locator('[data-back] .scene-long').is_visible()
         shot(p,f'{lang}-{w}-note-return')
         open_desk(p,'map')
         assert p.is_visible('[data-tool=resume]')

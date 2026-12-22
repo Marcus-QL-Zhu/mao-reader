@@ -1,6 +1,6 @@
 import {createContext,useContext} from 'react'
-import {type Article,type Lang,type Saved,type Spot,languages,firstLang,tables,media,find,linkKey,getUser} from '../src/book'
-import {type Translate,type Words,type Visit,type Cue,type Point,trail,seat,safe,phase,stops,report} from './catalog'
+import {type Article,type Lang,type Saved,type Spot,languages,locales,firstLang,tables,media,find,linkKey,getUser} from '../src/book'
+import {type Translate,type Words,type Visit,type Cue,type Point,trail,seat,safe,phase,restAt,stops,report} from './catalog'
 import {relevant} from '../src/epochs'
 import {forArticle} from './atlas'
 import {annotations} from './annotations'
@@ -8,13 +8,14 @@ import {annotations} from './annotations'
 export const key='ink-woodcut.v3'
 export type Drawer='route'|'library'|'map'|'journal'|'guide'|'outline'|'note'|'settings'|'sources'|'fourteen'|'about'|''
 export type Notebook=Record<string,string>
+export type Column={language:string;fraction:number}
 export type Memory={
  lang:Lang;size:number;paper:'cream'|'white'|'night';dual:boolean;breaks:boolean;
  moments:Record<string,number>;decisions:Record<string,number>;drafts:Notebook;marks:Record<string,Saved>;spots:Record<string,Spot>;
- last:string;read:string;point:number;focus:number
+ last:string;read:string;point:number;focus:number;column?:Column
 }
 export type NoteVariant={printed:string;missing:boolean}
-export type Route={mode:'walk'|'read';id:string;at:number;fraction:number;visit:number;cue:number;pos:number}
+export type Route={mode:'walk'|'read';id:string;at:number;fraction:number;column?:Column;visit:number;cue:number;pos:number}
 export type Ink={
  t:Translate;mem:Memory;lang:Lang;route:Route;visit:Visit;cue:Cue;article:Article;
  patch:(p:Partial<Memory>)=>void;langTo:(l:Lang)=>void;setChoice:(id:string,n:number)=>void;choice:(id:string,defaultN?:number)=>number;
@@ -22,7 +23,7 @@ export type Ink={
  enter:(n:number,at?:number,from?:number)=>void;seek:(n:number)=>void;read:(id?:string,n?:number,exact?:boolean)=>void;back:()=>void;
  drawer:Drawer;open:(d:Drawer)=>void;sources:(which?:Point)=>void;examine:(which:Point,variant?:NoteVariant)=>void;select:(n:number)=>void;
  mapFocus?:[string,string];inspectMap:(era:string,group:string)=>void;
- note:Point;variant?:NoteVariant;line:number;focus:(n:number,fraction:number)=>void;notify:(s:string)=>void;
+ note:Point;variant?:NoteVariant;line:number;focus:(n:number,fraction:number,column?:Column)=>void;notify:(s:string)=>void;
  audio:boolean;ambience:()=>void;full:()=>void;canFull:boolean;progress:(v:number)=>void;
 }
 export const ink=createContext<Ink>(null!)
@@ -81,6 +82,8 @@ export function normalMemory(s:Partial<Memory>,force?:string|null):Memory{
  marks:clean<Saved>(s.marks,(k,v)=>isSpot(v)&&k===linkKey(v.id,v.line)&&typeof v.note==='string'&&v.note.length<=50000),
  spots:clean<Spot>(s.spots,(k,v)=>isSpot(v)&&k===v.id),
  last:typeof s.last==='string'&&/^[a-z0-9.-]+(\/[a-z0-9.-]+){1,2}$/.test(s.last)?s.last:'walk/chair/0',
+  column:s.column&&Object.values(locales).includes(s.column.language)&&Number.isFinite(s.column.fraction)
+     ?{language:s.column.language,fraction:safe(s.column.fraction)}:undefined,
  read:find(s.read||'')?.id||report,point:safe(Math.floor(s.point||0),0,trail.length-1),focus:safe(s.focus||0,-1,1)}
 }
 export function getMemory(){
@@ -102,11 +105,12 @@ export function getRoute(path:string,m:Memory):Route{
  }
  const initial=mode==='walk'&&Number.isFinite(n)?safe(Math.floor(n),0,trail[visit].cues.length-1):landingStep
  const saved=m.moments[trail[visit].id]||0
- const pos=visit===0?(initial===undefined||initial===phase(saved)?saved:stops[initial]):initial??saved
+ const pos=visit===0?(initial===undefined||initial===phase(saved)?restAt(saved):stops[initial]):initial??saved
  const cue=visit===0?phase(pos):pos
  if(mode==='read'&&find(id)){
   if(!bookPage(id,n))n=m.spots[id]?.line||0
-  return {mode,id,at:n,fraction:m.read===id&&m.spots[id]?.line===n?m.focus:0,visit,cue,pos}
+  const resume=m.read===id&&m.spots[id]?.line===n
+  return {mode,id,at:n,fraction:resume?m.focus:0,column:resume?m.column:undefined,visit,cue,pos}
  }
  const [aid,at]=trail[visit].cues[cue].at
  return {mode:'walk',id:aid,at,fraction:0,visit,cue,pos}

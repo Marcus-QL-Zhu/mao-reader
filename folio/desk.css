@@ -183,7 +183,7 @@
  .mobile-lang{display:flex;width:34px;height:42px;align-items:center;justify-content:center}
  .navtools{gap:14px}
 }
-@media(max-width:830px){
+@media(max-width:830px), (max-height:560px) and (orientation:landscape){
  #folio[data-desk] #desk,#desk{width:100%;height:100%;border-left:0;--g:clamp(18px,5vw,46px)}
  #desk:before{display:none}
  .deskhead{min-height:48px;padding-block:3px}

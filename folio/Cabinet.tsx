@@ -1,4 +1,5 @@
 import {useRef,useState,useLayoutEffect,useMemo,useDeferredValue} from 'react'
+import {compact} from './mobile'
 import {ArrowDownRight,ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,Bookmark,BookMarked,ChevronDown,ChevronLeft,ChevronRight,Compass,Download,FileText,Languages,LibraryBig,Map as MapIcon,NotebookPen,Search,Upload,X,BookmarkCheck,Settings2,ScrollText,Volume2,Play} from 'lucide-react'
 import {languages,locales,tables,num,vol,saveFile,issued,find,linkKey,type Article,type Lang,type Saved} from '../src/book'
 import {brand,collection,ui,type Ref} from '../src/edition'
@@ -43,7 +44,7 @@ export function Companion(){
  const {drawer,open,t,route,visit,article,line}=useInk()
  const h=useRef<HTMLButtonElement>(null)
  useLayoutEffect(()=>{
-   if(matchMedia('(max-width:830px)').matches)h.current?.focus({preventScroll:true})
+   if(compact())h.current?.focus({preventScroll:true})
  },[])
  return <aside id="desk" className="paper" aria-label={t(labels[drawer])}>
    <div className="deskhead"><h2>{t(labels[drawer])}</h2>
@@ -104,7 +105,7 @@ function RouteList(){
     const n=q+c.first,active=s.id===visit.id
     const cursor=active?route.cue:n===0?phase(mem.moments.chair||0):mem.moments[s.id]
     return <div key={s.id} className="route-row" aria-current={active?'step':undefined}>
-     <button className="destination" data-to={s.id} onClick={()=>enter(n)}>
+     <button className="destination" data-to={s.id} onClick={()=>enter(n,active&&mem.moments[s.id]===undefined?cursor:undefined)}>
       <div className="mini-block"><img loading="lazy" alt="" src={plate(s.art)}/><small>{num(n+1)}</small></div>
       <div><div className="r-date">{s.when}　{t(s.where)}</div><b>{t(s.name)}</b>
        {cursor!==undefined&&<small>{t(active?'当前|Here|現在':'上次|Resume|続き')}　·　{t(s.cues[cursor].name)}</small>}</div>
@@ -148,9 +149,9 @@ function Library(){
   <ol className="work-list" key={filter+which}>
    {results.map(({a,i,s},index)=><li key={a.id}>
     {(!index||a.vol!==results[index-1].a.vol)&&<h3>{vol(a.vol,lang)}</h3>}
-    <button data-work={a.id} aria-current={route.mode==='read'&&route.id===a.id?'page':undefined} onClick={()=>read(a.id,filter&&i>=0?i:0)}>
+    <button data-work={a.id} aria-current={route.mode==='read'&&route.id===a.id?'page':undefined} onClick={()=>read(a.id,filter&&i>=0?i:undefined,!!filter&&i>=0)}>
      <span>{num(a.order)}</span>
-     <div><b>{cut(t(a.titles),filter,220)}</b><small>{issued(a.date,lang)}{mem.spots[a.id]?'　·　§ '+(mem.spots[a.id].line+1):''}</small>{s&&<p>{cut(s,filter,lang==='en'?125:56)}</p>}</div>
+     <div><b>{cut(t(a.titles),filter,220)}</b><small>{issued(a.date,lang)}{mem.spots[a.id]&&!filter?'　·　'+t('接读|Resume|続き')+' § '+(mem.spots[a.id].line+1):''}</small>{s&&<p>{cut(s,filter,lang==='en'?125:56)}</p>}</div>
      <ChevronRight/>
     </button>
    </li>)}
@@ -222,7 +223,7 @@ function Journal(){
   </button>)}
   {!notes.length&&<p className="micro">{t('旅途中写下的采访稿、家书和随想会留在这里。|Your dispatches, letters and reflections will appear here.|旅の途中で書いた記事や手紙、感想をここに保存します。')}</p>}
   <h3 className="section-h">{t('书签和批注|Bookmarks & notes|しおりとメモ')}　{saved.length}</h3>
-  {saved.map(m=><button key={linkKey(m.id,m.line)} className="item" onClick={()=>read(m.id,m.line)}>
+  {saved.map(m=><button key={linkKey(m.id,m.line)} className="item" onClick={()=>read(m.id,m.line,true)}>
     <b>{m.favorite&&<BookmarkCheck/>} {t(find(m.id)!.titles)} · § {m.line+1}</b><p>{cut(atText([m.id,m.line],lang))}</p>{m.note&&<p className="redink">{m.note}</p>}
   </button>)}
   {!saved.length&&<p className="micro">{t('读原文时点段号，即可夹上书签或写批注。|Use a paragraph number to bookmark or annotate it.|本文の段落番号でしおりやメモを追加できます。')}</p>}
@@ -238,8 +239,8 @@ function Sources(){
  return <div className="sources">
    <span className="eyebrow">{vol(a.vol,lang)}　·　{issued(a.date,lang)}</span>
    <h3>{t(a.titles)}</h3>
-   <button className="item" onClick={()=>read(id,n)}><b>{t(ui.locate)} § {n+1} <ArrowRight/></b><p lang="zh-CN">{cut(zh(id,n),'',105)}</p></button>
-   {points.filter(q=>q.at[0]!==id||q.at[1]!==n).map(q=><button className="inline-ref" key={q.at.join()} onClick={()=>read(...q.at)}>{t(q.name)} · § {q.at[1]+1}<ArrowRight/></button>)}
+   <button className="item" onClick={()=>read(id,n,true)}><b>{t(ui.locate)} § {n+1} <ArrowRight/></b><p lang="zh-CN">{cut(zh(id,n),'',105)}</p></button>
+   {points.filter(q=>q.at[0]!==id||q.at[1]!==n).map(q=><button className="inline-ref" key={q.at.join()} onClick={()=>read(...q.at,true)}>{t(q.name)} · § {q.at[1]+1}<ArrowRight/></button>)}
    <p className="micro">{t(ui.translation)}</p>
    <h3 className="section-h">{t('底本附的链接|Links supplied with the text|底本のリンク')}</h3>
    {a.urls.map((url,i)=><a key={url} className="cite" href={url} target="_blank" rel="noreferrer">{t(ui.from)}　{num(i+1)} · {new URL(url).host}<ArrowUpRight/></a>)}

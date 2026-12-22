@@ -25,7 +25,7 @@ function Opening(){
     <h1>{lang==='en'?<>On his<br/>shoulders</>:lang==='ja'?<>駕籠かきの肩</>:'换肩'}</h1>
     <div className="swatch" aria-hidden="true"><i/><i/><i/><i/></div></div></div>
    <div id="arrival">{t('一九二七年初，毛泽东到湖南五县调查。|Early in 1927, Mao Zedong visited five counties in Hunan.|一九二七年初め、毛沢東は湖南の五県を調べて歩いた。')}<br/>{t('先坐一回轿。|Take a seat in the sedan chair.|まず駕籠に乗ってみる。')}</div>
-   <div className="gesture" id="gesture"><span><ArrowRight/></span><b>{t('向右拖开轿帘|Pull to the right|幕を右へ引く')}</b></div>
+   <div className="gesture" id="gesture"><span><ArrowRight/></span><b>{t('轻点或向右拉开轿帘|Tap or pull right|タップか右へ引く')}</b></div>
    <span className="made">{t('木刻想象图|Imagined woodcut|創作版画')}</span>
    <div id="shutter"/>
    <article id="page" className="paper">
@@ -34,7 +34,7 @@ function Opening(){
     <small>{t('毛泽东|Mao Zedong|毛沢東')}　·　{issued(article.date,lang)}　·　{t('原文节选|Working translation|試訳')}</small>
     <p id="quotation">{ix<0?value:<>{value.slice(0,ix)}<mark>{mark}</mark>{value.slice(ix+mark.length)}</>}</p>
      <div className="note-plain">{t('农民协会，农民自己结的团体，乡下人简称农会。|Local peasants formed organisations known as peasant associations.|農民が自らつくった団体を農民協会といい、農会と略す。')}</div>
-   <div className="actions"><button className="red" onClick={()=>read()}><BookOpen/>{t('接读全文|Read in context|全文を開く')}</button><button className="link" onClick={()=>sources()}>{t('版本与出处|Sources|出典')}</button></div>
+   <div className="actions"><button className="red" onClick={()=>read()}><BookOpen/>{t('接读全文|Full text|全文へ')} §76</button><button className="link" onClick={()=>sources()}>{t('版本与出处|Sources|出典')}</button></div>
    </article>
   </section>
 }

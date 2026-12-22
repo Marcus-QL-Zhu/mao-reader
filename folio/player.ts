@@ -1,6 +1,6 @@
 import {makeCurtain} from '../concept/curtain'
 import {audio} from './sound'
-import {safe,stops,phase} from './catalog'
+import {safe,stops,phase,restAt} from './catalog'
 export type Controller={toggle:()=>void;jump:(n:number,instant?:boolean)=>void;pause:()=>void;dispose:()=>void;where:()=>number}
 function ease(v:number){const x=safe(v);return x*x*(3-2*x)}
 const part=(p:number,a:number,b:number)=>ease((p-a)/(b-a))
@@ -12,7 +12,7 @@ export function project(film:HTMLElement,position:number,onTick:(p:number)=>void
  const caption=outside.querySelector<HTMLElement>('.caption')!
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  let gl:ReturnType<typeof makeCurtain>|undefined
- let p=position,playing=false,request=0,started=0,origin=0,painted=-1,lastDraw=0,slow=0,quick=false,settle=0
+ let p=restAt(position),playing=false,request=0,started=0,origin=0,painted=-1,lastDraw=0,slow=0,quick=false,settle=0
  let motion:{a:number;b:number;start:number;ms:number;then?:()=>void}|null=null
  const fallback=()=>{stage.classList.add('still');canvas.hidden=true}
  try{
@@ -70,6 +70,11 @@ export function project(film:HTMLElement,position:number,onTick:(p:number)=>void
    if(playing)onPlay(false)
    playing=false
  }
+ const hold=()=>{
+   pause()
+   const next=restAt(p)
+   if(next!==p)draw(next)
+ }
  const run=(now:number)=>{
    request=0
    if(motion){
@@ -126,19 +131,24 @@ export function project(film:HTMLElement,position:number,onTick:(p:number)=>void
    if(!drag||e.pointerId!==drag.id)return
    const side=drag;drag=null
    stage.classList.remove('holding')
-   if(e.type==='pointercancel')return
+   if(e.type!=='pointerup'){hold();return}
    if(side.distance<6){
-    if(p<.41){seek(.38,950,play);return}
+    if(p<.36||!reduce.matches&&p<.41){seek(stops[1],950,reduce.matches?undefined:play);return}
     if(p>.96){seek(.69);return}
     seek(stops.find(n=>n>p+.01)??1);return
    }
-   if(side.start<.38&&p>=.22&&p<=.61&&e.clientX>=stage.clientWidth*.65){seek(.415,350,play);return}
+   if(side.start<.38&&p<=.61&&e.clientX-side.x>=Math.min(54,stage.clientWidth*.13)){
+     seek(stops[1],350,reduce.matches?undefined:play)
+     return
+   }
    seek(stops.reduce((a,b)=>Math.abs(a-p)<Math.abs(b-p)?a:b),350)
  }
  stage.addEventListener('pointerup',release,opt)
  stage.addEventListener('pointercancel',release,opt)
+ stage.addEventListener('lostpointercapture',release,opt)
  slider.addEventListener('input',()=>{pause();draw(+slider.value/1200)},opt)
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},opt)
- return {toggle:()=>playing?pause():play(),jump:(n,instant=false)=>seek(stops[n],instant?0:690),pause,where:()=>p,
+ for(const event of ['pointerup','pointercancel','lostpointercapture','blur','keyup'])slider.addEventListener(event,hold,opt)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hold()},opt)
+ return {toggle:()=>playing?hold():play(),jump:(n,instant=false)=>seek(stops[n],instant?0:690),pause:hold,where:()=>p,
   dispose(){control.abort();clearTimeout(settle);cancelAnimationFrame(request);observer.disconnect();gl?.dispose()}}
 }

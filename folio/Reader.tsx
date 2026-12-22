@@ -5,7 +5,7 @@ import {splitMarkers,numberOf,noteTitle,includedNote,noteRange,endnotes,hasVaria
 import {readingBreaks} from '../src/readingBreaks'
 import {vocabulary} from '../src/context'
 import {ui} from '../src/edition'
-import {plate,atText,useInk,zh,sceneFor,isNoteMarker,type NoteVariant} from './model'
+import {plate,atText,useInk,zh,sceneFor,isNoteMarker,type Column,type NoteVariant} from './model'
 import {trail,nearby,safe,report,type Point} from './catalog'
 import {preface} from './preface'
 import {Fold} from './Fold'
@@ -13,7 +13,7 @@ import {Sketch,SketchLink,sketches} from './Sketches'
 import './fold.css'
 import {cut} from './Cabinet'
 
-type Offset={at:number;f:number}
+type Offset={at:number;f:number;text?:Column}
 function voiceLabel(l:Lang){return l==='zh'?'本机未找到中文朗读声音。':l==='ja'?'この端末に日本語の音声がありません。':'No local English voice on this device.'}
 function useVoice(id:string,l:Lang){
  const {notify,t}=useInk()
@@ -60,6 +60,42 @@ function EditionDetail({id,n}:{id:string;n:number}){
  </aside>
  return null
 }
+// A swipe across a long work must make one history entry, even if it crosses a hundred paragraphs.
+function PositionControl({max}:{max:number}){
+ const {line,article,lang,t,read,open}=useInk()
+ const holding=useRef<number|null>(null)
+ const pending=useRef<number|null>(null)
+ const [shown,preview]=useState<number|null>(null)
+ const target=shown??line
+ const pct=Math.round(100*target/Math.max(1,max))
+ const finish=(go:boolean,id?:number)=>{
+   if(holding.current===null||id!==undefined&&holding.current!==id)return
+   holding.current=null
+   const at=pending.current
+   pending.current=null
+   preview(null)
+   if(go&&at!==null&&at!==line)read(article.id,at,true)
+ }
+ const excerpt=shown!==null?cut(atText([article.id,target],lang),'',lang==='en'?90:48):''
+ return <>
+   {shown!==null&&<output className="passage-preview"><b>§ {target+1}</b> {excerpt}</output>}
+   <input type="range" aria-label={t('段落定位|Passage|段落')} aria-valuetext={'§ '+(target+1)+' / '+(max+1)} value={target} max={max} min={0}
+     onPointerDown={e=>{
+       if(!e.isPrimary||e.button!==0){e.preventDefault();return}
+       holding.current=e.pointerId
+       pending.current=null
+     }}
+     onChange={e=>{
+       const at=+e.target.value
+       if(holding.current===null){read(article.id,at,true);return}
+       pending.current=at;preview(at)
+     }}
+     onPointerUp={e=>finish(true,e.pointerId)} onLostPointerCapture={e=>finish(true,e.pointerId)}
+     onPointerCancel={e=>finish(false,e.pointerId)} onBlur={()=>finish(false)}
+     onKeyDown={e=>{if(e.key==='Escape')finish(false)}}/>
+   <button className="count" onClick={()=>open('outline')}>§ {target+1} / {max+1}　{pct}%</button>
+ </>
+}
 export function Reader(){
  const {t,article:a,mem,lang:l,open,drawer,read,route,enter,back,visit,toggleMark,examine,line,focus,sources}=useInk()
  const id=a.id,blocks=tables.cn[id],idx=tables.meta.indexOf(a),max=blocks.length-1
@@ -67,7 +103,7 @@ export function Reader(){
  const scroll=useRef<HTMLDivElement>(null)
  const content=useRef<HTMLElement>(null)
  const rows=useRef<Array<HTMLElement|null>>([])
- const anchor=useRef<Offset>({at:route.at,f:route.fraction})
+ const anchor=useRef<Offset>({at:route.at,f:route.fraction,text:route.column})
  const old=useRef<RouteKey|null>(null)
  type RouteKey=typeof route
  const positioned=useRef(-1)
@@ -112,8 +148,17 @@ export function Reader(){
    if(lo===0&&origin<bounds.top){
      const limit=x.scrollTop+bounds.top-origin
      anchor.current={at:0,f:limit>0?-safe(x.scrollTop/limit):0}
-   }else anchor.current={at:lo,f:f||.0001}
-   focus(lo,anchor.current.f)
+   }else{
+     anchor.current={at:lo,f:f||.0001}
+     for(const column of node.querySelectorAll<HTMLElement>('.lang-block')){
+       const {top,bottom,height}=column.getBoundingClientRect()
+       if(origin>=top&&origin<bottom){
+         anchor.current.text={language:column.lang,fraction:safe((origin-top)/height)}
+         break
+       }
+     }
+   }
+   focus(lo,anchor.current.f,anchor.current.text)
  }
  function restore(){
    const x=scroll.current
@@ -123,11 +168,16 @@ export function Reader(){
    // Compare actual offsets instead of swallowing every scroll until the next animation frame.
    const r=el.getBoundingClientRect()
    const lineTop=x.scrollTop+r.top-x.getBoundingClientRect().top-offset
-   x.scrollTop=at===0&&f<=0?-f*lineTop:lineTop+f*r.height
+   const text=anchor.current.text
+   const column=text&&(el.querySelector<HTMLElement>('.lang-block[lang="'+text.language+'"]')||el.querySelector<HTMLElement>('.lang-block'))
+   if(column&&text){
+     const bounds=column.getBoundingClientRect()
+     x.scrollTop=lineTop+(bounds.top-r.top)+text.fraction*bounds.height
+   }else x.scrollTop=at===0&&f<=0?-f*lineTop:lineTop+f*r.height
    positioned.current=x.scrollTop
  }
  useLayoutEffect(()=>{
-   if(old.current!==route){anchor.current={at:route.at,f:route.fraction};old.current=route}
+   if(old.current!==route){anchor.current={at:route.at,f:route.fraction,text:route.column};old.current=route}
    restore()
  },[route,l,drawer,mem.dual,mem.size,mem.breaks,pairL,mem.marks])
  useLayoutEffect(()=>{
@@ -149,7 +199,7 @@ export function Reader(){
  const noteRef=blocks[contained>=0?contained:line]
  const noteId=noteRef?.[0]==='note'?noteRef[1].match(/^〔(\d+)〕/u)?.[1]:undefined
  const where=[['I','II','III','IV'][a.vol-1]+' · '+num(a.order),a.date.slice(0,4),noteRef?.[0]==='note'?t('编注|Note|編注')+(noteId?' '+noteId:''):''].filter(Boolean).join('  ·  ')
- const pct=Math.round(100*line/Math.max(1,max))
+ const sceneCaption=t(mem.moments[visit.id]!==undefined?'上次|Last|前回':'相关|Related|関連')+' '+num(route.visit+1)
  const related=trail[guide.scene]
  const previous=tables.meta[idx-1],next=tables.meta[idx+1]
  return <div id="reader" data-article={id} data-dual={mem.dual} data-stock={mem.paper} style={{'--pt':mem.size+'px'} as CSSProperties}>
@@ -196,10 +246,10 @@ export function Reader(){
    <div className="after-book"/>
   </div>
   <nav className="book-foot">
-   <button data-back onClick={back} title={t(mem.moments[visit.id]!==undefined?'上次行程|Last scene|前の場面':'相关现场|Related scene|関連場面')+' · '+t(visit.name)}><CornerUpLeft/><span>{t(visit.name)}</span></button>
+   <button data-back onClick={back} aria-label={sceneCaption+' · '+t(visit.name)} title={t(mem.moments[visit.id]!==undefined?'上次行程|Last scene|前の場面':'相关现场|Related scene|関連場面')+' · '+t(visit.name)}><CornerUpLeft/><span className="scene-short">{sceneCaption}</span><span className="scene-long">{t(visit.name)}</span></button>
    <button className="first" onClick={()=>read(id,0)}>{t('篇首|Top|冒頭')}</button>
-   <input type="range" aria-label={t('段落定位|Passage|段落')} value={line} max={max} min={0} onChange={e=>read(id,+e.target.value)}/>
-   <button className="count" onClick={()=>open('outline')}>§ {line+1} / {max+1}　{pct}%</button>
+   <PositionControl max={max}/>
+
   </nav>
  </div>
 }
@@ -227,7 +277,7 @@ export function Note(){
   {variant&&<CitationCheck id={id} line={n} issue={variant}/>}
   <div className="actions">
    <button className="link" onClick={()=>toggleMark(id,n)}>{m?.favorite?<BookmarkCheck/>:<Bookmark/>}{t(m?.favorite?ui.unmark:ui.mark)}</button>
-   <button className="link" onClick={()=>read(id,n)}><BookOpen/>{t(ui.locate)}</button>
+   <button className="link" onClick={()=>read(id,n,true)}><BookOpen/>{t(ui.locate)}</button>
   </div>
   <label className="write">{t('批注 · 自动保存|Annotation · autosaved|メモ・自動保存')}
    <textarea rows={3} value={m?.note||''} maxLength={8000} onChange={e=>toggleMark(id,n,{note:e.target.value})}/></label>
@@ -243,9 +293,9 @@ export function Settings(){
  const {mem,patch,lang,t,setChoice}=useInk()
  return <div className="settings">
   <div><b>{t('字号|Type size|文字の大きさ')}</b>
-   <div className="line"><button disabled={mem.size<=16} onClick={()=>patch({size:mem.size-1})}><Minus/></button>
+   <div className="line"><button aria-label={t('缩小字号|Smaller type|文字を小さく')} disabled={mem.size<=16} onClick={()=>patch({size:mem.size-1})}><Minus/></button>
    <span>{mem.size} px</span>
-   <button disabled={mem.size>=32} onClick={()=>patch({size:mem.size+1})}><Plus/></button></div>
+   <button aria-label={t('放大字号|Larger type|文字を大きく')} disabled={mem.size>=32} onClick={()=>patch({size:mem.size+1})}><Plus/></button></div>
   </div>
   <div><b>{t('纸色|Page colour|紙色')}</b>
    <div className="line">{(['cream','white','night'] as const).map((p,i)=><button key={i} onClick={()=>patch({paper:p})} aria-pressed={mem.paper===p}>{t(['米色|Warm|生成り','白纸|White|白紙','夜读|Dark|夜'][i])}</button>)}</div>
@@ -272,15 +322,15 @@ export function Outline(){
   <h3>{t(article.titles)}</h3>
   <div className="fields"><Search/><input type="search" placeholder={t('在本篇查找|Find in this work|この篇を検索')} value={value} onChange={e=>{lastId=id;lastSearch=e.target.value;put(lastSearch);showTerms(false)}}/></div>
   <div className="tools-row">
-   <form onSubmit={e=>{e.preventDefault();read(id,safe(Math.floor(+start)-1,0,blocks.length-1))}}>§ <input aria-label={t(ui.paragraph)} type="number" min={1} max={blocks.length} value={start} onChange={e=>set(e.target.value)}/> / {blocks.length}<button><ArrowRight/></button></form>
+   <form onSubmit={e=>{e.preventDefault();read(id,safe(Math.floor(+start)-1,0,blocks.length-1),true)}}>§ <input aria-label={t(ui.paragraph)} type="number" min={1} max={blocks.length} value={start} onChange={e=>set(e.target.value)}/> / {blocks.length}<button aria-label={t('跳到该段|Go to passage|指定した段落へ')}><ArrowRight/></button></form>
    {!!words.length&&<button onClick={()=>showTerms(!terms)}>{t(terms?'目录|Contents|目次':'名词小注|Key terms|用語注')}　{terms?'':words.length}</button>}
    {id===report&&<button onClick={()=>open('fourteen')}>{t('十四件大事|14 measures|十四項目')}</button>}
   </div>
-  {terms?words.map(w=><button key={w.aliases} className="item" onClick={()=>read(id,w.at)}><b>{t(w.name)}　§ {w.at+1}</b><p>{t(w.definition)}</p></button>):<>
+  {terms?words.map(w=><button key={w.aliases} className="item" onClick={()=>read(id,w.at,true)}><b>{t(w.name)}　§ {w.at+1}</b><p>{t(w.definition)}</p></button>):<>
    {q&&<p className="micro">{t('匹配的段落|Matching passages|該当する段落')}　{rows.length}</p>}
    {rows.map(n=>{
     const s=atText([id,n],lang)
-    return <button className="heading-link" key={n} onClick={()=>read(id,n)} aria-current={line===n?'true':undefined}>
+    return <button className="heading-link" key={n} onClick={()=>read(id,n,true)} aria-current={line===n?'true':undefined}>
      <small>{n+1}</small><span>{cut(q&&!s.toLowerCase().includes(q)?zh(id,n):s,q,lang==='en'?104:52)}</span><ChevronRight/></button>
    })}
   </>}

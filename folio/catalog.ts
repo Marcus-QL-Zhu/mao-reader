@@ -86,3 +86,8 @@ export const nearby=(id:string,at:number)=>trail.flatMap((s,i)=>s.cues.flatMap((
 export const safe=(n:number,min=0,max=1)=>Math.min(max,Math.max(min,Number.isFinite(n)?n:min))
 export const stops=[0,.375,.69,1]
 export const phase=(p:number)=>p<.15?0:p<.54?1:p<.85?2:3
+// The black shutter and the moving sheet are transitions. Do not park the reader inside them.
+export function restAt(value:number){
+ const p=safe(value)
+ return p>.418&&p<.63||p>.748?stops[phase(p)]:p
+}
