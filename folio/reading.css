@@ -64,6 +64,12 @@
 .edition-detail{margin-top:12px;padding-inline-start:12px;border-left:2px solid var(--accent);font:14px/1.8 var(--sans);color:var(--mute);overflow-wrap:anywhere}
 .edition-detail a,.edition-detail button{display:inline;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-align:start}
 .edition-detail a:focus-visible,.edition-detail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.edition-detail button+a{margin-inline-start:.8em}
+.citation-check .edition-detail{border:0;padding:0;margin:0}
+@media(max-width:830px),(pointer:coarse){
+ .edition-detail a,.edition-detail button,.citation-check .link{display:flex;width:fit-content;max-width:100%;align-items:center;min-height:44px;line-height:1.5;white-space:normal}
+ .edition-detail button+a{margin-inline-start:0}
+}
 .memo svg{width:14px}
 .colophon{border-top:1px solid var(--paper-rule);margin-top:25px;padding-block:24px;font-size:15px}
 .colophon>div{justify-content:space-between;align-items:start;gap:20px;flex-wrap:wrap;padding-top:18px}
@@ -75,9 +81,19 @@
 .settings label{gap:10px;padding:10px 0;cursor:pointer}
 .settings input{accent-color:var(--blood);width:17px;height:17px}
 .heading-link{gap:10px;width:100%;padding:13px 0;text-align:left;border-bottom:1px solid var(--rule);font:530 16px/1.63 var(--sc)}
-.heading-link[aria-current=true]{color:var(--blood)}
+.outline .tools-row button,.outline form input{min-width:44px;min-height:44px;justify-content:center}
+.outline .tools-row{gap:4px 14px;margin:9px 0}
+.outline-where{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;border-block:1px solid var(--rule);font:500 13px/1.5 var(--sans);color:var(--muted)}
+.outline-where button{min-height:44px;font-weight:600;color:#8c3825}
+.heading-link span{overflow-wrap:anywhere;min-width:0}
+.heading-link[aria-current=location]{color:var(--blood);background:linear-gradient(90deg,#a3372011,transparent);box-shadow:inset 2px 0 currentColor}
+.heading-link:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+.heading-link em,.heading-link b{font:580 12px/1.55 var(--sans);color:var(--muted);display:block}
+.heading-link em{margin-top:4px}
+.heading-link[aria-current] em,.heading-link[aria-current] small{color:var(--blood)}
 .heading-link small{color:var(--muted);font:12px/1.55 var(--sans);min-width:24px}
-.heading-link svg{width:15px;margin-left:auto}
+.heading-link small{text-align:center;padding-inline-start:3px}
+.heading-link svg{width:15px;flex:none;margin-left:auto}
 .outline h3{margin-bottom:18px}
 .outline form{gap:8px;font-size:13px}
 .outline form input{width:65px;background:#fcf2e2;border:1px solid var(--rule);padding:6px;font-size:16px}

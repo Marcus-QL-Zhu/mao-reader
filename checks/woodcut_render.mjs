@@ -40,9 +40,21 @@ export function renderChecks(api){
         const spec=api.studies[id]
         assert.equal((body.match(/data-study="/g)||[]).length,spec?1:0,id+' study link')
         assert.equal((body.match(/class="study-back"/g)||[]).length,spec?.sources.length??0,id+' return links')
-       assert.equal((body.match(/class="edition-detail"/g)||[]).length,['v2-10','v3-09'].includes(id)?1:0,id+' editorial annotation')
+       const editions={'v2-06':1,'v2-10':1,'v2-26':1,'v2-37':1,'v2-39':2,'v3-09':1,'v3-23':1,'v3-28':1,'v3-30':1,'v4-12':1,'v4-63':1,'v4-69':1}
+       if(id==='v2-26')assert.match(body,/青年学生[\s\S]*?basic-html\/page334\.html/)
+       assert.equal((body.match(/class="edition-detail"/g)||[]).length,editions[id]??0,id+' editorial annotation')
+       if(id==='v2-06'||id==='v2-39')assert.match(body,/CC[\s\S]*?basic-html\/page72\.html/)
+       if(id==='v2-39')assert.match(body,/basic-html\/page450\.html/)
+       if(id==='v2-37')assert.match(body,/volume-2\/mswv2_37\.htm/)
        if(id==='v2-10')assert.match(body,/遵议会议[\s\S]*?遵[义義]/)
        if(id==='v3-09')assert.match(body,/㘎[\s\S]*?www\.shidianguji\.com/)
+       if(id==='v3-23'||id==='v3-28')assert(body.includes('volume-3/mswv3_'+id.slice(-2)+'.htm'))
+       if(id==='v3-30')assert(body.includes('browder/1944/teheran-path.htm'))
+       if(id==='v4-69')assert.match(body,/frus1947v07\/d18[\s\S]*?everyday-occupation\/intimate-relations/)
+       if(id==='v4-12')assert.match(body,/basic-html\/page77\.html[\s\S]*?basic-html\/page78\.html/)
+       if(id==='v4-63')assert.match(body,/one aircraft carrier, if not two[\s\S]*?hansard\.parliament\.uk\/Commons\/1949-04-26/)
+       assert.deepEqual([...body.matchAll(/data-reference="([^"]+)"/g)].map(m=>m[1]),
+         cn.flatMap((_,n)=>api.references(id,n).map(r=>r.id+':'+r.at)),id+' '+lang+' linked endnotes')
        const rows=[...body.matchAll(/<div class="lang-block( parallel)?" lang="[^"]+">([\s\S]*?)<\/div>/g)]
        assert.equal(rows.length,cn.length*(other?2:1),path+' column count')
        for(let n=0;n<cn.length;n++){

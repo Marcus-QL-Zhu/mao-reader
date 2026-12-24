@@ -1,0 +1,21 @@
+.pact{--rubric:var(--accent,var(--red));--hairline:var(--paper-rule,var(--rule));container-type:inline-size;text-align:start;overflow-wrap:anywhere;margin:.85em 0}
+.pact-head{font:500 14px/1.65 var(--sans)}
+.pact-writing summary{padding-block:12px;font:600 14px/1.5 var(--sans);cursor:pointer;color:var(--red)}
+.pact-head b{display:block;font-size:15px;color:var(--rubric);margin-bottom:.2em}
+.pact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0;border-top:1px solid var(--hairline);border-left:1px solid var(--hairline)}
+.pact button{display:flex;align-items:center;justify-content:start;gap:5px;font:600 14px/1.4 var(--sans);min-height:44px;max-width:100%;color:var(--rubric);text-align:start;white-space:normal}
+.pact svg{width:1.12em;height:1.12em}
+.pact .pact-grid button{padding:5px 7px;border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);flex-wrap:nowrap;color:inherit}
+.pact-grid i{font:600 15px/1 var(--roman);min-width:1em;color:var(--rubric)}
+.pact .pact-grid button[aria-pressed=true]{background:color-mix(in srgb,var(--rubric) 10%,transparent);color:var(--rubric);box-shadow:inset 0 -2px var(--rubric)}
+.pact button:focus-visible{outline:2px solid var(--rubric);outline-offset:-2px}
+.pact-sheet{outline:none}
+.pact-line,.pact-heading{display:flex;align-items:center;justify-content:space-between;gap:0 10px;flex-wrap:wrap;min-height:40px;font:600 14px/1.6 var(--sans);border-top:1px solid var(--hairline);padding-top:4px}
+.pact-heading{border-top:0;font:700 18px/1.6 var(--sc);color:var(--rubric);padding:0}
+.pact-quote{border-left:2px solid var(--rubric);padding-left:12px}
+.pact .pact-sheet p{margin:.66em 0;text-indent:0}
+.pact .pact-sheet p+p{border-top:1px solid var(--hairline);padding-top:.65em}
+.pact:has(.pact-sheet)+.compare-actions button:first-child{display:none}
+.pact:has(.pact-sheet)+.compare-actions{justify-content:end}
+@container(min-width:510px){.pact-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container(max-width:270px){.pact .pact-grid button{font-size:13px;gap:2px;padding-inline:4px}}

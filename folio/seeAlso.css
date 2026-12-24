@@ -1,0 +1,27 @@
+.compare-links{--ref-ink:var(--accent,var(--red));--ref-rule:var(--paper-rule,var(--rule));margin:.4rem 0;overflow-wrap:anywhere}
+.compare-links button{display:flex;align-items:center;flex-wrap:wrap;max-width:100%;column-gap:.48em;min-height:44px;text-align:start;font:600 14px/1.5 var(--sans);color:var(--ref-ink)}
+.compare-links button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.compare-links button span{font-weight:480;font-variant-numeric:tabular-nums}
+.compare-links button b{flex:1 0 100%;font-size:inherit;line-height:1.6;padding:0 0 8px 1.6em;font-weight:500;color:var(--text,var(--ink))}
+.compare-links button:has(b){padding-top:9px}
+.compare-links svg{width:16px;height:16px;flex-shrink:0}
+.compare-links button[aria-expanded=true] svg{transform:rotate(180deg)}
+.compare-extract:has(+.compare-extract) button[aria-expanded=false]{border-bottom:1px solid var(--ref-rule)}
+.cited-text{color:inherit;padding:12px 0 4px clamp(10px,1.5vw,18px);border-inline-start:2px solid var(--ref-ink);text-align:start}
+.cited-text strong{display:block;font:650 15px/1.5 var(--sans);color:var(--ref-ink)}
+#desk .cited-text p,.text-block .cited-text p{font:500 max(16px,1em)/1.84 var(--sc);margin:.65em 0;text-indent:0}
+#desk .cited-text p:lang(en),.text-block .cited-text p:lang(en){font-family:var(--roman);font-size:max(18px,1em);line-height:1.62}
+#desk .cited-text p:lang(zh),.text-block .cited-text p:lang(zh){font-family:InkSC,InkSCExtra,InkJPExtra,serif}
+.cited-text p>span{display:block}
+.cited-text p>span+span{margin-top:.55em}
+.cited-text mark{background:transparent;color:inherit;font:inherit;text-decoration:underline solid var(--ref-ink) .09em;text-underline-offset:.22em;text-decoration-skip-ink:none}
+.cited-text p+p{border-top:1px solid var(--ref-rule);padding-top:.65em}
+.compare-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;border-top:1px solid var(--ref-rule)}
+.compare-actions button{padding:4px 3px}
+.compare-links .compare-links{margin-bottom:14px}
+#desk .compare-links{margin-block:12px}
+#desk .note-extract+.actions,#desk .compare-links+.actions{margin-top:20px}
+@media(max-width:360px),(max-height:400px){
+ .compare-links button{font-size:13px}
+ .compare-links .compare-links .cited-text{padding-inline-start:8px}
+}

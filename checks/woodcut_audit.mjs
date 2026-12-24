@@ -11,6 +11,9 @@ const bundle=await build({
  stdin:{resolveDir:process.cwd(),loader:'ts',contents:[
   "export {trail,chapters,translate} from './folio/catalog'",
   "export {Reader} from './folio/Reader'",
+  "export {references,previewLines,citedExcerpt} from './folio/SeeAlso'",
+  "export {outlineStarts,entryText} from './folio/contents'",
+  "export {articles,january,pactLines,pactTitle} from './folio/Agreement'",
   "export {Theatre} from './folio/Theatre'",
   "export {Top,Companion} from './folio/Cabinet'",
   "export {AppContext} from './src/common'",
@@ -72,7 +75,98 @@ for(const l of ['zh','en','ja'])for(let v=1;v<=4;v++){
  }
 }
 assert.equal(edits,Object.values(revisions).reduce((n,ns)=>n+Object.keys(ns).length,0))
+// A note can itself point to a numbered note in another volume. Check the printed
+// number and title against the source, not just that the destination exists.
+const {references,previewLines,outlineStarts,entryText}=mod.exports
+let entries=0
+for(const id of ids){
+ const list=outlineStarts(id)
+ entries+=list.length
+ assert.equal(list[0],0)
+ for(const [i,n] of list.entries()){
+   point([id,n])
+   if(i)assert(n>list[i-1])
+   for(const l of ['zh','en','ja'])contains(entryText(id,n,l),id+' '+n+' '+l)
+ }
+}
+assert(!outlineStarts('v1-03').includes(10))
+assert(entryText('v1-03',9,'en').includes('Hubei and Jiangxi'))
+assert(entryText('v4-24',4,'zh').includes(tables.cn['v4-24'][5][1].slice(0,20)))
+assert.deepEqual( outlineStarts('v4-59').slice(0,12),Array.from({length:12},(_,i)=>i))
+assert.deepEqual( outlineStarts('v2-02').slice(3,13),[3,9,19,25,31,35,37,45,47,48])
+assert.deepEqual( outlineStarts('v4-13').slice(0,8),[0,2,4,6,8,10,12,17])
+assert( outlineStarts('v3-18').includes(78))
+const {articles,january,pactLines,pactTitle}=mod.exports
+assert.equal(articles.length,8)
+assert.deepEqual(articles.flatMap((_,i)=>pactLines(i)),Array.from({length:46},(_,i)=>11+i))
+for(const [i,[start,label]] of articles.entries()){
+  assert(outlineStarts('v4-61').includes(start))
+  three(label,'April article '+start)
+  for(const l of ['zh','en','ja']){
+    const text=january(i,l), n='一二三四五六七八'[i]
+    assert(text.startsWith(l==='en'?'('+(i+1)+')':'（'+n+'）'),text)
+    assert(text.endsWith(l==='en'?'.':l==='ja'||i===7?'。':'；'),text)
+    assert(pactTitle(i,l).startsWith(l==='en'?'Article ':'第'+n+'条'))
+    assert.equal(text.includes('〔5〕')||text.includes('⑸'),i===7)
+  }
+}
+assert.equal(january(5,'zh'),'（六）改革土地制度；')
+assert.equal(january(5,'en'),'(6) Reform the land system.')
+assert.equal(january(5,'ja'),'（六）土地制度を改革する。')
+console.log('Outline entries:',entries,'across',ids.length,'works')
+const counts={note:0,text:0,opening:0,preface:0}
+const titleKey=t=>t.replace(/[^A-Za-z0-9\u3040-\u9fff]/g,'').toLowerCase()
+let linked=0,focused=0
+for(const id of ids)for(const [n,[,source]] of tables.cn[id].entries()){
+ const links=references(id,n)
+ if(links.length)linked++
+ const pairs=new Set()
+ for(const target of links){
+   const {id:dest,at,kind,mark,anchor}=target
+   assert(!pairs.has(dest+':'+at),id+' duplicate reference')
+   pairs.add(dest+':'+at)
+   point([dest,at])
+   counts[kind]++
+   const [type,text]=tables.cn[dest][at]
+   const {titles}=rows.find(x=>x.id===dest)
+   const title=titles[0].split('——')[0].replace(/？$/u,'')
+   assert(source.includes(title)||dest==='v3-18'&&source.includes('关于若干历史问题的决议'),id+' '+n+' target title')
+   for(const [i,l] of ['en','ja'].entries()){
+     assert(titleKey(tables[l][id][n]).includes(titleKey(titles[i+1])),id+' '+n+' '+l+' title for '+dest)
+   }
+   if(kind==='note'){
+     assert.equal(type,'note')
+     assert(text.trim().startsWith(mark)&&source.replaceAll('[','〔').replaceAll(']','〕').replace(/\s/g,'').includes('注'+mark),id+' '+n+' '+mark)
+   }
+   if(kind==='text')assert(text.includes(anchor))
+   if(target.focus){
+     focused++
+     for(const l of ['zh','en','ja']){
+       const source=l==='zh'?text:tables[l][dest][at]
+       const {needle,parts,preview}=mod.exports.citedExcerpt(source,l,target.focus)
+       assert.equal(parts.join(''),source)
+       assert(needle&&preview.includes(needle),dest+' '+at+' '+l+' missing phrase in preview')
+     }
+   }
+   if(kind==='preface')assert(text.trim().startsWith('（')&&source.includes('题解'))
+   if(kind==='opening')assert.equal(at,0)
+   const preview=previewLines(target)
+   assert.equal(preview[0],at)
+   for(const i of preview)point([dest,i])
+   assert(preview.some(i=>tables.cn[dest][i][0]!=='h'&&tables.cn[dest][i][1].length>4),dest+' '+at+' only a heading')
+ }
+}
+assert.deepEqual(counts,{note:154,text:53,opening:71,preface:4})
+assert.equal(focused,22)
+assert.equal(linked,257)
+assert.deepEqual(references('v4-24',27).map(x=>x.at),[35])
+assert.deepEqual(references('v1-15',49).map(x=>x.at),[83,93])
+assert.deepEqual(references('v4-70',24).map(x=>[x.id,x.at]),[['v4-68',13]])
+assert.equal(previewLines(references('v4-50',6)[0]).length,48)
+assert.equal(previewLines(references('v2-39',10)[0]).length,12)
+console.log('In-place comparisons:',linked,'entries,',counts,focused,'marked phrases')
 let blocks=0,notes=0,reassigned=0,cross=0
+const openingLines=new Set()
 const uncertain=[],markers=(id,s)=>(s.match(splitMarkers)||[]).filter(t=>isNoteMarker(id,t)).map(numberOf)
 const memo=normalMemory({lang:'zh'})
 for(const a of rows){
@@ -99,6 +193,8 @@ for(const a of rows){
  }
  const r=annotations[id]
  point([id,r.from]);point(r.other)
+ openingLines.add(id+':'+r.from)
+ openingLines.add(r.other.join(':'))
  assert(r.other[0]!==id||r.other[1]!==r.from,id+' repeated paragraph')
  if(r.other[0]!==id)cross++
  for(const f of ['a','b','lead'])three(r[f],id+' / '+f)
@@ -118,6 +214,18 @@ for(const [id,{title,at,kind}] of Object.entries(sketches)){
  three(title,id);point([id,at]);assert.match(tables.cn[id][at][1],id==='v3-05'?/党外人士实行民主合作/:id==='v4-45'?/五年左右.*一年左右/:rules[kind],id)
 }
 assert.equal(Object.keys(sketches).length,6)
+// The remaining seven excerpts were read against the supplied translations
+// and retained. A new pairing must be reviewed before it can enter this list.
+const kept=new Set(['v1-17:6','v1-17:7','v2-05:24','v2-09:4','v2-09:62','v2-25:2','v2-25:3'])
+assert.equal(openingLines.size,299)
+for(const key of openingLines){
+ const [id,n]=key.split(':')
+ assert(revisions[id]?.[n]||kept.has(key),'Review both translations for the new excerpt at '+key)
+}
+for(const [id,study] of Object.entries(mod.exports.studies)){
+ for(const [n] of study.sources)assert(revisions[id]?.[n],'Review the new study source at '+id+':'+n)
+}
+console.log('Translation coverage:',openingLines.size,'distinct opening passages, all study sources')
 console.log('Openings',ids.length,'passage pairs ·',cross,'across works ·',Object.keys(rules).length,'interactive diagrams on',Object.keys(sketches).length,'works')
 const {studyChecks,planData}=await import('./studies.mjs')
 studyChecks(mod.exports)

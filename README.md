@@ -6,6 +6,10 @@
 
 从[一顶轿子](落笔之前·木刻版.html#walk/chair/0)起步，也可以从[东京的印刷所](落笔之前·木刻版.html#walk/print/0)、[两封急电](落笔之前·木刻版.html#walk/war/0)或[一封家书](落笔之前·木刻版.html#walk/talks/0)进入。四卷 159 篇均有三语导读和段落对读，另有 21 场互动、30 幅时局图。英日文为参考译稿。
 
+- [在手机上怎样读](review/mobile/index.html)　看横竖屏、段内续读和跨篇查注。画面来自本机 Edge 的触摸模拟。
+- [一篇一事](review/history/index.html)　按卷、题材或完成进度选篇。目前 32 篇可直接操作本篇材料，其余 127 篇有设计。可从[两家换工](落笔之前·木刻版.html?study=v3-17#read/v3-17/0)试起。
+- [英日校读记](review/translation.md)　查译文改动、底本疑点与参校页。读[一月声明的末注](落笔之前·木刻版.html#read/v4-50/6)可展开四月的协定草案，逐条对读。
+
 ## 原版阅读器
 
 [打开离线阅读器](落笔之前.html)　·　[先看实机画面](preview/index.html)　·　[静态网站包](before-the-ink-web.zip)　·　[资料索引](SOURCES.md)　·　[评审与验收](review/修正与验收.md)　·　[制作与测试](DEVELOPMENT.md)

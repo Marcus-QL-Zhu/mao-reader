@@ -2,6 +2,7 @@ import {useLayoutEffect,useRef,type ReactNode} from 'react'
 import {ArrowUpRight,ChevronDown,ChevronUp,RotateCcw,CornerUpLeft,Hand,Minus,Plus,Check} from 'lucide-react'
 import {issued} from '../src/book'
 import {atText,useInk} from './model'
+import {linkOffset,refocusLink} from './sourceReturn'
 import type {Study as Spec} from './studies'
 import {allocate,workdays,rentFiles,debtStatus,riceAt,aidMarkers} from './studyMath'
 import {Train,Plough,RiceSack,CaseEmblem} from './StudyPrints'
@@ -30,12 +31,22 @@ export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>v
  const ref=useRef<HTMLDetailsElement>(null)
  const {kind}=spec
  const move=useRef(0)
+ const restoring=useRef(false)
  const locate=()=>{
    cancelAnimationFrame(move.current)
    move.current=requestAnimationFrame(()=>{move.current=requestAnimationFrame(()=>{if(ref.current?.open)show(ref.current)})})
  }
  useLayoutEffect(()=>{
-   if(route.tryPage){
+   const from=route.returnTo
+   if(from?.kind==='study'){
+     restoring.current=true
+     ref.current!.open=true
+     move.current=requestAnimationFrame(()=>{move.current=requestAnimationFrame(()=>{
+       restoring.current=false
+       const buttons=Array.from(ref.current?.querySelectorAll<HTMLElement>('[data-source-line]')||[])
+       refocusLink(buttons.find(el=>Number(el.dataset.sourceLine)===from.line),from.top)
+     })})
+   }else if(route.tryPage){
      const already=ref.current!.open
      ref.current!.open=true
      if(already)locate()
@@ -43,7 +54,7 @@ export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>v
      const here=ref.current
      void document.fonts.ready.then(()=>{if(here?.isConnected&&here.open)locate()})
    }
-   return ()=>cancelAnimationFrame(move.current)
+   return ()=>{restoring.current=false;cancelAnimationFrame(move.current)}
  },[route])
  const reset=()=>{
    const decisions={...mem.decisions}
@@ -53,7 +64,7 @@ export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>v
  }
  const scenario={bonds:Bonds,tenants:Tenants,lineup:Lineup,debt:Debt,ox:Ox,assembly:Assembly,rail:Rail,wage:Wage,proof:Proof,aid:Aid}
  const Play=scenario[kind as keyof typeof scenario]
- return <details id="deskwork" className="study" data-study={kind} ref={ref} onToggle={e=>{onExpanded?.(e.currentTarget.open);if(e.currentTarget.open)locate()}}>
+ return <details id="deskwork" className="study" data-study={kind} ref={ref} onToggle={e=>{onExpanded?.(e.currentTarget.open);if(e.currentTarget.open&&!restoring.current)locate()}}>
    <summary>
      <CaseEmblem kind={kind}/>
      <span><small>{t('历史互动|Explore the period|歴史をたどる')}　·　{issued(article.date,lang)}</small><b>{t(spec.title)}</b></span>
@@ -64,7 +75,7 @@ export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>v
      <Play/>
      <div className="study-sources">
        <small>{t('翻到书里|Read the passage|本文を開く')}</small>
-       {spec.sources.map(([i,label])=><button key={i} data-source-line={i} onClick={()=>read(article.id,i,true)}><b>§ {i+1}</b>{t(label)}<ArrowUpRight/></button>)}
+       {spec.sources.map(([i,label])=><button key={i} data-source-line={i} onClick={e=>read(article.id,i,true,{kind:'study',line:i,top:linkOffset(e.currentTarget)})}><b>§ {i+1}</b>{t(label)}<ArrowUpRight/></button>)}
      </div>
      <div className="study-controls">
        <button onClick={reset}><RotateCcw/>{t('重来|Reset|初めから')}</button>
@@ -290,6 +301,7 @@ function Proof(){
  const [four,insert]=useMark('restorefour'),[feb,put]=useMark('restorefeb')
  const pages=(i:number)=>atText([article.id,i],lang)
  const original=pages(12).match(/[“「]([\s\S]+)[”」]/)?.[1]||pages(12)
+ const opening=original.split(/[.。]|，(?=邱李)/,1)[0]
  const omitted=pages(11).match(/[“「"]([^”」"]+)[”」"]/)?.[1]||pages(11)
  const [prior,after]=pages(5).replace(/^(?:（四）|\(4\))\s*/,'').split(/(?:⑸|〔5〕)/)
  return <>
@@ -305,7 +317,7 @@ function Proof(){
      <button data-option="restorefeb" className="proof-label" aria-pressed={!!feb} onClick={()=>put(1-feb)}>
        <span>〔5〕</span>{t(feb?'取下二月那句话|Remove the February clause|二月の句を外す':'补进二月那句话|Insert the February clause|二月の句を戻す')}</button>
      <div className="proof-strip">
-       {four===1&&<div className="restored"><b>Ⅳ</b> {original.slice(0,lang==='en'?105:39)}… <small>〔6〕</small></div>}
+       {four===1&&<div className="restored"><b>Ⅳ</b> {opening}… <small>〔6〕</small></div>}
        <div><b>{four?'Ⅴ':'Ⅳ'}</b> {prior.trim()}{feb?<mark>〔{omitted}〕</mark>:'〔5〕'}{after}</div>
      </div>
    </div>

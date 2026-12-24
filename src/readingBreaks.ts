@@ -2,11 +2,10 @@ import type {Lang} from './book'
 
 // Visual whitespace only. All text, quote marks, and following note markers are retained.
 // Spans do not acquire paragraph IDs of their own. No inferred sentence-to-sentence pairing.
-export function readingBreaks(s:string,lang:Lang){
- const limit=lang==='en'?550:lang==='ja'?225:185
+export function readingBreaks(s:string,lang:Lang,limit=lang==='en'?550:lang==='ja'?225:185){
  if(s.length<limit*1.35)return [s]
  const ends=lang==='en'
-  ? /[.!?]+(?:["'”’)\]]|〔\d+〕)*(?:\s+|$)/gu
+  ? /[.!?]+(?:["'”’)\]⑴-⒇]|〔\d+〕)*(?:\s+|$)/gu
   : /[。！？]+(?:[”’」』）】⑴-⒇]|〔\d+[〕）]|\((?:2[1-9]|[34]\d)\))*/gu
  let start=0
  const spans:string[]=[]

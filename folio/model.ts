@@ -5,6 +5,7 @@ import {relevant} from '../src/epochs'
 import {forArticle} from './atlas'
 import {annotations} from './annotations'
 import {studyLimits} from './studies'
+import type {SourceReturn} from './sourceReturn'
 
 export const key='ink-woodcut.v3'
 export type Drawer='route'|'library'|'map'|'journal'|'guide'|'outline'|'note'|'settings'|'sources'|'fourteen'|'about'|''
@@ -16,12 +17,12 @@ export type Memory={
  last:string;read:string;point:number;focus:number;column?:Column
 }
 export type NoteVariant={printed:string;missing:boolean}
-export type Route={mode:'walk'|'read';id:string;at:number;fraction:number;column?:Column;tryPage?:boolean;visit:number;cue:number;pos:number}
+export type Route={mode:'walk'|'read';id:string;at:number;fraction:number;column?:Column;tryPage?:boolean;returnTo?:SourceReturn;visit:number;cue:number;pos:number}
 export type Ink={
  t:Translate;mem:Memory;lang:Lang;route:Route;visit:Visit;cue:Cue;article:Article;
  patch:(p:Partial<Memory>)=>void;langTo:(l:Lang)=>void;setChoice:(id:string,n:number)=>void;choice:(id:string,defaultN?:number)=>number;
  draft:(id:string,s:string)=>void;toggleMark:(id:string,line:number,props?:Partial<Saved>)=>void;
- enter:(n:number,at?:number,from?:number)=>void;seek:(n:number)=>void;read:(id?:string,n?:number,exact?:boolean)=>void;tryPage:(id:string)=>void;back:()=>void;
+ enter:(n:number,at?:number,from?:number)=>void;seek:(n:number)=>void;read:(id?:string,n?:number,exact?:boolean,origin?:SourceReturn)=>void;tryPage:(id:string)=>void;back:()=>void;
  drawer:Drawer;open:(d:Drawer)=>void;sources:(which?:Point)=>void;examine:(which:Point,variant?:NoteVariant)=>void;select:(n:number)=>void;
  mapFocus?:[string,string];inspectMap:(era:string,group:string)=>void;
  note:Point;variant?:NoteVariant;line:number;focus:(n:number,fraction:number,column?:Column)=>void;notify:(s:string)=>void;
@@ -33,10 +34,14 @@ export const plate=(name:string)=>media('plates/'+name+'.webp')
 export const zh=(id:string,i:number)=>tables.cn[id]?.[i]?.[1]||''
 export const atText=(p:Point,l:Lang)=>l==='zh'?zh(...p):tables[l][p[0]]?.[p[1]]||zh(...p)
 export const bookPage=(id:string,n:number)=>!!find(id)&&Number.isInteger(n)&&!!tables.cn[id]?.[n]
+export const secondLanguage=(l:Lang,m:Memory):Lang|null=>!m.dual?null:l==='zh'?(m.decisions.pair===1?'ja':'en'):'zh'
 // Elsewhere the English edition uses (21), (22), ... to number sections.
 export const isNoteMarker=(id:string,part:string)=>part[0]!=='('||id==='v3-18'||id==='v3-25'
 export function currentPassage(route:Route,line:number):Point{
- if(route.mode==='read')return [route.id,line]
+ if(route.mode==='read'){
+   const active=document.querySelector<HTMLElement>('.book-head[data-cited-work]')?.dataset
+   return active?.citedWork&&bookPage(active.citedWork,Number(active.citedAt))?[active.citedWork,Number(active.citedAt)]:[route.id,line]
+ }
  const active=document.querySelector<HTMLElement>('.frame[data-work-id][data-passage]')?.dataset
  return active?.workId&&bookPage(active.workId,Number(active.passage))?[active.workId,Number(active.passage)]:[route.id,route.at]
 }

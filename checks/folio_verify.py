@@ -17,18 +17,36 @@ def ok(issues):
 def no_errors(errs,p):
     assert not errs and p.locator('#folio').count(), (p.url[-60:],errs[:4])
 
-def all_text(browser,lang):
-    c,p,errs=load(browser,1180,840,lang,'read/v1-01/0',still=True)
-    result=p.evaluate(r"""async lang=>{
+def all_text(browser,lang,pocket=None):
+    pair=None
+    if pocket:
+        pair=None if pocket=='single' else pocket
+        c=browser.new_context(offline=True,is_mobile=True,has_touch=True,device_scale_factor=2,
+            viewport={'width':320,'height':568},reduced_motion='reduce')
+        p=c.new_page()
+        errs=[]
+        p.on('pageerror',lambda err:errs.append(str(err)))
+        p.on('request',lambda req:errs.append(req.url[:144]) if req.url.startswith(('http:','https:')) else None)
+        if pair:
+            config=json.dumps(dict(size=32,dual=True,decisions={'pair':int(pair=='ja')}))
+            p.add_init_script("localStorage.setItem('ink-woodcut.v3',"+json.dumps(config)+")")
+        p.goto(uri+'?lang='+lang+'#read/v1-01/0')
+        p.wait_for_selector('#reader .front')
+        p.evaluate('document.fonts.ready')
+    else:
+        c,p,errs=load(browser,1180,840,lang,'read/v1-01/0',still=True)
+    result=p.evaluate(r"""async ([lang,pair,pocket])=>{
       let data=window.__BOOK__.texts,list=data['texts/index.json'],total=0,notes=0,
-          defects=[],format=[],missingRefs=[],names=[],badDates=[],overflowCount=0
+          defects=[],format=[],missingRefs=[],names=[],badDates=[],overflowCount=0,parallel=0
       const next=()=>new Promise(requestAnimationFrame)
       const strip=s=>s.replace(/\s/g,'')
+      const size=getComputedStyle(document.querySelector('.bound')).fontSize
+      if(pocket&&(innerWidth!==320||!navigator.maxTouchPoints||size!==(pair?'32px':'20px')))throw Error('viewport or type size '+innerWidth+' '+size)
       for(const a of list){
         const want=a.titles[['zh','en','ja'].indexOf(lang)]
         if(!location.hash.startsWith('#read/'+a.id+'/'))location.hash='read/'+a.id+'/0'
         let attempt=0
-        while(document.querySelector('.front h1')?.textContent!==want&&attempt++<200)await next()
+        while((document.querySelector('#reader')?.dataset.article!==a.id||document.querySelector('.front h1')?.textContent!==want)&&attempt++<200)await next()
         if(attempt>=200)throw Error('Not mounted at '+a.id)
         const text=data['texts/'+lang+a.vol+'.json'][a.id]
         const blocks=[...document.querySelectorAll('.text-block .lang-block:not(.parallel)')]
@@ -37,6 +55,23 @@ def all_text(browser,lang):
         if(panel.includes('undefined')||panel.includes('NaN'))badDates.push([a.id,a.date,panel])
         const x=document.querySelector('#pages')
         if(x.scrollWidth>x.clientWidth+3){overflowCount++;names.push([a.id,x.clientWidth,x.scrollWidth])}
+        if(pocket){
+          const paired=document.querySelectorAll('.text-block .lang-block.parallel')
+          if(paired.length!==(pair?text.length:0))throw Error('Parallel count '+a.id)
+          paired.forEach((b,i)=>{
+            const original=data['texts/'+pair+a.vol+'.json'][a.id][i]
+            const expected=pair==='zh'?original[1]:original
+            if(!b.lang.startsWith(pair)||strip(b.textContent)!==strip(expected))defects.push([a.id,i,pair])
+            parallel++
+          })
+          for(const b of document.querySelectorAll('.text-block .lang-block, .front h1, .edition-detail, .compare-extract>button')){
+            const r=b.getBoundingClientRect()
+            if(r.left < -2 || r.right > innerWidth+2 || b.scrollWidth>b.clientWidth+3 || b.scrollHeight>b.clientHeight+4){
+              overflowCount++
+              if(names.length<10)names.push([a.id,b.closest('[data-block]')?.dataset.block,b.className,b.clientWidth,b.scrollWidth,b.clientHeight,b.scrollHeight])
+            }
+          }
+        }
         blocks.forEach((b,i)=>{
           let expected=lang==='zh'?text[i][1]:text[i],got=b.textContent
           ++total
@@ -48,14 +83,33 @@ def all_text(browser,lang):
         notes+=document.querySelectorAll('.foot-ref').length
         if(!document.querySelector(".orientation p")?.textContent?.trim()||!document.querySelector(".fold-handle b")?.textContent?.trim()||!document.querySelector('.front-scene img')?.getAttribute('src'))missingRefs.push(a.id)
       }
-      return {lang,works:list.length,total,notes,defects,whitespace:format.length,format:format.slice(0,6),badDates,missingRefs,overflowCount,names}
-    }""",lang)
+      return {lang,pair,size,works:list.length,total,parallel,notes,defects,whitespace:format.length,format:format.slice(0,6),badDates,missingRefs,overflowCount,names}
+    }""",[lang,pair,bool(pocket)])
     no_errors(errs,p)
-    log('fulltext-'+lang,result)
+    log('fulltext-'+lang+('-320-'+pocket if pocket else ''),result)
     print('TEXT',str(result)[:570],flush=True)
     c.close()
-    assert result['total']>5000 and result['works']==159
+    assert result['total']==5041 and result['works']==159
+    assert result['notes']==1225*(2 if pair else 1),result['notes']
     for k in ['defects','missingRefs','names','badDates']:ok(result[k])
+    return result
+
+def phone_text(args):
+    from hashlib import sha256
+    digest=lambda:sha256(Path('落笔之前·木刻版.html').read_bytes()).hexdigest()
+    pairs=['zh-single','en-single','ja-single','zh-en','zh-ja','en-zh','ja-zh']
+    assert all(s in pairs for s in args)
+    report={'html':digest(),'width':320,'height':568,'runs':[]}
+    with sync_playwright() as pw:
+        b=pw.chromium.launch(channel='msedge',headless=True,chromium_sandbox=True,
+            args=['--no-first-run','--disable-background-networking'])
+        report['edge']=b.version
+        try:
+            for target in args or pairs:
+                report['runs'].append(all_text(b,*target.split('-')))
+        finally:b.close()
+    assert report['html']==digest()
+    if not args:log('phone-text',report)
 
 def wide_matrix(browser,lang,w,h,buttons=False):
     c,p,errs=load(browser,w,h,lang,'walk/chair/0',still=True)
@@ -534,13 +588,13 @@ def paired(b):
         assert p.locator('.fold').bounding_box()['y']<180,p.locator('.fold').bounding_box()
         trigger(p,'.leaf-tools button')
         assert p.locator('[data-leaf]').first.get_attribute('data-leaf')=='v1-09/9'
-        trigger(p,'.leaf button')
+        trigger(p,'.leaf-source')
         check_read(p,'v1-09',9)
         trigger(p,'.book-foot .first')
         check_read(p,'v1-09',0)
         seek(p,'read/v1-12/0')
         trigger(p,'.fold-handle')
-        trigger(p,'.leaf button',1)
+        trigger(p,'.leaf-source',1)
         check_read(p,'v1-01',3)
         p.go_back()
         check_read(p,'v1-12',0)
@@ -751,4 +805,6 @@ def main(args):
             if 'gallery' in targets or not args:gallery(b)
         finally:b.close()
 
-if __name__=='__main__':main(sys.argv[1:])
+if __name__=='__main__':
+    if sys.argv[1:2]==['pocket']:phone_text(sys.argv[2:])
+    else:main(sys.argv[1:])

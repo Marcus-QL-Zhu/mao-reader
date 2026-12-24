@@ -9,6 +9,7 @@ import {Top,Companion} from './Cabinet'
 import {Reader} from './Reader'
 import {Theatre} from './Theatre'
 import {audio} from './sound'
+import type {SourceReturn} from './sourceReturn'
 import './base.css'
 import './stage.css'
 import './plates.css'
@@ -102,7 +103,16 @@ function App(){
    if(!saveJob.current)saveJob.current=window.setTimeout(()=>{saveJob.current=0;flush()},250)
  }
  const notify=(s:string)=>{print(s);clearTimeout(timeout.current);timeout.current=window.setTimeout(()=>print(''),2600)}
- function writeHash(path:string,replace:boolean){
+ function writeHash(path:string,replace:boolean,origin?:SourceReturn){
+   if(origin&&!mobileLayer.current&&here.current.mode==='read'){
+     // Following a primary source is a real navigation even when the current
+     // fold and the first paragraph both live at #read/.../0.
+     try{
+       history.replaceState({fromPage:location.hash,origin},'',location.href)
+       history.pushState({toPassage:'#'+path},'','#'+path)
+       return
+     }catch{/* Fall through to ordinary hash navigation for restricted file URLs. */}
+   }
    if(mobileLayer.current&&history.state?.woodcut){
     if(!replace){
       if(location.hash==='#'+path){dismiss();return}
@@ -116,11 +126,11 @@ function App(){
    try{if(replace)history.replaceState(null,'','#'+path);else history.pushState(null,'','#'+path)}
    catch{if(replace)location.replace('#'+path);else location.hash=path}
  }
- const commit=(r:Route,policy:'push'|'replace'|'pop'='push')=>{
+ const commit=(r:Route,policy:'push'|'replace'|'pop'='push',origin?:SourceReturn)=>{
    const walk=r.mode==='walk'
    const last=walk?pathOn(r.visit,r.cue):pathAt(r.id,r.at)
    const m=current.current
-   if(policy!=='pop')writeHash(last,policy==='replace')
+   if(policy!=='pop')writeHash(last,policy==='replace',origin)
    if(walk)stage({last,point:r.visit,moments:{...m.moments,[trail[r.visit].id]:r.pos}})
    else stage({last,read:r.id,focus:r.fraction,column:r.column,spots:{...m.spots,[r.id]:{id:r.id,line:r.at,when:Date.now()}}})
    here.current=r
@@ -170,7 +180,7 @@ function App(){
    if(mobileLayer.current&&compact()){dismiss();return}
    commit({...route,id,at:a,cue:j,pos:route.visit?j:stops[j]},mobileLayer.current?'push':'replace')
  }
- const read=(target?:string,n?:number,exact=false)=>{
+ const read=(target?:string,n?:number,exact=false,origin?:SourceReturn)=>{
    const ref=route.mode==='walk'&&!target?document.querySelector<HTMLElement>('.frame[data-passage]')?.dataset:undefined
    const id=target||ref?.workId||route.id
    if(ref)n=Number(ref.passage)
@@ -178,7 +188,7 @@ function App(){
    const m=current.current
    const at=n??(route.mode==='walk'&&!target?route.at:m.spots[id]?.line||0)
    const next=getRoute(pathAt(id,at),m)
-   commit(n===undefined?next:{...next,fraction:(exact||ref)&&!at ? .0001:0,column:undefined})
+   commit(n===undefined?next:{...next,fraction:(exact||ref)&&!at ? .0001:0,column:undefined},'push',origin)
  }
  const tryPage=(id:string)=>{if(find(id))commit({...getRoute(pathAt(id,0),current.current),fraction:0,column:undefined,tryPage:true})}
  const back=()=>{const v=here.current;enter(v.visit,current.current.moments[trail[v.visit].id]===undefined?v.cue:undefined)}
@@ -207,12 +217,21 @@ function App(){
     }else if(mobileLayer.current){
       mobileLayer.current=false
       drawerTo('')
+    }else if((e.state?.fromPage||e.state?.toPassage)&&location.hash==='#'+current.current.last){
+      // Back/Forward between entries with equal hashes emits no hashchange.
+      onHistory()
     }
    }
    const onHistory=()=>{
-    const layer=history.state?.woodcut
+    const state=history.state,layer=state?.woodcut
     mobileLayer.current=!!layer
-    commit(getRoute(location.hash.slice(1)||'walk/chair/0',current.current),'pop')
+    const page=getRoute(location.hash.slice(1)||'walk/chair/0',current.current)
+    if(state?.fromPage===location.hash&&page.mode==='read')page.returnTo=state.origin
+    if(state?.toPassage===location.hash&&page.mode==='read'&&!page.at){
+      page.fraction=.0001
+      page.column=undefined
+    }
+    commit(page,'pop')
     if(layer)drawerTo(layer)
    }
    if(history.state?.woodcut)try{history.replaceState(null,'',location.href)}catch{}

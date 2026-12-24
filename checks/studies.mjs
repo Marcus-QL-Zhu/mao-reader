@@ -104,6 +104,7 @@ export function studyChecks(api){
          assert.equal(body.includes('class="tail-leaf">Ⅴ'),!!decisions['study-restorefour'])
          assert.doesNotMatch(body,/class="proof-strip">\s*0/)
          if(decisions['study-restorefeb'])assert.match(body,/<mark>[^<]*(二月|2月|February)[^<]*<\/mark>/)
+         if(decisions['study-restorefour'])assert.match(visible,/(?:打成一片|with Shandong|一つにつながる)…/)
        }
        shapes.add(body)
        combinations++

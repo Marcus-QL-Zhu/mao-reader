@@ -27,7 +27,7 @@ export const studies:Record<string,Study>={
  },
  'v2-07':{
    kind:'debt',title:'一张旧债据|An old promissory note|古い借用証書',model:true,
-   prompt:'一九三八年，一个债主拿旧借据上门。布告上写着“国内和平开始时”。翻出那时的辖册和债册，查这村子归谁管，这笔债还在不在。|In 1938 a creditor turns up with an old IOU. The proclamation says “when peace began at home”. Go back to that date. Was this village under the Border Region’s jurisdiction? Had the debt already been cancelled?|一九三八年、貸し手が古い証書を持って取り立てにきた。布告に「国内に和平が訪れた時点」とある。そのころ、村は辺区の管轄下にあったか。すでに債務は取り消されていたか。二冊の台帳を開いてみよう。',
+   prompt:'一九三八年，一个债主拿旧借据上门。布告上写着“国内和平开始时”。翻出那时的辖册和债册，查这村子归谁管，这笔债还在不在。|In 1938 a creditor turns up with an old IOU. The proclamation says “when domestic peace began”. Go back to that date. Was this village under the Border Region’s jurisdiction? Had the debt already been cancelled?|一九三八年、貸し手が古い証書を持って取り立てにきた。布告に「国内に和平が訪れた時点」とある。そのころ、村は辺区の管轄下にあったか。すでに債務は取り消されていたか。二冊の台帳を開いてみよう。',
    limits:{county:1,debtrecord:2},sources:[[1,'布告第一条|Article one|布告第一条'],[9,'编注〔2〕|Editorial note 2|編注〔2〕']]
  },
  'v3-17':{

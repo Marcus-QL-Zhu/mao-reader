@@ -103,8 +103,8 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
    <div className="frame-print">
     <button className="read-this" onClick={()=>read(...aid,true)} title={t(article.titles)}>
      <BookOpen/><span><small>{t(foot(aid)?'读编注|Edition note|編者注':'读原段|In the text|本文へ')}　·　§ {aid[1]+1}{lang!=='zh'?'　'+t('译稿|Draft|試訳'):''}</small><b>{t(article.titles)}</b></span><ArrowRight/>
-   <div className="roll-more"><button onClick={()=>ref.current?.scrollBy({top:ref.current.clientHeight*.72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})} aria-label={t('向下读本幕|Read further|続きを読む')}>↓</button></div>
     </button>
+    <div className="roll-more"><button type="button" onClick={()=>ref.current?.scrollBy({top:ref.current.clientHeight*.72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})} aria-label={t('向下读本幕|Read further in this scene|この場面の続きを読む')}>↓</button></div>
     <button className="icon expand-text" title={viewLabel} aria-label={viewLabel} aria-expanded={wideText} onClick={()=>expand(!wideText)}>{wideText?<PanelTopOpen/>:<PanelTopClose/>}</button>
     <button className="icon" title={t('本幕出处|Scene sources|この場面の出典')} onClick={()=>sources(aid)}><ScrollText/></button>
    </div>

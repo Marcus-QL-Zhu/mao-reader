@@ -250,7 +250,7 @@ function Sources(){
  return <div className="sources">
    <span className="eyebrow">{vol(a.vol,lang)}　·　{issued(a.date,lang)}</span>
    <h3>{t(a.titles)}</h3>
-   <button className="item" onClick={()=>read(id,n,true)}><b>{t(ui.locate)} § {n+1} <ArrowRight/></b><p lang="zh-CN">{cut(zh(id,n),'',105)}</p></button>
+   <button className="item" onClick={()=>read(id,n,true)}><b>{t(ui.locate)} § {n+1} <ArrowRight/></b><p>{cut(atText([id,n],lang),'',lang==='en'?210:105)}</p></button>
    {points.filter(q=>q.at[0]!==id||q.at[1]!==n).map(q=><button className="inline-ref" key={q.at.join()} onClick={()=>read(...q.at,true)}>{t(q.name)} · § {q.at[1]+1}<ArrowRight/></button>)}
    <p className="micro">{t(ui.translation)}</p>
    <h3 className="section-h">{t('底本附的链接|Links supplied with the text|底本のリンク')}</h3>
