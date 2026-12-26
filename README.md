@@ -2,13 +2,21 @@
 
 ## 木刻版
 
-[打开木刻版](落笔之前·木刻版.html)　·　[实机画面](folio/实机预览.html)　·　[行程与出处](folio/读图索引.md)　·　[读法、版本和测试](folio/README.md)　·　[静态网站包](落笔之前·木刻版-web.zip)
+[打开木刻版](落笔之前·木刻版.html#cover)　·　[看封面和篇中互动](review/cases/index.html)　·　[走读画面](folio/实机预览.html)　·　[行程与出处](folio/读图索引.md)　·　[读法、版本和测试](folio/README.md)　·　[静态网站包](落笔之前·木刻版-web.zip)
 
-从[一顶轿子](落笔之前·木刻版.html#walk/chair/0)起步，也可以从[东京的印刷所](落笔之前·木刻版.html#walk/print/0)、[两封急电](落笔之前·木刻版.html#walk/war/0)或[一封家书](落笔之前·木刻版.html#walk/talks/0)进入。四卷 159 篇均有三语导读和段落对读，另有 21 场互动、30 幅时局图。英日文为参考译稿。
+[![木刻版封面](review/cases/zh-1280x720.png)](落笔之前·木刻版.html#cover)
+
+笔尖下的一条细线，接上田间的路。沿着路走来的是挑担的人，厂门口还有刚下工的工人。这本书从他们身边讲起。
+
+[中文](落笔之前·木刻版.html?lang=zh#cover)　·　[English](落笔之前·木刻版.html?lang=en#cover)　·　[日本語](落笔之前·木刻版.html?lang=ja#cover)
+
+初读可以拉开[轿帘](落笔之前·木刻版.html#walk/chair/0)，也可以进“全书目录”，从九个题材挑一件事。譬如从[东京印刷所](落笔之前·木刻版.html#walk/print/0)看在日留学生如何办报，或从[湖南两城](落笔之前·木刻版.html?study=v2-12#read/v2-12/0)查北伐前后军令出自哪一方。封面可接着上次的位置读。
 
 - [在手机上怎样读](review/mobile/index.html)　看横竖屏、段内续读和跨篇查注。画面来自本机 Edge 的触摸模拟。
-- [一篇一事](review/history/index.html)　按卷、题材或完成进度选篇。目前 32 篇可直接操作本篇材料，其余 127 篇有设计。可从[两家换工](落笔之前·木刻版.html?study=v3-17#read/v3-17/0)试起。
+- 逐篇导览　[中文](review/history/index.html)　·　[English](review/history/en.html)　·　[日本語](review/history/ja.html)。四卷 159 篇都有历史互动。137 篇从篇首进入，6 篇在文中展开图解，16 篇进入对应的走读现场。按卷、题材、篇名或互动形式选篇，能从每篇查回原文。
 - [英日校读记](review/translation.md)　查译文改动、底本疑点与参校页。读[一月声明的末注](落笔之前·木刻版.html#read/v4-50/6)可展开四月的协定草案，逐条对读。
+
+静态网站包解压后，`index.html` 是阅读器。`guide/index.html`、`guide/en.html`、`guide/ja.html` 是中英日三份独立导览。保持文件夹层级，通过 HTTP 或 HTTPS 访问。离线阅读请直接打开单文件版。
 
 ## 原版阅读器
 

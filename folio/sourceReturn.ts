@@ -3,6 +3,7 @@
 export type SourceReturn=
  | {kind:'fold';top:number;swap:boolean;expanded:Record<string,boolean>;side:number;scroll:number[]}
  | {kind:'study';top:number;line:number}
+ | {kind:'sketch';top:number;index:number}
 
 export function linkOffset(button:HTMLElement){
  const pane=button.closest('#pages')

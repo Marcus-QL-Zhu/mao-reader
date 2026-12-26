@@ -1,0 +1,16 @@
+.period .new-year-ledger{background:#eee0bf}
+.worker-calendar{margin:12px auto}
+.worker-calendar>div,.loom-chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:5px}
+.worker-calendar div[data-busy],.loom-chain>div{padding:7px 2px;text-align:center;font-size:.92em;background:#faf1da;border:1px solid var(--thin)}
+.worker-calendar [data-busy] small{display:block;font-size:.89em;color:inherit}
+.worker-calendar div[data-busy=conflict]{background:var(--claret);color:#fff4dc}
+.worker-calendar div[data-busy=field],.loom-chain [data-in=true]{background:#415943;color:#fff6df}
+.worker-calendar div[data-busy=meeting]{background:#815b37;color:#fff6df}
+.loom-chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+.loom-chain>div:first-child{grid-column:1/-1}
+.monthly-grain{border-top:1px solid;padding-top:.45em;font:600 1.04em/1.5 var(--roman)}
+.monthly-grain b{display:block;font-size:1.4em}
+.own-grain{width:100%;height:21px;background:#882d19;margin:10px 0}
+.own-grain i{display:block;height:100%;background:#45614a;border-right:1px solid #fff}
+.two-shares{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:#30442c;font-weight:700}
+.two-shares span+span{color:var(--claret)}

@@ -15,7 +15,7 @@ const tests={
  proof:[/⑸.*⑹/,/第五点.*第四点/,/二月西兵团转移/],
  aid:[/四十五亿余美元.*五十九亿一千四百余万美元/,/友谊.*大规模援助/]
 }
-export const planData=JSON.parse(readFileSync('review/history/plans.json','utf8'))
+const planData=JSON.parse(readFileSync('review/history/plans.json','utf8'))
 function variants(spec){
  return Object.entries(spec.limits).reduce((prev,[key,max])=>
    prev.flatMap(o=>Array.from({length:max+1},(_,i)=>({...o,['study-'+key]:i}))),[{}])
@@ -25,6 +25,15 @@ export function studyChecks(api){
    allocate,riceAt,workdays,debtStatus,trainPosition,aidMarkers,rentFiles}=api
  const cn=tables.cn,rows=tables.meta
  const direct=new Set(trail.flatMap(v=>v.cues.map(c=>c.at[0])))
+ const {themes,topicOf}=api
+ assert.equal(new Set(themes.map(g=>g.id)).size,9)
+ assert.deepEqual(themes.flatMap(g=>g.works).sort(),rows.map(a=>a.id).sort())
+ for(const group of themes){
+   assert(group.works.includes(group.start))
+   if(group.opening)assert.equal(trail.find(s=>s.id===group.opening)?.cues[0].at[0],group.start,group.id)
+   for(const id of group.works)assert.equal(topicOf[id],group.id)
+   for(const text of [group.title,group.lead])assert(text.split('|').length===3&&text.split('|').every(s=>s.trim()))
+ }
  const plans=Object.values(planData)
  assert.deepEqual(Object.keys(planData),rows.map(a=>a.id))
  assert.equal(new Set(plans.map(r=>r[1])).size,159)
@@ -39,15 +48,19 @@ export function studyChecks(api){
   assert.match(row[0],/^[账时图席文证路声制景]$/)
   assert(row.every(s=>s.trim()&& !s.includes('\ufffd')))
  }
- assert.equal(Object.keys(studies).length,10)
- assert.equal(new Set([...direct,...Object.keys(sketches),...Object.keys(studies)]).size,32)
- assert.equal(new Set(Object.values(studies).map(x=>x.kind)).size,10)
+ const expanded=Object.entries(studies).filter(([,s])=>s.setup)
+ assert.equal(Object.keys(studies).length,10+expanded.length)
+ const all=new Set([...direct,...Object.keys(sketches),...Object.keys(studies)])
+ assert.equal(all.size,32+expanded.length)
+ assert.equal(new Set(Object.values(studies).map(x=>x.kind)).size,Object.keys(studies).length)
+ assert.equal(expanded.length,127)
+ assert.deepEqual([...all].sort(),rows.map(a=>a.id).sort())
  const split=s=>assert(s.split('|').length===3&&s.split('|').every(x=>x.trim()),s)
  for(const [name,max] of Object.entries(studyLimits)){
   for(const val of [-1,0.7,undefined,NaN,max+1])assert(!validDecision(name,val),name)
   assert(validDecision(name,max)&&validDecision(name,0),name)
  }
- assert.equal(Object.values(studies).flatMap(s=>Object.keys(s.limits)).length,Object.keys(studyLimits).length)
+ assert.equal(Object.values(studies).flatMap(s=>Object.keys({...s.limits,...s.archived})).length,Object.keys(studyLimits).length)
  assert(!validDecision('study-constructor',0))
  const m=normalMemory({lang:'en',read:'v3-18',focus:.62,column:{language:'en',fraction:.71},
    spots:{'v3-18':{id:'v3-18',line:85,when:10}},decisions:{'study-wagon':1,'study-other':1}})
@@ -73,16 +86,90 @@ export function studyChecks(api){
    end=shift
  }
  assert.equal(end,241)
- let combinations=0,anchors=0
+ let combinations=0,anchors=0,cross=0
+ const titles=[new Set(),new Set(),new Set()]
+ const modes=new Set()
  for(const [id,s] of Object.entries(studies)){
    const kind=s.kind,article=rows.find(a=>a.id===id)
    split(s.title)
    split(s.prompt)
-   assert.equal(s.sources.length,tests[kind].length,id)
+   s.title.split('|').forEach((title,l)=>{assert(!titles[l].has(title),title);titles[l].add(title)})
+   if(s.setup){
+     const {board,more,only}=s.setup
+     modes.add(board.kind)
+     assert.equal(kind,id)
+     assert.equal(s.title.split('|')[0],planData[id][1],id+' title must agree with the register')
+     assert(s.sources.length>0,id)
+     assert.equal(new Set(s.sources.map(([i])=>i)).size,s.sources.length,id+' same source twice')
+     const inspect=item=>{
+       if(typeof item==='string'&&item.includes('|'))split(item)
+       if(item&&typeof item==='object')Object.values(item).forEach(inspect)
+     }
+     inspect(board)
+     const urls=new Set()
+     for(const [name,href] of s.setup.references||[]){
+       split(name)
+       const url=new URL(href)
+       assert.equal(url.protocol,'https:',id+' external source')
+       assert(!urls.has(url.href),id+' duplicate source '+href)
+       urls.add(url.href)
+     }
+     if(board.kind==='underlines'){
+       for(const [n,label,exact] of board.lines){
+         for(const [l,token] of exact.split('|').entries()){
+           const whole=[cn[id][n][1],tables.en[id][n],tables.ja[id][n]][l]
+           assert(whole.includes(token),id+' §'+(n+1)+' cannot mark '+token+' in '+label)
+         }
+       }
+       for(const [n] of [...board.sides,...board.lines])
+         assert(s.sources.some(([i])=>i===n),id+' unlinked excerpt '+n)
+     }
+     if(board.kind==='letter'&&board.support){
+       assert.equal(board.support.length,board.claims.length,id+' claims')
+       for(const mask of board.support)assert(Number.isInteger(mask)&&mask>0&&mask<2**board.entries.length,id+' evidence')
+     }
+     if(board.kind==='contact'){
+       assert.equal(board.rows.length,board.names.length,id+' speakers')
+       for(const row of board.rows)assert.equal(row.length,board.business.length,id+' topics')
+     }
+     if(board.kind==='survey'){
+       assert.equal(board.sheets.length,board.steps.length,id+' map dates')
+       for(const step of board.sheets){
+         assert.equal(step.length,board.layers.length,id+' map layers')
+         for(const [pins] of step)assert.equal(pins.length,board.towns.length,id+' map locations')
+       }
+     }
+     if(board.kind==='balance'){
+       assert.equal(board.notes.length,board.supply.length,id+' balance')
+       for(const notes of board.notes)assert.equal(notes.length,board.claims.length,id+' ledger')
+     }
+     if(board.kind==='dateline')for(const [i] of board.dates.entries())assert(board.cables.some(c=>c[0]<=i),id+' no dated record available')
+     for(const [w,n,label,match] of s.setup.externals||[]){
+       assert(w!==id&&cn[w]?.[n]?.[1].includes(match),id+' additional cross-reference')
+       split(label);cross++
+     }
+     if(board.kind==='sorting')assert.equal(board.clues.length,board.notes.length,id)
+     if(board.kind==='diary')assert.equal(board.days.length,3,id)
+     if(board.kind==='margin')for(const [n] of board.items)assert(s.sources.some(([index])=>n===index),id)
+     for(const [i,caption,match] of only||more||[]){
+       assert(cn[id][i]?.[1].includes(match),id+' §'+(i+1)+' missing source text '+match)
+       split(caption)
+     }
+     if(s.related){
+       const [w,n,label]=s.related
+       assert(w!==id&&cn[w]?.[n],id+' other article')
+       if(s.setup.compare)assert(cn[w][n][1].includes(s.setup.compare[3]),id+' cross-reference')
+       split(label);cross++
+     }
+     if(board.kind==='docket'&&board.cap)assert.equal(board.cap,board.tasks.length-1,id+' capacity')
+     if(board.kind==='gate')for(const [bits] of board.lines)assert(bits>0&&bits<2**board.levers.length,id+' permissions')
+     if(board.kind==='dateline')for(const [day] of board.cables)assert(day>=0&&day<board.dates.length,id+' issue date')
+   }else assert.equal(s.sources.length,tests[kind].length,id)
    for(const [i,[n,name]] of s.sources.entries()){
      ++anchors
      split(name)
-     assert.match(cn[id][n][1],tests[kind][i],id+'#'+n)
+     if(!s.setup)assert.match(cn[id][n][1],tests[kind][i],id+'#'+n)
+     else assert(cn[id][n][1].trim()&&tables.en[id][n].trim()&&tables.ja[id][n].trim())
    }
    for(const lang of ['zh','en','ja']){
      const shapes=new Set(),t=translate(lang)
@@ -109,8 +196,9 @@ export function studyChecks(api){
        shapes.add(body)
        combinations++
      }
-     assert.equal(shapes.size,choices.length,id+' '+lang+' indistinguishable choices')
+     if(s.setup)assert(shapes.size>=Math.min(4,choices.length),id+' '+lang+' too few distinct states')
+     else assert.equal(shapes.size,choices.length,id+' '+lang+' indistinguishable choices')
    }
  }
- console.log('Historical studies:',anchors,'source links ·',combinations,'trilingual states ·',plans.length,'distinct storyboards')
+ console.log('Historical studies:',expanded.length,'new in',modes.size,'forms ·',anchors,'source links +',cross,'cross-article ·',combinations,'trilingual states ·',plans.length,'works with direct activities')
 }

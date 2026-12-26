@@ -1,0 +1,17 @@
+.period .loose-books,.period .means,.period .poster-letter{background:#efe2c3}
+.book-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8em,100%),1fr));gap:7px;border-bottom:5px solid #4c341e;box-shadow:0 4px 3px #462b1a42;margin:8px 0 18px}
+.period .book-slots button{flex-direction:column;justify-content:space-between;align-items:stretch;border:1px dashed #5d422a;background:#e1d1ac;text-align:center;min-height:80px}
+.period .book-slots button[aria-pressed=true]{background:#553722}
+.book-slots button b{display:flex;align-items:center;gap:5px;line-height:1.3}
+.book-slots button span{display:block;font-size:.93em}
+.card-catalogue{border-left:2px solid var(--olive);padding:8px 14px;margin-top:8px;background:#fff2d5}
+.card-catalogue b{display:block;color:var(--olive)}
+.account-title{justify-content:space-between;font-weight:630;display:flex;align-items:center;gap:12px}
+.ink-bar{display:grid;gap:2px;margin:7px 0 10px}
+.ink-bar i{height:26px;border:1px dashed var(--thin);background:#fdeccb}
+.ink-bar i[data-active=true]{border:0;background-color:var(--olive)}
+.ink-bar i[data-over=true]{background:repeating-linear-gradient(45deg,#9f3722,#9f3722 4px,#feeacc 4px,#feeacc 6px)}
+.balance-line{border-top:3px double var(--block);padding-top:10px;color:var(--olive);font-weight:760;margin-bottom:12px}
+.balance-line[data-loss=true]{color:var(--claret)}
+.painted-wall{display:block;width:100%;border:2px solid var(--faded);margin:10px auto 0}
+.wall-caption{font-weight:680;padding:7px 0;color:#594026}

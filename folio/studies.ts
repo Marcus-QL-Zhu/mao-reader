@@ -1,3 +1,9 @@
+import {volume1} from './period/volume1'
+import {volume2} from './period/volume2'
+import {volume3} from './period/volume3'
+import {volume4} from './period/volume4'
+import {ranges,field,type Setup,type Book} from './period/format'
+import {annotations} from './annotations'
 // Paragraphs use the same zero-based addresses as the reading links.
 // Limits are also the import boundary for saved choices. A new study needs a new key.
 export type Study={
@@ -6,7 +12,11 @@ export type Study={
  prompt:string
  model:boolean
  limits:Record<string,number>
+ // Records on other leaves never affect the visible controls until the reader turns back.
+ archived?:Record<string,number>
  sources:[number,string][]
+ setup?:Setup
+ related?:[string,number,string]
 }
 export const studies:Record<string,Study>={
  'v1-08':{
@@ -36,7 +46,7 @@ export const studies:Record<string,Study>={
    limits:{fieldone:2,fieldtwo:2},sources:[[4,'变工队的办法|How labour exchange worked|労働交換の仕組み'],[5,'还有几种合作社|Other cooperatives|ほかの協同組合']]
  },
  'v3-25':{
-   kind:'assembly',title:'谁来筹办国民大会|Who convenes the National Assembly?|組閣が先か、会議が先か',model:false,
+   kind:'assembly',title:'谁来筹办国民大会|Who convenes the National Assembly?|国民大会を誰が準備するのか',model:false,
    prompt:'一九四五年四月，抗战还没有完。国民党说要开国民大会。先看由谁筹备大会，再回到你住的地方，看看这张选票能不能投出去。|April 1945. The war with Japan continues. The ruling Kuomintang proposes a National Assembly. Compare who would organise it, then see what stands in a voter’s way in three parts of China.|一九四五年四月。まだ戦争が続くなか、政権を握る国民党は国民大会を開こうとしていた。誰が準備を進めるのか。住む地域を選んで、一票を投じるまでにどんな障害があったかを見てみよう。',
    limits:{assembly:1,ballot:2},sources:[[132,'两步主张|The proposed two steps|二段階の提案'],[129,'圆桌会议|Round table|円卓会議'],[130,'对另一方案的批评|Critique of the alternative|もう一案への批判'],[131,'选民的处境|The voter’s position|有権者の立場']]
  },
@@ -61,4 +71,20 @@ export const studies:Record<string,Study>={
    limits:{aidunit:1,aidcheck:1},sources:[[6,'两项统计|Both estimates|二つの集計'],[1,'文中引艾奇逊来信|Acheson’s letter as quoted|本文に引かれたアチソンの書簡']]
  }
 }
-export const studyLimits=Object.fromEntries(Object.values(studies).flatMap((spec)=>Object.entries(spec.limits).map(([k,n])=>['study-'+k,n]))) as Record<string,number>
+export const additions:Book={...volume1,...volume2,...volume3,...volume4}
+for(const [id,setup] of Object.entries(additions)){
+ const pair=annotations[id], [other,n]=pair.other
+ const sources:[number,string][]=[]
+ if(!setup.only){
+   sources.push([pair.from,pair.a])
+   if(other===id)sources.push([n,pair.b])
+ }
+ for(const [at,label] of setup.only||setup.more||[])sources.push([at,label])
+ const limits=Object.fromEntries(ranges(setup.board).map((max,i)=>[field(id,i),max]))
+ const b=setup.board
+ const rows=b.kind==='register'?b.lists:b.kind==='deeds'?b.items:[]
+ const archived=Object.fromEntries(rows.map((_,i)=>[field(id,3+i),limits[field(id,1)]]))
+ studies[id]={kind:id,archived,title:setup.title,prompt:setup.prompt,model:!!setup.model,limits,sources,setup,
+   related:setup.compare?[setup.compare[0],setup.compare[1],setup.compare[2]]:other!==id?[other,n,pair.b]:undefined}
+}
+export const studyLimits=Object.fromEntries(Object.values(studies).flatMap((spec)=>Object.entries({...spec.limits,...spec.archived}).map(([k,n])=>['study-'+k,n]))) as Record<string,number>

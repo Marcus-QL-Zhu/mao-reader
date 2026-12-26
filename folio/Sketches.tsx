@@ -1,6 +1,7 @@
 import {useRef,useLayoutEffect,type ReactNode} from 'react'
 import {ArrowUp,ChevronDown,FoldVertical} from 'lucide-react'
 import {useInk} from './model'
+import {linkOffset,refocusLink} from './sourceReturn'
 import {safe,type Point} from './catalog'
 import './sketches.css'
 
@@ -50,19 +51,37 @@ function Band({prompt,items,k,initial=0}:{prompt?:string;items:string[];k:string
 }
 function Go({to,children}:{to:Point;children:ReactNode}){
  const {read}=useInk()
- return <button className="sketch-to" onClick={()=>read(...to,true)}>{children}<span>§ {to[1]+1} ↗</span></button>
+ return <button className="sketch-to" onClick={e=>{
+   const button=e.currentTarget,index=Array.from(button.closest('details')!.querySelectorAll('button.sketch-to')).indexOf(button)
+   read(...to,true,{kind:'sketch',index,top:linkOffset(button)})
+ }}>{children}<span>§ {to[1]+1} ↗</span></button>
 }
 export function Sketch({spec}:{spec:SketchDef}){
- const {t,read,route,article}=useInk()
+ const {t,read,route,article,patch}=useInk()
  const ref=useRef<HTMLDetailsElement>(null)
  const {kind}=spec
+ const restoring=useRef(false)
  useLayoutEffect(()=>{
+  const from=route.returnTo
+  if(from?.kind==='sketch'&&ref.current){
+   const sheet=ref.current
+   restoring.current=true
+   sheet.open=true
+   let frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{
+    restoring.current=false
+    refocusLink(sheet.querySelectorAll<HTMLElement>('.sketch-to')[from.index],from.top)
+   })})
+   return ()=>{restoring.current=false;cancelAnimationFrame(frame)}
+  }
   if(!route.tryPage||!ref.current)return
   if(ref.current.open)bringHere(ref.current)
   else ref.current.open=true
  },[route])
  const illustrative=kind==='council'||kind==='counts'
- return <details id="reading-plate" className="sketch" ref={ref} data-sketch={kind} onToggle={e=>{if(e.currentTarget.open)bringHere(ref.current)}}>
+ return <details id="reading-plate" className="sketch" ref={ref} data-sketch={kind} onToggle={e=>{
+    patch({study:e.currentTarget.open?article.id:undefined})
+    if(e.currentTarget.open&&!restoring.current)bringHere(ref.current)
+  }}>
   <summary>
    <FoldVertical/><b>{t(spec.title)}</b>
    <small>{t(illustrative?'编者设例|Illustration|仮定の例':'据原文绘制|From the text|本文より')}</small><ChevronDown/>

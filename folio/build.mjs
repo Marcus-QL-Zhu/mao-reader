@@ -3,6 +3,8 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {build} from 'vite'
+import {guideData} from './guide-data.mjs'
+import {makeHistory} from './make-history.mjs'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const read=p=>fs.readFileSync(p,'utf8')
 const text=(p,s)=>fs.writeFileSync(p,s,'utf8')
@@ -19,7 +21,7 @@ const embed=k=>{
  const mime={svg:'image/svg+xml',woff2:'font/woff2',webp:'image/webp'}[path.extname(k).slice(1)]
  return 'data:'+mime+';base64,'+fs.readFileSync(file(k)).toString('base64')
 }
-const expected=['field','shoulder','dry','doorway','salt','hall','seated','valley','chase','grain','night','county','meeting','press','mill','ridge','interview','rail','stage','river','paper','station','tram']
+const expected=['before','before-pocket','field','shoulder','dry','doorway','salt','hall','seated','valley','chase','grain','night','county','meeting','press','mill','ridge','interview','rail','stage','river','paper','station','tram']
 const working=process.argv.includes('--work')
 for(const name of expected){
  const found=['folio/plates/'+name+'.png','concept/plates/'+name+'.png','public/art/'+name+'.webp'].find(p=>fs.existsSync(p))
@@ -68,11 +70,18 @@ media['seal.svg']=embed('seal.svg')
 text(file('folio.css'),fonts(false)+css)
 text(file('folio.js'),js.code)
 const page=(head,body,seal)=>'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#181915"><link rel="icon" href="'+seal+'"><title>落笔之前 · Before the Ink · 筆を執る前に</title>'+head+'</head><body><div id="root"><div class="loading" role="status">落笔之前　·　Before the Ink　·　筆を執る前に</div></div>'+body+'</body></html>'
-text(file('index.html'),page('<link rel="stylesheet" href="./folio.css">','<script src="./folio.js"></script>','./seal.svg'))
+// On a fresh visit, fetch the one visible print while the script loads.
+const startPrint=`<script>if(!location.hash||location.hash==='#cover'){const cover=document.createElement('link');cover.rel='preload';cover.as='image';cover.href='./plates/'+(matchMedia('(max-aspect-ratio: 6/7)').matches?'before-pocket':'before')+'.webp';document.head.appendChild(cover)}</script>`
+text(file('index.html'),page('<link rel="stylesheet" href="./folio.css">'+startPrint,'<script src="./folio.js"></script>','./seal.svg'))
 const standalone=page('<style>'+fonts(true)+css+'</style>',
  '<script id="licenses" type="text/plain">'+license.replace(/<\/script/gi,'<\\/script')+'</script>'+
  '<script>window.__BOOK__='+JSON.stringify({media,texts}).replaceAll('<','\\u003c')+'</script>'+
  '<script>'+js.code.replace(/<\/script/gi,'<\\/script')+'</script>',media['seal.svg'])
 text(portable,standalone)
 console.log('Wrote '+portable+' · '+(Buffer.byteLength(standalone)/1048576).toFixed(1)+' MiB, '+texts['texts/index.json'].length+' works, '+expected.length+' plates.')
-if(!working)execFileSync('python',['-X','utf8','folio/zipweb.py'],{stdio:'inherit'})
+if(!working){
+ const editorial=await guideData()
+ editorial.tables.meta=texts['texts/index.json']
+ makeHistory(editorial,true,true)
+ execFileSync('python',['-X','utf8','folio/zipweb.py'],{stdio:'inherit'})
+}

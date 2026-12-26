@@ -1,0 +1,10 @@
+.period .agenda-slip,.period .seal-fold{background:#efe1c2}
+.period .spare-line{color:var(--block);border-bottom:1px dashed var(--thin);background:none;width:100%;padding:10px 3px;align-items:flex-start}
+.period .spare-line svg{margin-top:.23em;color:var(--claret)}
+.period .spare-line[aria-pressed=true]{background:#f8edcf;color:#775544;text-decoration:line-through;text-decoration-color:#9b2717}
+.agenda-slip p{margin:.4em 0}
+.period :is(.agenda-slip,.seal-fold) blockquote{margin:.75em 0;line-height:1.82;font-size:1em}
+.period .fold-sign{text-align:right;font-size:.96em;margin:1em 0;color:var(--olive)}
+.period .fold-edge{border-block:1px dashed var(--faded);background:linear-gradient(#dac69d,#ffedc8);width:100%;padding:12px 6px;justify-content:center;text-align:center}
+.period .under-leaf{border:1px solid var(--thin);border-top:0;padding:11px;background:#fff3d4}
+.under-leaf b{color:var(--claret)}

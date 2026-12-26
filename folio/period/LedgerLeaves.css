@@ -1,0 +1,10 @@
+.period .county-witness,.period .luoyang-gate,.period .levy-book,.period .seasonal{background:#eaddbe}
+.luoyang{display:grid;grid-template-columns:1fr 16px 1fr;gap:7px;text-align:center;line-height:1.4;margin-bottom:15px}
+.luoyang i{background:repeating-linear-gradient(#524534 0 5px,#a68e66 5px 6px);border:2px solid #483c2a}
+.luoyang strong{color:#882913}
+.luoyang svg{display:block;width:100%}
+.seasonal-rule{display:grid;grid-template-columns:repeat(6,1fr);gap:5px 2px;margin-block:12px}
+.seasonal-rule span{padding:5px 2px;text-align:center;background:#ffefce;border-bottom:4px solid transparent}
+.seasonal-rule [data-set=true]{border-bottom-color:var(--claret)}
+.seasonal-rule [data-em=true]{background:#3e5039;color:var(--vellum)}
+.seasonal-rule [data-year=true]{font-weight:850}

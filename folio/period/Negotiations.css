@@ -1,0 +1,12 @@
+.period .treaty-desk,.period .city-duty{background:#ebdfc2}
+.treaty-order{display:grid;justify-items:center;margin:14px 0 16px;gap:5px;text-align:center}
+.treaty-order b{display:block;border:1px solid var(--thin);background:#fcf0cf;padding:7px 9px;box-shadow:2px 2px 0 #7b673c40}
+.treaty-order b:first-child{color:var(--claret);border:3px double}
+.treaty-desk .period-tabs:nth-of-type(3) button{flex-basis:3.7em}
+.treaty-desk .period-tabs:nth-of-type(3) button:lang(en){flex-basis:5.4em}
+.duty-stop{border-left:5px double var(--faded);padding:0 0 10px 10px}
+.duty-count{margin:12px 0 10px;font-weight:700;color:var(--claret)}
+.duty-stop .ticket{justify-content:flex-start}
+.duty-stop b{flex:1}
+.duty-stop>div{font-size:.93em;line-height:1.6;padding:4px 5px}
+.duty-stop button.ticket[aria-pressed=true]:has(.lucide-minus){background:var(--claret)}

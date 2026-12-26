@@ -1,0 +1,18 @@
+.period .margins,.period .post-leaf,.period .deed-board{background:#edd8ae}
+.margins>div{padding:10px 0;border-bottom:1px dashed var(--thin);--pen:#8f361a;--tint:#f9b285}
+.margins>div[data-ink="1"]{--pen:#23554e;--tint:#aac5a0}
+.margins>div[data-ink="2"]{--pen:#654218;--tint:#edcb73}
+.period .margins button{width:100%;font-weight:700;color:var(--pen);border:1px solid var(--pen)}
+.period .margins button[aria-pressed=true]{color:#fff2d3;background:var(--pen)}
+.period .margins blockquote,.from-proof{font-family:var(--sc);padding:0;margin:12px 0;line-height:1.8;color:var(--block);font-size:1em}
+.period .margins [data-marked=true] blockquote{background:linear-gradient(transparent 67%,var(--tint) 67% 90%,transparent 90%) 0 0/100% 1.8em}
+.margins [role=status]{background:#fff0ce;border-left:3px solid var(--pen);padding:7px 12px}
+.post-figure,.deed{padding:18px 15px;border:4px double #634c2c;background:#fff2d2}
+.post-figure>b{font-size:1.12em;display:block;color:var(--claret);margin-bottom:9px}
+.post-figure>div:first-child{float:right;display:grid;margin-left:7px;border:1px dashed var(--faded);padding:8px;color:var(--claret);rotate:5deg}
+.postal-track{display:flex;align-items:center;justify-content:space-between;gap:7px;border-top:1px dashed var(--thin);margin-top:12px;padding-top:10px;font-size:.95em}
+.postal-track i{flex:auto;border-top:2px solid var(--block);min-width:10px;display:block}
+.postal-track i[data-gap=true]{border-top-style:dashed}
+.deed{text-align:center;display:grid;justify-items:center;gap:10px}
+.deed strong{font-weight:740;font-size:1.08em;display:block;border-bottom:2px solid var(--block);width:100%;padding-bottom:6px}
+.deed .case-stamp{min-height:1.85em;min-width:5em}

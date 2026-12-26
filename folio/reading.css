@@ -8,7 +8,7 @@
 .book-head button,.book-foot button{min-height:38px;min-width:36px;justify-content:center;gap:8px}
 .toc-btn{min-width:0!important;max-width:56%}
 .toc-btn span,.book-foot [data-back] span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.book-head button[aria-pressed=true],#reader button:hover,.memo{color:var(--accent)}
+.book-head button[aria-pressed=true],#reader button:hover:where(:not(.period *)),.memo{color:var(--accent)}
 .book-foot{border-top:1px solid var(--paper-rule);gap:20px}
 .book-foot .count{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
 .book-foot [data-back]{color:var(--accent);max-width:28%;font:650 15px/1.4 var(--sc)}

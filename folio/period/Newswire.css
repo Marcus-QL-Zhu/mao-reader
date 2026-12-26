@@ -1,0 +1,12 @@
+.period .bureau,.period .copy-table{background:#ebdfba}
+.period .bureau .period-tabs:first-of-type{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.8em),1fr))}
+.period .bureau .period-tabs:first-of-type button{font-size:.9em;padding:5px;line-height:1.25}
+.period .dispatch-strip small,.return-mail b{display:block;margin:4px 0;color:var(--claret);font-weight:700}
+.desk-entry{display:flex;align-items:center;gap:8px;color:var(--olive)}
+.desk-entry svg{flex:none;width:20px;height:20px}
+.return-mail{padding:10px 14px;background:repeating-linear-gradient(transparent,transparent 1.72em,#5f452631 1.72em,#5f452631 1.78em),#fff3d7;border:1px solid var(--thin);line-height:1.78}
+.period .return-mail button{padding-left:0;color:var(--claret)}
+.return-mail label{font-size:14px;display:block}
+.return-mail textarea{width:100%;color:var(--block);font:400 17px/1.6 var(--sc);border:1px solid var(--thin);background:#faf2dc;resize:vertical;padding:7px}
+.private-note{white-space:pre-wrap;margin-top:9px;border-top:1px dashed var(--thin);padding-top:9px}
+@container(max-width:24em){.period .bureau .period-tabs:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}}

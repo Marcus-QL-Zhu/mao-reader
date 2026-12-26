@@ -167,6 +167,7 @@ export function Reader(){
  const offset=26
  const {speaking,play}=useVoice(id,l)
  const guide=preface(a), sketch=sketches[id],study=studies[id]
+ const sourceActivity=route.returnStudy&&(studies[route.returnStudy]||sketches[route.returnStudy])
  const [expandedStudy,setExpandedStudy]=useState(false)
  const toc=useMemo(()=>outlineStarts(id),[id])
  const refIndex=useMemo(()=>endnotes(id,blocks),[id])
@@ -262,7 +263,9 @@ export function Reader(){
  const contained=includedNote(id,line)
  const noteRef=blocks[contained>=0?contained:line]
  const noteId=noteRef?.[0]==='note'?noteRef[1].match(/^〔(\d+)〕/u)?.[1]:undefined
- const where=[['I','II','III','IV'][a.vol-1]+' · '+num(a.order),a.date.slice(0,4),noteRef?.[0]==='note'?t('编注|Note|編注')+(noteId?' '+noteId:''):''].filter(Boolean).join('  ·  ')
+ const span=a.date.match(/\/(\d{4})(?:-|$)/)?.[1]
+ const year=a.date.slice(0,4)+(span&&span!==a.date.slice(0,4)?'–'+span.slice(-2):'')
+ const where=[['I','II','III','IV'][a.vol-1]+' · '+num(a.order),year,noteRef?.[0]==='note'?t('编注|Note|編注')+(noteId?' '+noteId:''):''].filter(Boolean).join('  ·  ')
  const sceneCaption=t(mem.moments[visit.id]!==undefined?'上次|Last|前回':'相关|Related|関連')+' '+num(route.visit+1)
  const related=trail[guide.scene]
  const previous=tables.meta[idx-1],next=tables.meta[idx+1]
@@ -315,7 +318,8 @@ export function Reader(){
    <div className="after-book"/>
   </div>
   <nav className="book-foot">
-   {study&&expandedStudy?<StudyBack spec={study} bar/>:<button data-back onClick={back} aria-label={sceneCaption+' · '+t(visit.name)} title={t(mem.moments[visit.id]!==undefined?'上次行程|Last scene|前の場面':'相关现场|Related scene|関連場面')+' · '+t(visit.name)}><CornerUpLeft/><span className="scene-short">{sceneCaption}</span><span className="scene-long">{t(visit.name)}</span></button>}
+   {sourceActivity?<button data-back data-cross-return className="return-study" title={t(sourceActivity.title)} onClick={()=>history.back()}><CornerUpLeft/><span>{t('回互动|Activity|体験へ')}</span></button>:
+    study&&expandedStudy?<StudyBack spec={study} bar/>:<button data-back onClick={back} aria-label={sceneCaption+' · '+t(visit.name)} title={t(mem.moments[visit.id]!==undefined?'上次行程|Last scene|前の場面':'相关现场|Related scene|関連場面')+' · '+t(visit.name)}><CornerUpLeft/><span className="scene-short">{sceneCaption}</span><span className="scene-long">{t(visit.name)}</span></button>}
    <button className="first" onClick={()=>read(id,0)}>{t('篇首|Top|冒頭')}</button>
    <PositionControl max={max}/>
 

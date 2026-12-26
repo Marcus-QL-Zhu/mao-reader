@@ -181,6 +181,13 @@ def wide_matrix(browser,lang,w,h,buttons=False):
 def trigger(p,selector,i=0):
     p.locator(selector).nth(i).click()
     p.wait_for_timeout(115)
+def fill_field(p,selector,value):
+    p.fill(selector,value)
+    # The mobile keyboard temporarily replaces the scene bar and drawer close button.
+    if p.evaluate("matchMedia('(max-width:830px), (max-height:560px) and (orientation:landscape)').matches"):
+        trigger(p,'.input-done')
+        p.wait_for_selector('#folio:not([data-writing])')
+    assert p.input_value(selector)==value
 def close_desk(p):
     trigger(p,'#desk .close')
     p.wait_for_selector('#desk',state='detached')
@@ -243,7 +250,7 @@ def reading(browser,lang='zh',width=1440,height=900):
     assert abs(scroll1[0]-scroll2[0])<4,(scroll1,scroll2)
     trigger(p,'.book-head>div>button')
     trigger(p,'[data-pen]')
-    p.fill('#desk textarea','在湘乡，打轿子也断了谁的生计？ Test & 確認')
+    fill_field(p,'#desk textarea','在湘乡，打轿子也断了谁的生计？ Test & 確認')
     close_desk(p)
     assert '湘乡' in p.inner_text('[data-block="75"] .memo')
     trigger(p,'[data-settings]')
@@ -282,7 +289,7 @@ def reading(browser,lang='zh',width=1440,height=900):
     p.go_forward()
     check_read(p,'v4-06',10)
     open_desk(p,'library')
-    p.fill('.fields input','On Practice')
+    fill_field(p,'.fields input','On Practice')
     p.wait_for_timeout(400)
     assert p.locator('.work-list [data-work]').count()>0
     trigger(p,'.work-list [data-work="v1-17"]')
@@ -301,7 +308,7 @@ def journal(p,lang):
     trigger(p,'[data-pick=view0] button',1)
     trigger(p,'[data-pick=view5] button',2)
     text='<em>手记</em> 甲乙 & 日本語 '+lang+' </script> 1234'
-    p.fill('.write textarea',text)
+    fill_field(p,'.write textarea',text)
     n,html=export_file(p,'[data-export]')
     assert n=='before-the-ink-'+lang+'.html',n
     assert html.count(b'data:image/webp;base64,')==3
@@ -347,7 +354,7 @@ def journeys(browser):
     assert p.locator('[data-pick=headline] button[aria-pressed=true]').count()==0
     trigger(p,'[data-pick=headline] button',1)
     assert 'decide' in p.inner_text('.wire-headline')
-    p.fill('textarea','Reports differ')
+    fill_field(p,'textarea','Reports differ')
     trigger(p,'.stop',1)
     assert 'Reports differ' in p.inner_text('.recalled')
     drag(p,'.wipe-layer input',(.72,.5,.27,.5))
@@ -355,7 +362,7 @@ def journeys(browser):
     trigger(p,'.date-buttons button',2)
     assert int(p.input_value('.wipe-layer input'))==0
     seek(p,'walk/practice/0')
-    p.fill('textarea','I need to ask first.')
+    fill_field(p,'textarea','I need to ask first.')
     trigger(p,'.stop',2)
     assert 'I need to ask first.' in p.inner_text('.proof-note') and p.locator('del').count()==0
     trigger(p,'[data-pick=verdict] button',2)
@@ -476,9 +483,6 @@ def hosted():
         thread.join()
 def site(b):
     with hosted() as root:
-        context=b.new_context(viewport={'width':1240,'height':800},locale='en-US',reduced_motion='reduce')
-        p=context.new_page()
-        p.set_default_timeout(10000)
         errs=[]
         def local(route):
             dest=route.request.url
@@ -486,9 +490,66 @@ def site(b):
             else:
                 errs.append(dest[:120])
                 route.abort()
-        context.route('http**://**/*',local)
-        p.on('pageerror',lambda e:errs.append(str(e)))
-        p.on('response',lambda r:errs.append(r.url[:120]) if r.status>=400 else None)
+        def fresh_reader():
+            context=b.new_context(viewport={'width':1240,'height':800},locale='en-US',reduced_motion='reduce')
+            p=context.new_page()
+            p.set_default_timeout(10000)
+            context.route('http**://**/*',local)
+            p.on('pageerror',lambda e:errs.append(str(e)))
+            p.on('response',lambda r:errs.append(r.url[:120]) if r.status>=400 else None)
+            return context,p
+        def drafts(p):
+            urls=p.evaluate("performance.getEntriesByType('resource').map(r=>r.name)")
+            return {url.rsplit('/',1)[-1] for url in urls if '/texts/' in url and url.endswith('.json') and not url.endswith('/index.json')}
+        def volumes(*langs):
+            return {lang+str(v)+'.json' for lang in langs for v in (1,2,3,4)}
+        context,p=fresh_reader()
+        p.goto(root+'?lang=zh#read/v2-37/17')
+        p.wait_for_selector('[data-block="17"].located')
+        assert drafts(p)==volumes('zh'),drafts(p)
+        trigger(p,'[data-settings]')
+        # A failed translation request must preserve the page and be retryable.
+        missing=root+'texts/en1.json'
+        p.route(missing,lambda route:route.abort())
+        p.locator('.settings input[type=checkbox]').last.click()
+        p.wait_for_selector('.toast')
+        p.wait_for_function("() => document.querySelector('.toast')?.innerText.includes('重试')")
+        assert p.locator('#reader').get_attribute('data-dual')=='false'
+        assert p.locator('[data-block="17"].located').count()==1
+        p.unroute(missing)
+        p.locator('.settings input[type=checkbox]').last.click()
+        p.wait_for_selector('[data-block="17"] .parallel[lang=en]')
+        assert drafts(p)==volumes('zh','en'),drafts(p)
+        p.locator('.settings button').filter(has_text='日本語').click()
+        p.wait_for_selector('[data-block="17"] .parallel[lang^=ja]')
+        assert drafts(p)==volumes('zh','en','ja'),drafts(p)
+        p.wait_for_timeout(340)
+        p.reload()
+        p.wait_for_selector('[data-block="17"] .parallel[lang^=ja]')
+        assert drafts(p)==volumes('zh','ja'),drafts(p)
+        no_errors(errs,p)
+        context.close()
+        context,p=fresh_reader()
+        p.goto(root+'?lang=ja')
+        p.wait_for_selector('.frontcover')
+        assert drafts(p)==volumes('zh','ja'),drafts(p)
+        for w,h,name in ((1240,800,'before'),(390,844,'before-pocket')):
+            p.set_viewport_size(dict(width=w,height=h))
+            p.wait_for_function("""name=>getComputedStyle(document.querySelector('.cover-print')).backgroundImage.includes('/'+name+'.webp')""",arg=name)
+            p.evaluate("document.fonts.ready")
+            p.wait_for_function("""name=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('/'+name+'.webp')&&r.decodedBodySize>0)""",arg=name)
+        trigger(p,'[data-cover=library]')
+        p.locator('.subject-select select').select_option('world')
+        trigger(p,'[data-start-theme=world]')
+        p.wait_for_selector('#reader[data-article="v4-68"] .study[open]')
+        trigger(p,'.brand')
+        p.wait_for_selector('[data-cover=resume]')
+        trigger(p,'[data-cover=resume]')
+        p.wait_for_selector('#reader[data-article="v4-68"] .study[open]')
+        no_errors(errs,p)
+        context.close()
+        # A fresh visitor sees "Read", while a returning visitor sees "Resume".
+        context,p=fresh_reader()
         p.goto(root+'?lang=ja#walk/chair/2')
         check_page(p,'chair',2)
         assert p.get_attribute('#folio','lang').startswith('ja')
@@ -503,8 +564,22 @@ def site(b):
         check_page(p,'lights',2)
         journal(p,'ja')
         no_errors(errs,p)
-        print('SITE','ZIP assets equal, relative hosting, JA, offline illustrated journal OK')
         context.close()
+        for language, path in [('zh','index'),('en','en'),('ja','ja')]:
+            context,p=fresh_reader()
+            p.set_viewport_size(dict(width=320,height=568))
+            p.goto(root+'guide/'+path+'.html')
+            assert p.locator('article').count()==159
+            assert not drafts(p)
+            assert p.evaluate("Array.from(document.links).every(a=>a.href.startsWith(new URL('../',location.href).href))")
+            p.locator('#type').select_option('land')
+            p.locator('#v2-37 .enter').click()
+            p.wait_for_selector('#reader[data-article="v2-37"] .study[open]')
+            assert p.get_attribute('#folio','lang').startswith(language)
+            assert drafts(p)==volumes('zh',language)
+            no_errors(errs,p)
+            context.close()
+        print('SITE','ZIP, subdirectory, both covers, three guides, selective draft loading, failure/retry, JA and illustrated journal OK')
 
 
 def map_walk(b):
@@ -609,8 +684,15 @@ def sketches(b):
             seek(p,'read/'+id+'/0')
             trigger(p,'.sketch-link')
             el=p.locator('[data-sketch="'+plate+'"]')
-            p.wait_for_timeout(160)
-            assert el.bounding_box()['y']<186,(id,el.bounding_box())
+            # The diagram opens on toggle, then takes focus after layout.
+            # A fixed delay can sample the still-collapsed page under load.
+            p.wait_for_function("""kind=>{
+                const sheet=document.querySelector('[data-sketch="'+kind+'"][open]')
+                if(!sheet || document.activeElement!==sheet.querySelector('summary'))return false
+                const offset=sheet.getBoundingClientRect().top-sheet.closest('#pages').getBoundingClientRect().top
+                return offset>=0 && offset<=20
+            }""",arg=plate,timeout=3200)
+            assert 0<=el.bounding_box()['y']<186,(id,el.bounding_box())
             if plate=='council':
                 trigger(p,'[data-option=later]',1)
                 trigger(p,'[data-option=tuition]',2)

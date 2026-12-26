@@ -14,11 +14,12 @@ export type Column={language:string;fraction:number}
 export type Memory={
  lang:Lang;size:number;paper:'cream'|'white'|'night';dual:boolean;breaks:boolean;
  moments:Record<string,number>;decisions:Record<string,number>;drafts:Notebook;marks:Record<string,Saved>;spots:Record<string,Spot>;
- last:string;read:string;point:number;focus:number;column?:Column
+ last:string;read:string;point:number;focus:number;column?:Column;study?:string
 }
 export type NoteVariant={printed:string;missing:boolean}
-export type Route={mode:'walk'|'read';id:string;at:number;fraction:number;column?:Column;tryPage?:boolean;returnTo?:SourceReturn;visit:number;cue:number;pos:number}
+export type Route={mode:'walk'|'read';id:string;at:number;fraction:number;column?:Column;tryPage?:boolean;returnTo?:SourceReturn;returnStudy?:string;visit:number;cue:number;pos:number}
 export type Ink={
+ cover:boolean;toCover:()=>void
  t:Translate;mem:Memory;lang:Lang;route:Route;visit:Visit;cue:Cue;article:Article;
  patch:(p:Partial<Memory>)=>void;langTo:(l:Lang)=>void;setChoice:(id:string,n:number)=>void;choice:(id:string,defaultN?:number)=>number;
  draft:(id:string,s:string)=>void;toggleMark:(id:string,line:number,props?:Partial<Saved>)=>void;
@@ -91,6 +92,7 @@ export function normalMemory(s:Partial<Memory>,force?:string|null):Memory{
  last:typeof s.last==='string'&&/^[a-z0-9.-]+(\/[a-z0-9.-]+){1,2}$/.test(s.last)?s.last:'walk/chair/0',
   column:s.column&&Object.values(locales).includes(s.column.language)&&Number.isFinite(s.column.fraction)
      ?{language:s.column.language,fraction:safe(s.column.fraction)}:undefined,
+ study:typeof s.study==='string'?find(s.study)?.id:undefined,
  read:find(s.read||'')?.id||report,point:safe(Math.floor(s.point||0),0,trail.length-1),focus:safe(s.focus||0,-1,1)}
 }
 export function getMemory(){

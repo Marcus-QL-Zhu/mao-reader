@@ -1,0 +1,6 @@
+.period .river-reading,.period .rights-book{background:#eadcb9}
+.period .river-sheet{display:block;width:100%;max-width:500px;margin:auto;border:1px solid var(--thin);height:auto}
+.period .rights-party{border-left:3px solid var(--claret);padding:9px 12px;background:var(--vellum)}
+.period .rights-party[data-in=true]{border-color:var(--olive)}
+.period .rights-party b{display:inline;font-weight:800;margin:0 8px}
+.period .rights-party svg,.period .rights-book svg{vertical-align:middle}

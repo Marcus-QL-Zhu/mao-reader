@@ -1,0 +1,16 @@
+.period .two-wars,.period .army-ledger,.period .circular,.period .stock{background:#ebdfbe}
+.theatre-world{width:100%;display:block;border:1px solid var(--faded);margin-bottom:9px}
+.war-years{margin-block:12px}
+.war-years>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:6px}
+.war-years span{font:700 14px/2 var(--roman);text-align:center;border:1px solid var(--thin);color:#635334}
+.war-years [data-went=true]{background:#515441;color:var(--vellum)}
+.war-years[data-active=true] [data-went=true]{background:#8a2d18}
+.two-banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7em,100%),1fr));gap:9px;margin-bottom:12px}
+.two-banks>div{border-top:3px solid #527887;background:#fff0d0;padding:8px}
+.two-banks>div+div{border-top-color:var(--claret)}
+.two-banks i{display:block;text-align:center;font:680 1em/1.42 var(--sc);color:#fff2d9;padding:5px 2px;margin-top:5px;background:#336455}
+.period .circular button:disabled{opacity:.68}
+.period .circular .slip:disabled{opacity:1}
+.period .stock-line{border-top:1px dashed var(--faded);padding:10px 0 6px}
+.stock-line>div:first-child{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.stock-line[data-gone=true]{color:var(--claret)}

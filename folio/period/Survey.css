@@ -1,0 +1,9 @@
+.period .town-imprint{background:#f1dfb7}
+.period .period-imprint{display:block;width:100%;height:auto;border:1px solid #9f8457;box-shadow:0 2px 3px #482b1244;margin:8px auto}
+.period-imprint text{font-family:var(--sc)}
+.period .map-key{color:#312c1c;line-height:1.5;font-weight:640}
+.period .view-atlas{display:flex;max-width:100%}
+.national-proposal{border:2px dashed var(--claret);color:var(--claret);font-weight:700;padding:7px;margin-block:10px}
+.period-citations{border-top:1px dotted #9b7046;margin-top:13px;padding-top:12px}
+.period-citations a{display:flex;align-items:center;gap:5px;min-height:44px;color:#83311b;font-size:.91em;line-height:1.5;overflow-wrap:anywhere}
+.period-citations a svg{flex:none}

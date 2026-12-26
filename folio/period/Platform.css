@@ -1,0 +1,9 @@
+.period .mountains,.period .sequence{background:#ebdfbe}
+.period .mountains>svg{display:block;width:100%;margin:12px 0}
+.mountains .case-minute{margin-block:7px;padding-left:10px;border-left:2px solid var(--claret)}
+.seq-column{display:grid;gap:3px;margin-bottom:12px}
+.period .seq-column button{padding-inline:2px;justify-content:center}
+.seq-column span{background:#fff5df;color:#fff5df;text-align:center;line-height:1.5;min-height:1.5em;border:1px solid var(--thin)}
+.seq-column span[data-ink=true]{background:#842814}
+.seq-column span[data-year=true]{outline:2px solid #312919;outline-offset:2px}
+.seq-row b{display:block;margin-bottom:10px}

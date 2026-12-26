@@ -60,7 +60,12 @@ def study_test(browser,lang,width,height,full):
         wait=f'.study[open][data-study="{kind}"]'
         p.wait_for_selector(wait)
         p.evaluate("document.fonts.ready")
-        p.wait_for_timeout(240)
+        p.wait_for_function("""sel=>{
+            const h=document.querySelector(sel), pages=document.querySelector('#pages')
+            if(!h || !pages)return false
+            const dy=h.getBoundingClientRect().top-pages.getBoundingClientRect().top
+            return dy>=-8 && dy<=38
+        }""",arg=wait,timeout=2200)
         r=p.locator(wait).evaluate("n=>n.getBoundingClientRect().top-document.querySelector('#pages').getBoundingClientRect().top")
         if not -8<=r<=38:snap(kind+'-lost')
         assert -8<=r<=38,(label,kind,'unreachable heading',r)
@@ -69,7 +74,7 @@ def study_test(browser,lang,width,height,full):
         p.wait_for_selector('.only-activities')
         if p.locator('.only-activities').get_attribute('aria-pressed')!='true':hit('.only-activities')
         p.wait_for_selector('.result-count b')
-        assert p.locator('[data-work]').count()==16
+        assert p.locator('[data-work]').count()==159
     def work(id):
         library()
         hit(f'[data-work="{id}"]')
@@ -172,11 +177,16 @@ def study_test(browser,lang,width,height,full):
             library()
             hit('.only-activities')
             assert p.locator('[data-work]').count()==159
-            assert p.locator('.try-here').count()==16
+            assert p.locator('.try-here').count()==159
             s=p.locator('[data-work="v4-20"] + .try-here em').text_content().split('　')[-1]
             p.fill('.library input',s)
             p.wait_for_function("()=>document.querySelectorAll('[data-work]').length===1")
+            assert p.locator('[data-activity="v4-20"] mark').count() == 1
             hit('[data-work="v4-20"]')
+            p.wait_for_selector('#reader[data-article="v4-20"]')
+            assert not p.locator('.study[open]').count()
+            hit('[data-tool="library"]')
+            hit('[data-activity="v4-20"]')
             at_study('wage')
             pick('riceprice',3)
             p.wait_for_timeout(430)
@@ -214,12 +224,20 @@ def index_test(browser,w,h):
         press('.volume[data-vol="3"]')
         count(31)
         p.select_option('#state','study')
-        count(2)
+        count(27)
         press('#clear')
-        p.select_option('#state','ready')
-        count(32)
-        p.select_option('#state','plan')
-        count(127)
+        for kind,number in [('study',137),('scene',16),('sketch',6)]:
+            p.select_option('#state',kind)
+            count(number)
+        press('#clear')
+        p.select_option('#type','land')
+        count(18)
+        for i,language in [(1,"en"),(2,"ja"),(0,"zh-Hans")]:
+            press(f'.ribbon nav .lang:nth-child({i+1})')
+            p.wait_for_selector(f'html[lang="{language}"] #works')
+            count(18)
+            assert p.locator('#type').input_value()=='land'
+            snap(language+'-land')
         press('#clear')
         p.fill('#q','One ox, two households')
         count(1)
@@ -722,7 +740,9 @@ def main(args):
                                    args=['--no-first-run','--disable-background-networking'])
         report['edge']=browser.version
         try:
-            only=args[0] if len(args)==1 and args[0] in ('paired','notes','refs','contents','returns') else None
+            only=args[0] if len(args)==1 and args[0] in ('paired','notes','refs','contents','returns','index') else None
+            if only=='index':
+                for w,h in [(320,568),(390,844),(1280,810)]:run('index',index_test,w,h)
             if not only or only=='returns':
                 for lang in ('zh','en','ja'):
                     for w,h in [(320,568),(390,844)]:run('returns',return_test,lang,w,h)

@@ -1,5 +1,7 @@
 import {useRef,useState,useLayoutEffect,useMemo,useDeferredValue} from 'react'
 import {studies} from './studies'
+import {themes,topicOf} from './themes'
+import {annotations} from './annotations'
 import {sketches} from './Sketches'
 import {compact} from './mobile'
 import {ArrowDownRight,ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,Bookmark,BookMarked,ChevronDown,ChevronLeft,ChevronRight,Compass,Download,FileText,Languages,LibraryBig,Map as MapIcon,NotebookPen,Search,Upload,X,BookmarkCheck,Settings2,ScrollText,Volume2,Play} from 'lucide-react'
@@ -19,7 +21,7 @@ const labels:Record<Drawer,Words>={
  outline:'篇内目录与查找|Contents & find|目次と検索',settings:'阅读设置|Reading options|読書設定',
  sources:'史料与版本|Sources|出典',fourteen:'十四件大事|Fourteen measures|十四の大事'}
 export function Top(){
- const {t,lang,langTo,open,drawer,visit,route,read,back,article,mem,line}=useInk()
+ const {t,lang,langTo,open,drawer,visit,route,read,back,article,mem,line,toCover}=useInk()
  const spot=mem.spots[mem.read]
  const ret=spot?t('接读|Resume|続き')+' §'+(spot.line+1):t('原文|Text|本文')
  const reading=route.mode==='read'
@@ -28,7 +30,7 @@ export function Top(){
  const resume=reading?t('返回|Return|戻る')+' §'+(line+1):t('回到|Return to|戻る')+' '+t(visit.name)
  const tab=(d:Drawer,icon:React.ReactNode)=><button data-tool={d} aria-label={t(labels[d])} aria-pressed={drawer===d} title={t(labels[d])} onClick={()=>open(d)}>{icon}<span>{t(labels[d])}</span></button>
  return <header id="mast">
-  <button className="brand" onClick={()=>open('about')} title={t(labels.about)}><img src={media('seal.svg')} alt=""/><b>{t(brand)}</b></button>
+  <button className="brand" onClick={toCover} title={t('回封面|Back to the cover|表紙へ')} aria-label={t('回封面|Back to the cover|表紙へ')}><img src={media('seal.svg')} alt=""/><b>{t(brand)}</b></button>
   <div className="current">
    <button className="trip" data-tool="route" aria-pressed={drawer==='route'} onClick={()=>open('route')} title={reading?t(labels.route)+' · '+lastScene+' · '+t(visit.name):t(labels.route)}><i/>{t(labels.route)} <b>{reading?<span>{t(visited?'上次|Last|前回':'相关|Related|関連')} </span>:null}{num(route.visit+1)}{!reading&&<span> / {trail.length}</span>}</b><ChevronDown/></button>
    <button className="piece" onClick={()=>reading?open('outline'):read()} title={t(article.titles)}>{reading?<BookOpen/>:null}<span>{reading||!route.visit?t(article.titles):t(visit.name)}</span>{reading?<ChevronDown/>:<ArrowUpRight/>}</button>
@@ -43,7 +45,7 @@ export function Top(){
  </header>
 }
 export function Companion(){
- const {drawer,open,t,route,visit,article,line}=useInk()
+ const {drawer,open,t,route,visit,article,line,cover}=useInk()
  const h=useRef<HTMLButtonElement>(null)
  useLayoutEffect(()=>{
    if(compact())h.current?.focus({preventScroll:true})
@@ -51,7 +53,7 @@ export function Companion(){
  return <aside id="desk" className="paper" aria-label={t(labels[drawer])}>
    <div className="deskhead"><h2>{t(labels[drawer])}</h2>
     <button ref={h} className="close" onClick={()=>open('')} aria-label={t(ui.close)}>
-     <span>{t(route.mode==='walk'?'回到|Back to|戻る':'接读|Resume|続きを読む')}　{route.mode==='walk'?t(visit.name):'§ '+(line+1)+'　'+t(article.titles)}</span><X/></button>
+     <span>{cover?t('回封面|Back to the cover|表紙へ'):<>{t(route.mode==='walk'?'回到|Back to|戻る':'接读|Resume|続きを読む')}　{route.mode==='walk'?t(visit.name):'§ '+(line+1)+'　'+t(article.titles)}</>}</span><X/></button>
    </div>
    <div className="desk-body" key={drawer}>
     {drawer==='route'?<RouteList/>:drawer==='map'?<MapDesk/>:drawer==='journal'?<Journal/>:drawer==='library'?<Library/>:drawer==='outline'?<Outline/>:drawer==='note'?<Note/>:drawer==='settings'?<Settings/>:drawer==='fourteen'?<Fourteen/>:drawer==='sources'?<Sources/>:<About/>}
@@ -120,54 +122,79 @@ function RouteList(){
   <button className="link" onClick={()=>open('about')}>{t(ui.about)} <ArrowRight/></button>
  </div>
 }
-const shelf={text:'',vol:0,activities:false}
-const activity=(id:string)=>studies[id]||sketches[id]
+const shelf={text:'',vol:0,activities:false,topic:''}
+const scenes:Record<string,{title:string;visit:number;step:number}>={}
+for(const [id,link] of Object.entries(annotations)){
+ const [v,c]=link.scene.split('.'),visit=seat(v),step=Number(c),cue=trail[visit].cues[step]
+ if(cue?.at[0]===id)scenes[id]={title:trail[visit].name.map((s,i)=>s+' · '+cue.name[i]).join('|'),visit,step}
+}
+const activity=(id:string)=>studies[id]||sketches[id]||scenes[id]
 export function cut(s:string,q='',chars=72){
  const at=q?s.toLowerCase().indexOf(q.toLowerCase()):-1
  const start=at<0?0:Math.max(0,at-20),end=start+Math.max(chars,q.length+30)
  return <>{start>0?'…':''}{at<0?s.slice(0,end):<>{s.slice(start,at)}<mark>{s.slice(at,at+q.length)}</mark>{s.slice(at+q.length,end)}</>}{end<s.length?'…':''}</>
 }
 function Library(){
- const {t,lang,mem,read,tryPage,open,route}=useInk()
+ const {t,lang,mem,read,tryPage,open,route,enter}=useInk()
+ const launch=(id:string)=>{
+   const scene=scenes[id]
+   if(!studies[id]&&!sketches[id]&&scene)enter(scene.visit,scene.step)
+   else tryPage(id)
+ }
  const [q,search]=useState(shelf.text),[which,volume]=useState(shelf.vol)
  const [only,restrict]=useState(shelf.activities)
+ const [topic,setTopic]=useState(shelf.topic)
+ const selected=themes.find(item=>item.id===topic)
+ const opening=selected?.opening?trail.find(v=>v.id===selected.opening):undefined
+ const allWorks=()=>{
+   shelf.text='';search('');shelf.vol=0;volume(0);shelf.topic='';setTopic('')
+ }
  const filter=useDeferredValue(q).trim().toLowerCase()
- const results=useMemo(()=>tables.meta.filter(a=>(!which||a.vol===which)&&(!only||activity(a.id))).flatMap(a=>{
+ const results=useMemo(()=>tables.meta.filter(a=>(!which||a.vol===which)&&(!topic||topicOf[a.id]===topic)&&(!only||activity(a.id))).flatMap(a=>{
    const name=activity(a.id)?.title
-   if(filter&&name&&name.split('|').some(s=>s.toLowerCase().includes(filter)))return [{a,i:-2,s:''}]
    if(!filter||a.titles.some(x=>x.toLowerCase().includes(filter)))return [{a,i:-1,s:''}]
   const i=tables.cn[a.id].findIndex(([,s],n)=>s.toLowerCase().includes(filter)||atText([a.id,n],lang).toLowerCase().includes(filter))
-  if(i===-1)return []
+  if(i===-1)return name?.split('|').some(s=>s.toLowerCase().includes(filter))?[{a,i:-1,s:''}]:[]
   const x=atText([a.id,i],lang)
   return [{a,i,s:x.toLowerCase().includes(filter)?x:zh(a.id,i)}]
- }),[lang,which,filter,only])
+ }),[lang,which,filter,only,topic])
  const resume=Object.values(mem.spots).sort((x,y)=>y.when-x.when).slice(0,3)
  return <div className="library">
   <div className="fixed-tools">
-   <div className="fields"><Search/><input value={q} type="search" placeholder={t('查篇名或全文|Search titles and text|題名・全文を検索')} aria-label={t(ui.filter)} onChange={e=>{shelf.text=e.target.value;search(shelf.text)}}/></div>
+   <div className="fields"><Search/><input value={q} type="search" placeholder={t('查篇名、互动或全文|Title, activity or text|作品名・体験・全文を検索')} aria-label={t(ui.filter)} onChange={e=>{shelf.text=e.target.value;search(shelf.text)}}/></div>
    <div className="volumes">{[0,1,2,3,4].map(k=><button key={k} aria-pressed={which===k} onClick={()=>{shelf.vol=k;volume(k)}}>{k?vol(k,lang):t(ui.all)}</button>)}</div>
   </div>
-  <button className="only-activities" aria-pressed={only} onClick={()=>{shelf.activities=!only;restrict(!only)}}>
+  <div className="shelf-modes">
+   <label className="subject-select"><select aria-label={t('按题材选篇|Browse by theme|テーマから選ぶ')} value={topic} onChange={e=>{shelf.topic=e.target.value;setTopic(shelf.topic)}}>
+    <option value="">{t('全部题材|All themes|全テーマ')}</option>
+    {themes.map(a=><option key={a.id} value={a.id}>{t(a.title)}</option>)}
+   </select><ChevronDown/></label>
+   <button className="only-activities" aria-pressed={only} onClick={()=>{shelf.activities=!only;restrict(!only)}}>
     <i aria-hidden="true">{only?'✓':''}</i>
-    <span>{t('只看有篇内互动的文章|Only works with activities|体験付きの篇だけを表示')}</span>
+    <span>{t('篇名直达互动|Titles open activities|題名から体験へ')}</span>
   </button>
-  {!only&&!filter&&resume.length>0&&<div className="resume-list">
+  </div>
+  {selected&&!filter&&results.some(r=>r.a.id===selected.start)&&<div className="subject-invitation">
+   <p>{t(selected.lead)}</p>
+   <button data-start-theme={topic} onClick={()=>opening?enter(seat(opening.id),0):launch(selected.start)}><span>{t('从这里读起|Start here|ここから読む')}　{t(opening?.name??activity(selected.start).title)}</span><ArrowUpRight/></button>
+  </div>}
+  {!topic&&!only&&!filter&&resume.length>0&&<div className="resume-list">
    <b>{t(ui.resume)}</b>
    {resume.map(v=><button onClick={()=>read(v.id)} key={v.id}>{t(find(v.id)!.titles)} <small>§ {v.line+1}</small></button>)}
   </div>}
-  <div className="result-count"><span>{only?t('篇内互动|In-text activities|本文で体験'):filter?t('含此词的篇目|Works with a match|該当作品'):t(collection)}　<b>{results.length}</b> / 159</span><button onClick={()=>open('about')}>{t('版本|Edition|版について')} <ArrowUpRight/></button></div>
-  <ol className="work-list" key={filter+which+only}>
+  <div className="result-count"><span>{only?t('历史互动|Activities|歴史をたどる'):filter?t('含此词的篇目|Matches|該当作品'):t('毛泽东选集|Works|毛沢東選集')}　<span className="result-total"><b>{results.length}</b> / 159</span></span><button onClick={()=>open('about')}>{t('版本|Edition|版について')} <ArrowUpRight/></button></div>
+  <ol className="work-list" key={filter+which+only+topic}>
    {results.map(({a,i,s},index)=><li key={a.id}>
     {(!index||a.vol!==results[index-1].a.vol)&&<h3>{vol(a.vol,lang)}</h3>}
-    <button data-work={a.id} aria-current={route.mode==='read'&&route.id===a.id?'page':undefined} onClick={()=>(only&&i<0)||i===-2?tryPage(a.id):read(a.id,filter&&i>=0?i:undefined,!!filter&&i>=0)}>
+    <button data-work={a.id} aria-current={route.mode==='read'&&route.id===a.id?'page':undefined} onClick={()=>only?launch(a.id):read(a.id,filter&&i>=0?i:undefined,!!filter&&i>=0)}>
      <span>{num(a.order)}</span>
-     <div><b>{cut(t(a.titles),filter,220)}</b><small>{issued(a.date,lang)}{mem.spots[a.id]&&!only&&!filter?'　·　'+t('接读|Resume|続き')+' § '+(mem.spots[a.id].line+1):''}</small>{(only||i===-2)&&activity(a.id)&&<em>{t('互动|Activity|体験')}　{cut(t(activity(a.id).title),filter,140)}</em>}{s&&<p>{cut(s,filter,lang==='en'?125:56)}</p>}</div>
+     <div><b>{cut(t(a.titles),filter,220)}</b><small>{issued(a.date,lang)}{mem.spots[a.id]&&!only&&!filter?'　·　'+t('接读|Resume|続き')+' § '+(mem.spots[a.id].line+1):''}</small>{only&&activity(a.id)&&<em>{t('互动|Activity|体験')}　{cut(t(activity(a.id).title),filter,140)}</em>}{s&&<p>{cut(s,filter,lang==='en'?125:56)}</p>}</div>
      <ChevronRight/>
     </button>
-    {!only&&i!==-2&&activity(a.id)&&<button className="try-here" onClick={()=>tryPage(a.id)}><em>{t('互动|Activity|体験')}　{t(activity(a.id).title)}</em><ArrowUpRight/></button>}
+    {!only&&activity(a.id)&&<button className="try-here" data-activity={a.id} onClick={()=>launch(a.id)}><em>{t('互动|Activity|体験')}　{cut(t(activity(a.id).title),filter,140)}</em><ArrowUpRight/></button>}
    </li>)}
   </ol>
-  {filter&&!results.length&&<p className="micro">{t('试试较短的词，或换一卷。|Try a shorter phrase or another volume.|短い語か、ほかの巻でお試しください。')}</p>}
+  {!results.length&&<div className="shelf-empty"><p className="micro">{t('所选范围里没有相合的篇目。|No matches in this selection.|該当する作品がありません。')}</p><button className="link" onClick={allWorks}>{t('清除筛选|Clear filters|絞り込みを解除')}</button></div>}
  </div>
 }
 export const matters:[number,string,string,number,number][]=[
@@ -195,13 +222,15 @@ function Fourteen(){
   </div>)}</>
 }
 function Journal(){
- const {t,lang,mem,read,enter,examine,notify,patch,route,line}=useInk()
+ const {t,lang,mem,read,enter,tryPage,examine,notify,patch,route,line}=useInk()
  const [importing,confirm]=useState<Memory>()
  const saved=Object.values(mem.marks).sort((a,b)=>b.when-a.when)
  const notes=Object.entries(pitch).filter(([k])=>mem.drafts[k])
+ const responses=Object.entries(studies).filter(([id,s])=>s.setup?.board.kind==='edit'&&mem.drafts['edit-'+id]?.trim())
  const dump=()=>{
    const lines=['# '+t(brand)+'　·　'+t(labels.journal),'',...notes.flatMap(([k,[id,s]])=>['## '+t(trail[id].name)+' · '+t(s),'',mem.drafts[k],'']),
-   ...saved.flatMap(m=>['## '+t(find(m.id)!.titles)+'　§ '+(m.line+1),'','> '+atText([m.id,m.line],lang),'',m.note,''])]
+    ...responses.flatMap(([id,s])=>['## '+t(find(id)!.titles)+' · '+t(s.title),'',mem.drafts['edit-'+id],'']),
+    ...saved.flatMap(m=>['## '+t(find(m.id)!.titles)+'　§ '+(m.line+1),'','> '+atText([m.id,m.line],lang),'',m.note,''])]
    saveFile('woodcut-notes.md',lines.join('\n'),'text/markdown')
  }
  const take=async(f:File)=>{
@@ -222,7 +251,7 @@ function Journal(){
  return <>
   <p className="micro">{t(ui.private)}</p>
   <div className="tools-row">
-   <button disabled={!saved.length&&!notes.length} onClick={dump}><Download/>{t('导出手记|Export text|書き出す')}</button>
+   <button disabled={!saved.length&&!notes.length&&!responses.length} onClick={dump}><Download/>{t('导出手记|Export text|書き出す')}</button>
    <button onClick={()=>saveFile('woodcut-backup.json',JSON.stringify({...mem,version:3},null,2),'application/json')}><Download/>{t('备份|Backup|保存')}</button>
    <label><Upload/>{t('导入|Import|読込')}<input type="file" accept=".json" onChange={e=>{if(e.target.files?.[0])void take(e.target.files[0]);e.target.value=''}}/></label>
   </div>
@@ -233,6 +262,10 @@ function Journal(){
    <b>{t(trail[i].name)}　·　{t(s)}</b><p>{mem.drafts[k]}</p>
   </button>)}
   {!notes.length&&<p className="micro">{t('旅途中写下的采访稿、家书和随想会留在这里。|Your dispatches, letters and reflections will appear here.|旅の途中で書いた記事や手紙、感想をここに保存します。')}</p>}
+  {!!responses.length&&<><h3 className="section-h">{t('篇首随笔|Notes from the activities|各篇の体験メモ')}　{responses.length}</h3>
+    {responses.map(([id,s])=><button className="item" key={id} onClick={()=>tryPage(id)}>
+     <b>{t(find(id)!.titles)}　·　{t(s.title)}</b><p>{mem.drafts['edit-'+id]}</p>
+    </button>)}</>}
   <h3 className="section-h">{t('书签和批注|Bookmarks & notes|しおりとメモ')}　{saved.length}</h3>
   {saved.map(m=><button key={linkKey(m.id,m.line)} className="item" onClick={()=>read(m.id,m.line,true)}>
     <b>{m.favorite&&<BookmarkCheck/>} {t(find(m.id)!.titles)} · § {m.line+1}</b><p>{cut(atText([m.id,m.line],lang))}</p>{m.note&&<p className="redink">{m.note}</p>}

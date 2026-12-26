@@ -1,0 +1,8 @@
+.period .councillors,.period .village-school{background:#ebdfbe}
+.population,.attendance-list{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin:12px 0}
+.population i{display:block;min-height:28px;border:1px solid #756549;background:#f3e8d0}
+.population [data-min=true]{background:repeating-linear-gradient(-45deg,#872e1b,#872e1b 3px,#ad5137 3px,#ad5137 4px)}
+.village-school hr{margin:12px 0;border:0;border-top:1px dashed var(--faded)}
+.attendance-list{grid-template-columns:repeat(29,minmax(0,1fr));gap:clamp(2px,.6vw,5px)}
+.attendance-list i{width:100%;aspect-ratio:1/1;border-radius:50%;border:1px solid #8d805d;background:#f5eedc}
+.attendance-list [data-in=true]{background:#8f2718;border-color:#8f2718}

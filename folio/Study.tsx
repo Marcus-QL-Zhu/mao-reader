@@ -6,6 +6,7 @@ import {linkOffset,refocusLink} from './sourceReturn'
 import type {Study as Spec} from './studies'
 import {allocate,workdays,rentFiles,debtStatus,riceAt,aidMarkers} from './studyMath'
 import {Train,Plough,RiceSack,CaseEmblem} from './StudyPrints'
+import {Workshop} from './period/Workshop'
 import './study.css'
 
 function show(node:HTMLDetailsElement){
@@ -58,25 +59,40 @@ export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>v
  },[route])
  const reset=()=>{
    const decisions={...mem.decisions}
-   for(const k of Object.keys(spec.limits))delete decisions['study-'+k]
+   for(const k of Object.keys({...spec.limits,...spec.archived}))delete decisions['study-'+k]
    patch({decisions})
    locate()
  }
  const scenario={bonds:Bonds,tenants:Tenants,lineup:Lineup,debt:Debt,ox:Ox,assembly:Assembly,rail:Rail,wage:Wage,proof:Proof,aid:Aid}
  const Play=scenario[kind as keyof typeof scenario]
- return <details id="deskwork" className="study" data-study={kind} ref={ref} onToggle={e=>{onExpanded?.(e.currentTarget.open);if(e.currentTarget.open&&!restoring.current)locate()}}>
+ return <details id="deskwork" className="study" data-study={kind} ref={ref} onToggle={e=>{
+   const expanded=e.currentTarget.open
+   onExpanded?.(expanded)
+   patch({study:expanded?article.id:undefined})
+   if(expanded&&!restoring.current)locate()
+ }}>
    <summary>
-     <CaseEmblem kind={kind}/>
+     <CaseEmblem kind={spec.setup?.board.kind||kind}/>
      <span><small>{t('历史互动|Explore the period|歴史をたどる')}　·　{issued(article.date,lang)}</small><b>{t(spec.title)}</b></span>
      <ChevronDown/>
    </summary>
    <div className="study-body">
      <p className="case-prompt"><em>{t(spec.model?'设例|Model|仮定の例':'据本文|From the text|本文に沿って')}</em>{t(spec.prompt)}</p>
-     <Play/>
+     {spec.setup?<Workshop board={spec.setup.board}/>:<Play/>}
      <div className="study-sources">
        <small>{t('翻到书里|Read the passage|本文を開く')}</small>
        {spec.sources.map(([i,label])=><button key={i} data-source-line={i} onClick={e=>read(article.id,i,true,{kind:'study',line:i,top:linkOffset(e.currentTarget)})}><b>§ {i+1}</b>{t(label)}<ArrowUpRight/></button>)}
+       {spec.related&&<button data-source-line={-1} data-cross-study={spec.related[0]} onClick={e=>{
+          const [id,at]=spec.related!
+          read(id,at,true,{kind:'study',line:-1,top:linkOffset(e.currentTarget)})
+        }}><b>{spec.related[0].slice(1).replace('-',' · ')} § {spec.related[1]+1}</b>{t(spec.related[2])}<ArrowUpRight/></button>}
+       {spec.setup?.externals?.map(([id,at,label],j)=><button key={id+'-'+at} data-source-line={-2-j} data-cross-study={id} onClick={e=>{
+          read(id,at,true,{kind:'study',line:-2-j,top:linkOffset(e.currentTarget)})
+       }}><b>{id.slice(1).replace('-',' · ')} § {at+1}</b>{t(label)}<ArrowUpRight/></button>)}
      </div>
+     {!!spec.setup?.references?.length&&<div className="period-citations"><small>{t('补查史料（联网）|Further sources (online)|参照資料（要ネット接続）')}</small>
+       {spec.setup.references.map(([name,url])=><a href={url} key={url} target="_blank" rel="noreferrer">{t(name)} <ArrowUpRight size={16}/></a>)}
+     </div>}
      <div className="study-controls">
        <button onClick={reset}><RotateCcw/>{t('重来|Reset|初めから')}</button>
        <button onClick={()=>{const el=ref.current!;el.open=false;show(el)}}><ChevronUp/>{t('收起|Close|閉じる')}</button>
@@ -225,7 +241,11 @@ function Assembly(){
  const [b]=useMark('assembly'),[district]=useMark('ballot')
  const parties=['国民党|Kuomintang|国民党','共产党|Communist Party|共産党','民主同盟|Democratic League|民主同盟','无党派代表|Independents|無党派の代表']
  const regions=['日军占领区|Japanese occupation|日本軍占領区','国民党统治区|Kuomintang rule|国民党統治区','解放区|Liberated areas|解放区']
- const voters=[
+ const voters=!b?[
+   '可以先议抗战。只要家乡还被日军占着，你还不能参加第二步的自由选举。|The coalition could discuss the war. While your district remains under Japanese occupation you still cannot vote freely in the second stage.|抗戦を話し合うことはできる。日本軍の占領が続く間は、第二段階の自由選挙に加われない。',
+   '眼下由党派及无党派代表协商。你的选票要等到第二步，届时能不能自由选举，须另看条件。|Party and non-party representatives confer first. Your ballot comes later, when a free election must be possible.|各党派と無党派代表の協議が先だ。投票は第二段階。その時点で自由に選べる条件が必要だ。',
+   '中共有一席参加协商。家乡的代表还要到第二步才能由你来选。|The Communist Party has a seat at the talks. Only in the second stage do you vote for a delegate of your own.|共産党が協議の席に着く。自分で地元の代表を選ぶのは第二段階だ。'
+ ]:[
    '你的家乡还在日军占领之下。眼下召开大会，当地的人民不能参加选举。|Your home is still under Japanese occupation. If the assembly meets now, the people there cannot vote.|住んでいる所はまだ日本軍の占領下にある。今大会を開いても、地元の人は選挙に参加できない。',
    '你住在国民党统治区。报告说当地的人民没有自由。自由选举这一条，先就成了问题。|You live under Kuomintang rule. In Mao’s account, people there lack the freedoms needed for a free election.|国民党の統治区に住んでいる。報告によれば、ここでは人々に自由がなく、自由な選挙の前提が欠けている。',
    '你住在解放区。报告说，国民党政府不承认解放区。本地人选出的代表，大会认不认呢？|You live in a liberated area. Mao says the Kuomintang government does not recognise it. Would the assembly seat the delegates you chose?|解放区に住んでいる。報告では、国民党政府は解放区を承認していないという。地元で選んだ代表は大会の席に着けるだろうか。'
@@ -245,9 +265,9 @@ function Assembly(){
    <Result>{t(b?'先由一党筹办，谁来参加、谁来主持，在开会以前就定了。末栏写的是毛泽东对这一办法的批评。|When one party makes the arrangements, much about participation and control is decided beforehand. The final line gives Mao’s criticism.|一党が準備を進めると、参加者と主導権が開会前に決まってしまう。最後の欄はこの案に対する毛沢東の批判。':
    '这条路上，国民大会开会以前，先有各方面参加的临时政府。正式政府还要等到选举和大会以后。|In this proposal an interim government of several groups precedes the assembly. A permanent government follows the election and the assembly.|この案では国民大会の前に諸勢力が加わる臨時政府を置く。正式の政府は選挙と大会を経てつくる。')}</Result>
    <div className="ballot">
-     <b>{t('眼下就开大会　·　你住在哪里？|If the assembly met now, where would you be voting?|今大会を開くとしたら　あなたの住まいは？')}</b>
+     <b>{t(!b?'协商在先　·　你住在哪里？|If negotiations come first, where do you live?|協議が先なら　あなたの住まいは？':'眼下就开大会　·　你住在哪里？|If the assembly met now, where would you be voting?|今大会を開くとしたら　あなたの住まいは？')}</b>
      <Mark name="ballot" label="选民住处|Where you live|居住地" options={regions}/>
-     <div role="status"><small>{t('按报告 §132|Mao’s argument in §132|報告の第132段より')}</small>{t(voters[district])}</div>
+     <div role="status"><small>{t(!b?'对读 §§132–133|Compare §§132–133|第132、133段を比べる':'按报告 §132|Mao’s argument in §132|報告の第132段より')}</small>{t(voters[district])}</div>
    </div>
  </>
 }

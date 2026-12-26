@@ -8,6 +8,7 @@ import {ScrollPrint,Spot} from './Prints'
 import {saveFile,find,locales,type Lang} from '../src/book'
 import {brand} from '../src/edition'
 import {pitch,pitchSteps} from './journal'
+import {studies} from './studies'
 
 const agenda=[
  ['避免内战|Avoid civil war|内戦を避ける','双方写下避免内战、和平建国的方针。|Both parties recorded their intention to avoid civil war and build the country in peace.|内戦を避け平和的に国を築く方針を明記した。'],
@@ -267,6 +268,15 @@ async function publish(t:Translate,lang:Lang,m:Memory,checked:number[]){
     add('b',t(trail[i].name)+'　/　'+t(caption),part)
     add('p',m.drafts[k],part)
   }
+ }
+ const responses=Object.entries(studies).filter(([id,s])=>s.setup?.board.kind==='edit'&&m.drafts['edit-'+id]?.trim())
+ if(responses.length){
+   add('h2',t('篇首随笔|Notes from the activities|各篇の体験メモ'))
+   for(const [id,s] of responses){
+    const part=add('article','')
+    add('b',t(find(id)!.titles)+'　/　'+t(s.title),part)
+    add('p',m.drafts['edit-'+id],part)
+   }
  }
  const saved=Object.values(m.marks)
  if(saved.length){

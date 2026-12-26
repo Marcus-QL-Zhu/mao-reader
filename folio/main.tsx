@@ -4,7 +4,7 @@ import {boot,locales,loadTranslation,find,linkKey,getUser,trans,tables,type Lang
 import {brand,collection} from '../src/edition'
 import {AppContext} from '../src/common'
 import {trail,translate,phase,restAt,stops,safe,type Point} from './catalog'
-import {key,ink,getMemory,getRoute,pathAt,pathOn,normalMemory,type Column,type Memory,type Route,type Ink,type Drawer,type NoteVariant} from './model'
+import {key,ink,getMemory,getRoute,pathAt,pathOn,normalMemory,secondLanguage,type Column,type Memory,type Route,type Ink,type Drawer,type NoteVariant} from './model'
 import {Top,Companion} from './Cabinet'
 import {Reader} from './Reader'
 import {Theatre} from './Theatre'
@@ -19,13 +19,34 @@ import './reading.css'
 import './after.css'
 import {compact,compactQuery,useMobileViewport} from './mobile'
 import './mobile.css'
+import {FrontCover} from './FrontCover'
+import {sketches} from './Sketches'
 
-function App(){
+const atCover=()=>!location.hash||location.hash==='#cover'
+
+// A hosted reader only needs one translation at a time. A parallel view
+// always pairs that translation with Chinese. Keep the previous page visible
+// while fetching a new draft, including when the network is unavailable.
+const loaded=new Set<Lang>(['zh'])
+const draftFor=(m:Memory)=>m.lang==='zh'?secondLanguage('zh',m)||'zh':m.lang
+const fetchDraft=async(l:Lang)=>{
+ if(!loaded.has(l)){
+   await loadTranslation(l)
+   loaded.add(l)
+ }
+}
+const missingDraft='译稿暂时未能载入，请重试。|Could not load the translation. Please try again.|訳文を読み込めません。もう一度お試しください。'
+
+function App({initial,failed}:{initial:Memory;failed:boolean}){
  useMobileViewport()
- const [mem,change]=useState(getMemory)
+ const [mem,change]=useState(initial)
+ const pending=useRef(0)
+ const [fetching,busy]=useState(false)
  const [oldUser]=useState(getUser)
+ const [cover,setCover]=useState(atCover)
  const [route,move]=useState(()=>{
    const r=getRoute(location.hash.slice(1)||mem.last,mem)
+   if(r.mode==='read'&&history.state?.returnStudy&&find(history.state.returnStudy))r.returnStudy=history.state.returnStudy
    if(r.mode==='read'&&!r.at&&new URLSearchParams(location.search).get('study')===r.id)return {...r,tryPage:true,fraction:0,column:undefined}
    return r
  })
@@ -109,7 +130,7 @@ function App(){
      // fold and the first paragraph both live at #read/.../0.
      try{
        history.replaceState({fromPage:location.hash,origin},'',location.href)
-       history.pushState({toPassage:'#'+path},'','#'+path)
+       history.pushState({toPassage:'#'+path,returnStudy:origin.kind==='sketch'||origin.kind==='study'&&origin.line<0?here.current.id:undefined},'','#'+path)
        return
      }catch{/* Fall through to ordinary hash navigation for restricted file URLs. */}
    }
@@ -123,16 +144,17 @@ function App(){
     }
    }
    if(location.hash==='#'+path)return
-   try{if(replace)history.replaceState(null,'','#'+path);else history.pushState(null,'','#'+path)}
+   try{if(replace)history.replaceState(history.state?.returnStudy?{returnStudy:history.state.returnStudy}:null,'','#'+path);else history.pushState(null,'','#'+path)}
    catch{if(replace)location.replace('#'+path);else location.hash=path}
  }
  const commit=(r:Route,policy:'push'|'replace'|'pop'='push',origin?:SourceReturn)=>{
+   setCover(false)
    const walk=r.mode==='walk'
    const last=walk?pathOn(r.visit,r.cue):pathAt(r.id,r.at)
    const m=current.current
    if(policy!=='pop')writeHash(last,policy==='replace',origin)
    if(walk)stage({last,point:r.visit,moments:{...m.moments,[trail[r.visit].id]:r.pos}})
-   else stage({last,read:r.id,focus:r.fraction,column:r.column,spots:{...m.spots,[r.id]:{id:r.id,line:r.at,when:Date.now()}}})
+   else stage({last,read:r.id,study:r.tryPage?r.id:undefined,focus:r.fraction,column:r.column,spots:{...m.spots,[r.id]:{id:r.id,line:r.at,when:Date.now()}}})
    here.current=r
    move(r);select(r.at)
    if(policy!=='replace')drawerTo('')
@@ -158,7 +180,23 @@ function App(){
     select(at)
     writeHash(last,true)
    }
-   stage({last,read:r.id,focus:fraction,column,spots:{...current.current.spots,[r.id]:{id:r.id,line:at,when:Date.now()}}},true)
+   const openSheet=sketches[r.id]?document.querySelector<HTMLElement>('#reading-plate[open]'):
+     !at&&fraction<0?document.querySelector<HTMLElement>('#deskwork[open]'):null
+   const pane=openSheet?.closest('#pages')?.getBoundingClientRect(),bounds=openSheet?.getBoundingClientRect()
+   const inStudy=pane&&bounds&&bounds.top<pane.bottom&&bounds.bottom>pane.top+28
+   stage({last,read:r.id,study:inStudy?r.id:undefined,focus:fraction,column,spots:{...current.current.spots,[r.id]:{id:r.id,line:at,when:Date.now()}}},true)
+ }
+ const toCover=()=>{
+   if(!atCover())writeHash('cover',false)
+   change(current.current)
+   setCover(true)
+   drawerTo('')
+   audible(false)
+ }
+ const resume=()=>{
+   const m=current.current,r=getRoute(m.last,m)
+   if(r.mode==='read'&&m.study===r.id&&(!r.at||sketches[r.id]))r.tryPage=true
+   commit(r)
  }
  const enter=(n:number,at?:number,from?:number)=>{
    const reader=here.current
@@ -188,14 +226,52 @@ function App(){
    const m=current.current
    const at=n??(route.mode==='walk'&&!target?route.at:m.spots[id]?.line||0)
    const next=getRoute(pathAt(id,at),m)
+   if(origin?.kind==='sketch'||origin?.kind==='study'&&origin.line<0)next.returnStudy=route.id
    commit(n===undefined?next:{...next,fraction:(exact||ref)&&!at ? .0001:0,column:undefined},'push',origin)
  }
  const tryPage=(id:string)=>{if(find(id))commit({...getRoute(pathAt(id,0),current.current),fraction:0,column:undefined,tryPage:true})}
  const back=()=>{const v=here.current;enter(v.visit,current.current.moments[trail[v.visit].id]===undefined?v.cue:undefined)}
- const langTo=(l:Lang)=>{
-   if(location.search.includes('lang='))try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(history.state,'',u)}catch{}
-   stage({lang:l})
+ // Build the patch again at completion so that a note, position or decision
+ // made during a fetch cannot be overwritten by an older snapshot.
+ const changeReading=(update:(m:Memory)=>Partial<Memory>)=>{
+   const attempt=++pending.current
+   const m=current.current,l=draftFor({...m,...update(m)})
+   const finish=()=>{
+     if(attempt!==pending.current)return
+     busy(false)
+     const patch=update(current.current)
+     if(patch.lang&&location.search.includes('lang='))try{
+       const u=new URL(location.href)
+       u.searchParams.delete('lang')
+       history.replaceState(history.state,'',u)
+     }catch{}
+     stage(patch)
+   }
+   if(loaded.has(l)){finish();return}
+   busy(true)
+   void fetchDraft(l).then(finish).catch(()=>{
+     if(attempt===pending.current){busy(false);notify(t(missingDraft))}
+   })
  }
+ const langTo=(l:Lang)=>changeReading(()=>({lang:l}))
+ const setChoice=(k:string,n:number)=>{
+   const patch=(m:Memory)=>({decisions:{...m.decisions,[k]:n}})
+   if(k==='pair')changeReading(patch)
+   else stage(patch(current.current))
+ }
+ const patch=(p:Partial<Memory>)=>{
+   if(p.dual!==undefined){changeReading(()=>p);return}
+   // Imports merge existing choices. The display language may need a download.
+   const pair=p.decisions?.pair,prior=current.current.decisions.pair
+   if(pair!==undefined&&pair!==prior&&p.decisions){
+     const decisions={...p.decisions}
+     if(prior===undefined)delete decisions.pair
+     else decisions.pair=prior
+     stage({...p,decisions})
+     setChoice('pair',pair)
+   }else stage(p)
+ }
+ useEffect(()=>{if(failed)notify(translate(initial.lang)(missingDraft))},[])
  const toggleMark=(id:string,at:number,p?:Partial<Saved>)=>{
    const k=linkKey(id,at),marks={...current.current.marks}
    const old=marks[k]||{id,line:at,favorite:false,note:''}
@@ -225,7 +301,12 @@ function App(){
    const onHistory=()=>{
     const state=history.state,layer=state?.woodcut
     mobileLayer.current=!!layer
+    if(atCover()){
+      setCover(true);change(current.current);drawerTo(layer||'');audible(false)
+      return
+    }
     const page=getRoute(location.hash.slice(1)||'walk/chair/0',current.current)
+    if(state?.returnStudy&&find(state.returnStudy))page.returnStudy=state.returnStudy
     if(state?.fromPage===location.hash&&page.mode==='read')page.returnTo=state.origin
     if(state?.toPassage===location.hash&&page.mode==='read'&&!page.at){
       page.fraction=.0001
@@ -243,7 +324,7 @@ function App(){
    document.addEventListener('visibilitychange',visibility)
    document.addEventListener('keydown',onEscape)
    history.scrollRestoration='manual'
-   commit(route,'replace')
+   if(!atCover())commit(route,'replace')
    return ()=>{
     document.removeEventListener('keydown',onEscape)
     document.removeEventListener('visibilitychange',visibility)
@@ -253,8 +334,8 @@ function App(){
  },[])
  useEffect(()=>{
    document.documentElement.lang=locales[lang]
-   document.title=t(route.mode==='read'?article.titles:visit.name)+' · '+t(brand)+' — '+t(collection)
- },[route.id,route.visit,route.mode,lang])
+   document.title=(cover?'':t(route.mode==='read'?article.titles:visit.name)+' · ')+t(brand)+' — '+t(collection)
+ },[route.id,route.visit,route.mode,lang,cover])
  useEffect(()=>{
    if(live&&route.mode==='walk'){
     void audio.start(visit.id,here.current.pos).catch(()=>{audible(false);notify(t('声音暂不可用|Sound unavailable|音声を再生できません'))})
@@ -262,27 +343,37 @@ function App(){
    return ()=>audio.stop()
  },[live,visit.id,route.mode])
  useEffect(()=>{audio.place(route.cue)},[route.visit,route.cue])
- const value:Ink={mem,lang,t,visit,cue,route,line,focus,select,article,
- patch:stage,langTo,read,tryPage,back,enter,seek,progress,open,mapFocus,inspectMap,drawer,note,variant,notify,sources,examine,
+ const value:Ink={mem,lang,t,visit,cue,route,line,focus,select,article,cover,toCover,
+ patch,langTo,read,tryPage,back,enter,seek,progress,open,mapFocus,inspectMap,drawer,note,variant,notify,sources,examine,
  choice:(k,otherwise=0)=>mem.decisions[k]??otherwise,
- setChoice:(k,n)=>stage({decisions:{...current.current.decisions,[k]:n}}),
+ setChoice,
  draft:(k,s)=>stage({drafts:{...current.current.drafts,[k]:s}}),toggleMark,
  audio:live,ambience:()=>audible(!live),full,canFull:!!document.fullscreenEnabled}
  return <AppContext.Provider value={{user:{...oldUser,lang},set:()=>{},about:()=>open('about'),t:trans(lang),langSwitch:langTo,toast:notify}}>
   <ink.Provider value={value}>
-  <div id="folio" data-mode={route.mode} data-desk={drawer||undefined} lang={locales[lang]}>
-   <Top/>
+  <div id="folio" data-mode={cover?'cover':route.mode} data-desk={drawer||undefined} lang={locales[lang]}>
+   {!cover&&<Top/>}
    <button type="button" className="input-done" onPointerDown={e=>e.preventDefault()} onClick={()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}}>{t('完成|Done|完了')}</button>
    {blocked&&<div className="warning">{t('保存受限，关闭前请从手记导出备份。|Storage disabled. Export your notes before leaving.|保存できません。閉じる前にノートを書き出してください。')}</div>}
    <div id="workspace">
-    <main id="main">{route.mode==='walk'?<Theatre key={visit.id}/>:<Reader key={route.id}/>}</main>
+    <main id="main">{cover?<FrontCover resume={resume}/>:route.mode==='walk'?<Theatre key={visit.id}/>:<Reader key={route.id}/>}</main>
     {drawer&&<Companion key={drawer}/>}
    </div>
-   {alert&&<div className="toast" role="status">{alert}</div>}
+   {(fetching||alert)&&<div className="toast" role="status">{fetching?t('正在载入译稿…|Loading the translation…|訳文を読み込んでいます…'):alert}</div>}
   </div>
   </ink.Provider>
  </AppContext.Provider>
 }
 const root=createRoot(document.getElementById('root')!)
-Promise.all([boot(),loadTranslation('en'),loadTranslation('ja')]).then(()=>root.render(<App/>))
+async function start(){
+ await boot()
+ const initial=getMemory()
+ let failed=false
+ if(window.__BOOK__)await Promise.all([fetchDraft('en'),fetchDraft('ja')])
+ else try{await fetchDraft(draftFor(initial))}catch{
+   failed=true;initial.lang='zh';initial.dual=false
+ }
+ root.render(<App initial={initial} failed={failed}/>)
+}
+void start()
  .catch(err=>{console.error(err);root.render(<div className="loading">请打开独立版「落笔之前·木刻版.html」。<br/>Open the standalone HTML or serve the web directory over HTTP.<br/>単体版の HTML を開いてください。</div>)})

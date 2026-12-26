@@ -1,11 +1,12 @@
 import {useLayoutEffect,useRef} from 'react'
-import {BookOpenCheck,FileSearch,Landmark,Wheat,TrainFront,Coins,FileStack,Scale,Users,ScrollText} from 'lucide-react'
+import {BookOpenCheck,FileSearch,Landmark,Wheat,TrainFront,Coins,FileStack,Scale,Users,ScrollText,Map,Factory,CalendarDays,Newspaper,Film,PenLine,Milestone,ClipboardList,DoorOpen} from 'lucide-react'
 import {trainPosition} from './studyMath'
 import {useInk} from './model'
 
 export function CaseEmblem({kind}:{kind:string}){
- const drawings={bonds:Coins,tenants:FileSearch,lineup:Users,debt:ScrollText,ox:Wheat,assembly:Landmark,rail:TrainFront,wage:Scale,proof:FileStack,aid:BookOpenCheck}
- const Symbol=drawings[kind as keyof typeof drawings]
+ const drawings={bonds:Coins,tenants:FileSearch,lineup:Users,debt:ScrollText,ox:Wheat,assembly:Landmark,rail:TrainFront,wage:Scale,proof:FileStack,aid:BookOpenCheck,
+  minutes:Users,contact:Factory,route:Milestone,docket:ClipboardList,gate:DoorOpen,files:FileSearch,scale:Map,reel:Film,letter:PenLine,press:Newspaper,dateline:CalendarDays}
+ const Symbol=drawings[kind as keyof typeof drawings]||BookOpenCheck
  return <span className="study-icon" aria-hidden="true"><Symbol/></span>
 }
 

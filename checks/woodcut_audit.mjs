@@ -1,15 +1,12 @@
 // Structural check of the source data, published files and cross-links. No network calls.
-import {build} from 'esbuild'
+import {guideData} from '../folio/guide-data.mjs'
 import {execFileSync} from 'node:child_process'
-import {createRequire} from 'node:module'
 import {fileURLToPath} from 'node:url'
 import {readFileSync,readdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
-const bundle=await build({
- stdin:{resolveDir:process.cwd(),loader:'ts',contents:[
-  "export {trail,chapters,translate} from './folio/catalog'",
+const api=await guideData([
   "export {Reader} from './folio/Reader'",
   "export {references,previewLines,citedExcerpt} from './folio/SeeAlso'",
   "export {outlineStarts,entryText} from './folio/contents'",
@@ -18,23 +15,15 @@ const bundle=await build({
   "export {Top,Companion} from './folio/Cabinet'",
   "export {AppContext} from './src/common'",
   "export {ink} from './folio/model'",
-  "export {annotations} from './folio/annotations'",
   "export {eras,further,extraReading,forArticle} from './folio/atlas'",
-  "export {sketches} from './folio/Sketches'",
   "export {Study} from './folio/Study'",
-  "export {studies,studyLimits} from './folio/studies'",
   "export * from './folio/studyMath'",
   "export {validDecision,isNoteMarker,normalMemory,getRoute,eraFor} from './folio/model'",
   "export {towns,tones,color,palette,familyOf,shape} from './src/epochs'",
-  "export {tables,trans} from './src/book'",
   "export {sourceBook} from './src/edition'",
   "export {splitMarkers,numberOf,includedNote,endnotes} from './src/references'"
- ].join('\n')},
- bundle:true,write:false,platform:'node',format:'cjs',jsx:'automatic',loader:{'.css':'empty'},packages:'external'
-})
-const mod={exports:{}}
-new Function('module','exports','require','window','matchMedia',bundle.outputFiles[0].text)(mod,mod.exports,createRequire(import.meta.url),{},()=>({matches:true}))
-const {trail,chapters,annotations,eras,further,extraReading,sketches,validDecision,isNoteMarker,normalMemory,getRoute,eraFor,towns,tones,color,palette,familyOf,shape,tables,sourceBook,splitMarkers,numberOf,includedNote,endnotes}=mod.exports
+])
+const {trail,chapters,annotations,eras,further,extraReading,sketches,validDecision,isNoteMarker,normalMemory,getRoute,eraFor,towns,tones,color,palette,familyOf,shape,tables,sourceBook,splitMarkers,numberOf,includedNote,endnotes}=api
 const read=k=>readFileSync(k,'utf8'),json=k=>JSON.parse(read(k))
 const equalFiles=(a,b)=>assert(readFileSync(a).equals(readFileSync(b)),a+' diverges from '+b)
 const old='public/texts/',web='folio/web/',out=web+'texts/'
@@ -59,14 +48,18 @@ unique(ids,159,'article IDs')
 assert.deepEqual(Object.keys(annotations).sort(),[...ids].sort())
 const data={}
 let edits=0
+const revisionTotals=[1,2,3,4].map(v=>({v,en:0,ja:0,any:new Set(),blocks:0}))
 for(const l of ['zh','en','ja'])for(let v=1;v<=4;v++){
  const file=l+v+'.json',src=json(old+file),dst=json(out+file)
  data['texts/'+file]=dst
  if(l==='zh')equalFiles(old+file,out+file)
  assert.deepEqual(Object.keys(dst).sort(),rows.filter(a=>a.vol===v).map(a=>a.id).sort())
  for(const [id,body] of Object.entries(src)){
+  const audit=revisionTotals[v-1]
+  if(l==='zh')audit.blocks+=body.length
   if(l!=='zh')for(const [i,[check,en,ja]] of Object.entries(revisions[id]||{})){
    point([id,+i]);assert(tables.cn[id][i][1].includes(check),id+' '+i)
+   if(body[i]!==dst[id][i]){audit[l]++;audit.any.add(id+'#'+i)}
    body[i]=l==='en'?en:ja
    if(l==='en')edits++
   }
@@ -75,9 +68,19 @@ for(const l of ['zh','en','ja'])for(let v=1;v<=4;v++){
  }
 }
 assert.equal(edits,Object.values(revisions).reduce((n,ns)=>n+Object.keys(ns).length,0))
+// Count changes against the distributed translations. A block revised in
+// both languages contributes once to the last column of the editorial note.
+const changed=revisionTotals.map(({v,en,ja,any,blocks})=>
+ [rows.filter(r=>r.vol===v).length,blocks,en,ja,any.size])
+const totals=changed[0].map((_,i)=>changed.reduce((n,row)=>n+row[i],0))
+const printed=read('review/translation.md').split(/\r?\n/)
+ .filter(line=>/^\| (一|二|三|四|全书) \|/.test(line))
+ .map(line=>line.split('|').slice(2,-1).map(n=>Number(n.trim().replaceAll(',',''))))
+assert.deepEqual(printed,[...changed,totals],'revision table in review/translation.md')
+assert.equal(totals.at(-1),edits,'revision entries with no change')
 // A note can itself point to a numbered note in another volume. Check the printed
 // number and title against the source, not just that the destination exists.
-const {references,previewLines,outlineStarts,entryText}=mod.exports
+const {references,previewLines,outlineStarts,entryText}=api
 let entries=0
 for(const id of ids){
  const list=outlineStarts(id)
@@ -96,7 +99,7 @@ assert.deepEqual( outlineStarts('v4-59').slice(0,12),Array.from({length:12},(_,i
 assert.deepEqual( outlineStarts('v2-02').slice(3,13),[3,9,19,25,31,35,37,45,47,48])
 assert.deepEqual( outlineStarts('v4-13').slice(0,8),[0,2,4,6,8,10,12,17])
 assert( outlineStarts('v3-18').includes(78))
-const {articles,january,pactLines,pactTitle}=mod.exports
+const {articles,january,pactLines,pactTitle}=api
 assert.equal(articles.length,8)
 assert.deepEqual(articles.flatMap((_,i)=>pactLines(i)),Array.from({length:46},(_,i)=>11+i))
 for(const [i,[start,label]] of articles.entries()){
@@ -143,7 +146,7 @@ for(const id of ids)for(const [n,[,source]] of tables.cn[id].entries()){
      focused++
      for(const l of ['zh','en','ja']){
        const source=l==='zh'?text:tables[l][dest][at]
-       const {needle,parts,preview}=mod.exports.citedExcerpt(source,l,target.focus)
+       const {needle,parts,preview}=api.citedExcerpt(source,l,target.focus)
        assert.equal(parts.join(''),source)
        assert(needle&&preview.includes(needle),dest+' '+at+' '+l+' missing phrase in preview')
      }
@@ -216,19 +219,23 @@ for(const [id,{title,at,kind}] of Object.entries(sketches)){
 assert.equal(Object.keys(sketches).length,6)
 // The remaining seven excerpts were read against the supplied translations
 // and retained. A new pairing must be reviewed before it can enter this list.
-const kept=new Set(['v1-17:6','v1-17:7','v2-05:24','v2-09:4','v2-09:62','v2-25:2','v2-25:3'])
+const kept=new Set(['v1-17:6','v1-17:7','v2-05:24','v2-09:4','v2-09:62','v2-25:1','v2-25:2','v2-25:3'])
 assert.equal(openingLines.size,299)
 for(const key of openingLines){
  const [id,n]=key.split(':')
  assert(revisions[id]?.[n]||kept.has(key),'Review both translations for the new excerpt at '+key)
 }
-for(const [id,study] of Object.entries(mod.exports.studies)){
- for(const [n] of study.sources)assert(revisions[id]?.[n],'Review the new study source at '+id+':'+n)
+const unreviewedLinks=new Set()
+for(const [id,study] of Object.entries(api.studies)){
+ for(const [w,n] of [...study.related?[study.related]:[],...study.setup?.externals||[]])
+   if(!revisions[w]?.[n]&&!kept.has(w+':'+n))unreviewedLinks.add(w+':'+n)
+ for(const [n] of study.sources)assert(revisions[id]?.[n]||kept.has(id+':'+n),'Review the new study source at '+id+':'+n)
 }
 console.log('Translation coverage:',openingLines.size,'distinct opening passages, all study sources')
 console.log('Openings',ids.length,'passage pairs ·',cross,'across works ·',Object.keys(rules).length,'interactive diagrams on',Object.keys(sketches).length,'works')
-const {studyChecks,planData}=await import('./studies.mjs')
-studyChecks(mod.exports)
+assert(!unreviewedLinks.size,'Review cross-article sources '+[...unreviewedLinks].join(', '))
+const {studyChecks}=await import('./studies.mjs')
+studyChecks(api)
 
 const sources=new Set()
 function source(key,list){
@@ -285,7 +292,8 @@ for(const [i,c] of chapters.entries()){
  assert.equal(c.until,chapters[i+1]?.first??trail.length);three(c.name,'journey chapter')
 }
 const plates=readdirSync(web+'plates').filter(x=>x.endsWith('.webp'))
-unique(plates,23,'illustrations')
+unique(plates,25,'illustrations')
+for(const format of ['before','before-pocket'])assert(plates.includes(format+'.webp'))
 let steps=0
 for(const [j,v] of trail.entries()){
  assert(plates.includes(v.art+'.webp'),v.id+' scene image')
@@ -331,11 +339,12 @@ console.log('Offline and web text, script, styles,',plates.length,'plates and fo
 execFileSync('python',['-X','utf8','folio/zipweb.py','--check'],{stdio:'inherit'})
 if(process.argv.includes('--render')){
  const {renderChecks}=await import('./woodcut_render.mjs')
- renderChecks(mod.exports)
+ renderChecks(api)
 }
 const {makeHistory}=await import('../folio/make-history.mjs')
-makeHistory(mod.exports,planData,process.argv.includes('--index'))
+makeHistory(api,process.argv.includes('--index'))
+makeHistory(api,false,true)
 if(process.argv.includes('--index')){
  const {makeIndex}=await import('../folio/make-index.mjs')
- makeIndex({rows,chapters,trail,eras,annotations,sketches,studies:mod.exports.studies,sourceBook,further,extraReading,tables,towns,includedNote})
+ makeIndex({rows,chapters,trail,eras,annotations,sketches,studies:api.studies,sourceBook,further,extraReading,tables,towns,includedNote})
 }

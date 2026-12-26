@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="{{zh-Hans|en|ja}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>一篇一事 · 落笔之前的历史互动</title>
+<title>{{一篇一事 · 落笔之前|A guide to Before the Ink|一篇一景・筆を執る前に}}</title>
 <style>
 :root{--paper:#f5efdf;--ink:#23291f;--soft:#625e4c;--red:#99361e;--line:#b8ae93;--s:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--n:system-ui,"Microsoft YaHei",sans-serif;--blue:#2a5153}
 *{box-sizing:border-box}
@@ -37,8 +37,7 @@ h1{font:900 clamp(55px,7.4vw,93px)/1.13 var(--s);letter-spacing:.015em;margin:10
 [data-state=study]{--tone:var(--red)}
 [data-state=scene]{--tone:var(--blue)}
 [data-state=sketch]{--tone:#82602b}
-[data-state=plan]{--tone:#d1c6aa}
-.spine i{width:calc((100% - 69px) / 70);background:var(--tone);display:block}
+.spine i{width:calc((100% + 1px) / 70 - 1px);background:var(--tone);display:block}
 .atlas .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 7px;margin:9px 0}
 .legend button{display:flex;align-items:center;gap:8px;padding:5px 7px;font-size:15px;line-height:1.4;min-height:42px}
 .legend i{background:var(--tone);height:13px;width:13px}
@@ -124,52 +123,72 @@ footer{padding-block:24px 50px;border-top:4px double;display:flex;gap:20px;flex-
  .visit small{font-size:13px}
 }
 @media print{.filters,#return,.idiom,#clear{display:none}article{break-inside:avoid}.hero{grid-template-columns:1fr}body{background:white}}
+body{overflow-wrap:anywhere}
+.brand{text-decoration:none}
+.ribbon{flex-wrap:wrap}
+.ribbon nav{display:flex;align-items:center;gap:10px}
+.ribbon .lang{font:500 15px/1.5 var(--n);min-width:41px;justify-content:center;text-decoration:none}
+.ribbon .lang[aria-current]{color:var(--red);box-shadow:inset 0 -2px currentColor}
+h1:lang(en){font-size:clamp(44px,6vw,72px);letter-spacing:-.04em;text-wrap:balance}
+:lang(en) .kicker{letter-spacing:.05em}
+.atlas .legend{display:flex;flex-wrap:wrap;gap:1px 8px;justify-content:start}
+.atlas button,.sources a,.samples a,.idiom,.visit .enter{min-height:44px;min-width:44px}
+.atlas button.volume{grid-template-columns:4em minmax(0,1fr) 2em;border-bottom:1px dotted var(--line)}
+.atlas .legend button{font-size:14px}
+.atlas .legend i{flex-shrink:0}
+.sources a,.visit .enter{display:inline-flex;align-items:center}
+.sources,.samples div+div{gap:2px 17px}
+.filters label{min-width:0}
+.filters select{text-overflow:ellipsis}
+.samples{grid-template-columns:minmax(120px,1fr) minmax(0,4.5fr)}
+.samples div+div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.samples div a{padding:6px 0;display:flex;align-items:center}
+.samples h2{font-size:20px}
+@media(max-width:850px){.samples{grid-template-columns:1fr}.samples div:first-child{flex-wrap:wrap;gap:3px 10px}.piece p{font-size:17px}}
+@media(max-width:600px){.samples div+div{grid-template-columns:1fr}.filters:lang(en) label:not(:first-child),.filters:lang(ja) label:last-child{grid-column:1/-1}.brand{max-width:100%}.ribbon{gap:6px 15px}.atlas>div:first-child{flex-wrap:wrap;gap:2px 15px}}
 </style>
 </head>
 <body>
 <header>
- <div class="ribbon"><span class="brand"><i>读本</i>落笔之前 · 木刻版</span><a href="../../落笔之前·木刻版.html">打开阅读器 ↗</a></div>
+ <div class="ribbon">
+  <a class="brand" href="../../落笔之前·木刻版.html?lang={{zh|en|ja}}#cover"><i>墨</i>{{落笔之前|Before the Ink|筆を執る前に}} ↗</a>
+  <nav aria-label="中文 / English / 日本語"><!--@locale--></nav>
+ </div>
  <div class="hero">
   <div>
-    <div class="kicker">四卷 一百五十九篇　/　<span style="white-space:nowrap">1925 — 1949</span></div>
-    <h1>一篇一事</h1>
-    <p>《湖南农民运动考察报告》一篇，就占了原有行程 <b>66 步中的 31 步</b>。走出湖南，读一份布告，可以翻一本旧债册。读一封电报，可以亲手放回编者删去的第四点。</p>
+    <div class="kicker">{{四卷　一百五十九篇|Four volumes · 159 works|全四巻・一五九篇}}　/　<span style="white-space:nowrap">1925 — 1949</span></div>
+    <h1>{{一篇一事|Before you read|一篇一景}}</h1>
+    <p>{{乡下分田，先要问一家几口。到城里领薪，先看一石米卖多少钱。报馆接到两封来电，还要查清哪一封先到。沿着其中一件事走进去，看看这一篇写在什么关头。|Should land be divided by household or by head? How much rice will a teacher’s pay buy now? Two dispatches lie on the editor’s desk. Which came first? Follow one of these questions into the text.|田を分けるなら戸数でか、人数でか。給料を手にした教師は米をいくら買えるか。新聞社に届いた二通の電報はどちらが先か。一つの出来事から、文章が書かれた時代をたどる。}}</p>
   </div>
-  <section class="atlas" aria-label="各卷覆盖情况">
-    <div><strong>32 篇有直接互动</strong><small>每条竖线是一篇，依卷内次序排列</small></div>
+  <section class="atlas" aria-label="{{四卷分布|By volume|巻ごとの内訳}}">
+    <div><strong>{{全书分布|All four volumes|全巻の内訳}}</strong><small>{{每条竖线代表一篇|One stroke per work|線一本が一篇}}</small></div>
     <!--@measures-->
     <div class="legend"><!--@summary--></div>
-    <small>选卷或点图例，下面只列相应篇目。再点一次取消。</small>
+    <small>{{按卷或图例筛选，再点一次取消。|Choose a volume or a key below the bars. Select again to clear.|巻か凡例で絞り込み、もう一度押すと解除。}}</small>
   </section>
  </div>
- <details><summary>怎样计数，怎样继续做下去</summary>
-  <p>原有 21 场，按每步初次打开时所引原文计，直接涉及 16 篇。另有 6 篇带图解，合用四种玩法。新增的 10 篇分布在四卷，三项互不重复，共 32 篇。尚有 127 篇待制作。</p>
-  <p>159 篇都有时代背景、两段对读和通往现场的路，其中 31 篇跨篇对读。共用的时局图、相关现场和对读卡不计入直接互动。一场会引到几篇文章，同一篇也能从几场进去。</p>
-  <p>下面每篇各提一件事。标有“试做”的十篇已经可以操作。标有“构想”的内容是拟议中的做法，原有的现场和图解仍按原名另列。篇前对读供选材，不能代替史料核查。</p>
-  <ol>
-   <li>先把读者放进难处里。让一户人家少一头牛，让一个选民找不到投票的地方。看一看同一件事落到另一个人头上有什么不同。</li>
-   <li>可以合用账簿、年历、地图、会场、校样和录音等工具。账目用实数或标明的设数。图上没有根据的地界留白，拟写的人声须标明演绎。</li>
-   <li>把结果带回文章。靠哪一句得到这个判断，哪些还得翻编注，哪一项单凭本文不能断定，都给读者留条查证的路。</li>
-  </ol>
+ <details><summary>{{怎样对着原文查证|Checking the evidence|本文で確かめるには}}</summary>
+  <p>{{一百三十七篇可在篇首展开互动。六篇的图解随文排入。另十六篇直通走读中的一幕，点“读原段”回到书里。一篇有几处入口，图上也只计一次。|137 activities open at the head of a work and six diagrams appear in the text. Sixteen other works take you to a scene with a link back to the relevant passage. A work counts once, however many ways lead to it.|一三七篇は冒頭で体験を開き、六篇は本文中の図解へ、残る十六篇は直接その場面へ進む。場面から本文の該当箇所に戻れる。入口がいくつあっても一篇と数えた。}}</p>
+  <p>{{“设例”所用的户口、人手和账目只供推演。图上只标出有材料可查的地方。对读栏连到正文或编注，段号从一算起，计入标题。|People and quantities in illustrative cases are hypothetical. Map symbols apply to the places marked. Passage links include both the text and editorial notes. Paragraph numbers start at one and include headings.|「仮の例」の人数や勘定は想定したもの。地図の印は表示した場所を指す。対照欄から本文と編注を引ける。段落番号は見出しを含み一から始まる。}}</p>
  </details>
- <section class="samples"><div><h2>先试十篇</h2><small>在原文内展开</small></div><div><!--@top--></div></section>
+ <section class="samples"><div><h2>{{从这里读起|Start here|ここから読む}}</h2><small>{{九种题材，各选一篇|One entry per theme|九つのテーマから一篇ずつ}}</small></div><div><!--@top--></div></section>
 </header>
 <main>
- <section id="lookup" tabindex="-1" aria-label="查找篇目">
-  <div class="lookup-top"><h2>逐篇翻看</h2><button id="clear" type="button">清除筛选</button></div>
+ <section id="lookup" tabindex="-1" aria-label="{{查找篇目|Find a work|作品検索}}">
+  <div class="lookup-top"><h2>{{逐篇翻看|Browse the collection|作品を探す}}</h2><button id="clear" type="button">{{清除筛选|Clear filters|絞り込みを解除}}</button></div>
   <div class="filters">
-   <label>篇名、地点或做法<input id="q" type="search" placeholder="试试「铁路」「学校」或「工厂」"></label>
-   <label>分卷<select id="vol"><option value="">全四卷</option><option value="1">第一卷</option><option value="2">第二卷</option><option value="3">第三卷</option><option value="4">第四卷</option></select></label>
-   <label>现有内容<select id="state"><option value="">全部进度</option><option value="ready">可操作 · 32</option><option value="study">新试做 · 10</option><option value="sketch">篇内图解 · 6</option><option value="scene">原有现场 · 16</option><option value="plan">待制作 · 127</option></select></label>
-   <label>互动构想<select id="type"><option value="">全部做法</option><!--@modes--></select></label>
+   <label>{{篇名、地点或人名|Title, place or person|題名・地名・人名}}<input id="q" type="search" placeholder="{{铁路、学校、工厂…|Railway, school, mill…|鉄道、学校、工場…}}"></label>
+   <label>{{分卷|Volume|巻}}<select id="vol"><option value="">{{全四卷|All volumes|全巻}}</option><!--@volumes--></select></label>
+   <label>{{形式|Format|形式}}<select id="state"><option value="">{{全部形式|All formats|すべて}}</option><!--@menu--></select></label>
+   <label>{{题材|Theme|テーマ}}<select id="type"><option value="">{{全部题材|All themes|全テーマ}}</option><!--@modes--></select></label>
   </div>
-  <div class="count"><span role="status" aria-live="polite" id="count">159 / 159 篇</span><span>篇名通向原文。构想供审阅，带箭头的链接可以打开。</span></div>
+  <div class="count"><span role="status" aria-live="polite" id="count">159 / 159</span><span>{{点篇名读原文，点箭头进互动。|A title opens the text. The arrow opens the activity.|題名で本文、矢印で体験を開く。}}</span></div>
  </section>
  <div id="works"><!--@cards--></div>
- <p id="empty" hidden>没有相符的篇目。可换个词，或清除筛选。</p>
+ <p id="empty" hidden>{{没有相符的篇目。可换个词，或清除筛选。|No matches. Try a different term or clear the filters.|該当する作品はありません。語を変えるか、絞り込みを解除してください。}}</p>
 </main>
-<footer><span>段号从 1 起算，计入标题和编注。英、日文为工作译稿。构想中的场面与人物须另行核实。</span><a href="#lookup">回到筛选 ↑</a><a href="../mobile/index.html">手机试读记录</a></footer>
-<a id="return" hidden href="#lookup">↑ 筛选</a>
+<footer><span>{{英、日文均为参考译稿。|The English and Japanese texts are working translations.|英語版と日本語版は参考訳です。}}</span><a href="#lookup">{{回到筛选|Back to filters|絞り込みへ}} ↑</a><a href="../../落笔之前·木刻版.html?lang={{zh|en|ja}}#cover">{{回封面|Book cover|表紙へ}}</a></footer>
+<a id="return" hidden href="#lookup">↑ {{筛选|Filters|絞り込み}}</a>
 <script>
 const el=id=>document.getElementById(id)
 const rows=Array.from(document.querySelectorAll('article'),node=>({node,text:(node.innerText+' '+node.dataset.names+' '+node.id).toLowerCase()}))
@@ -183,14 +202,14 @@ for(const id of selectors){
 }
 function apply(remember){
  const q=el('q').value.trim().toLowerCase(),v=el('vol').value,s=el('state').value,t=el('type').value
- let n=0,done=0
+ let n=0
  for(const {node,text} of rows){
    const cur=node.dataset
-   node.hidden=!!((v&&cur.vol!==v)||(t&&cur.type!==t)||(s==='ready'?cur.state==='plan':s&&cur.state!==s)||(q&&!text.includes(q)))
-   if(!node.hidden){n++;if(cur.state!=='plan')done++}
+   node.hidden=!!((v&&cur.vol!==v)||(t&&cur.type!==t)||(s&&cur.state!==s)||(q&&!text.includes(q)))
+   if(!node.hidden)n++
  }
  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.vol?b.dataset.vol===v:b.dataset.state===s))
- el('count').textContent=n+' / 159 篇　其中 '+done+' 篇可操作'
+ el('count').textContent=n+' / 159'
  el('empty').hidden=!!n
  if(remember){
    const url=new URL(location.href)
@@ -199,6 +218,12 @@ function apply(remember){
    try{history.replaceState(null,'',url)}catch{}
  }
 }
+for(const a of document.querySelectorAll('.lang'))a.addEventListener('click',()=>{
+ const link=new URL(a.href)
+ for(const k of selectors)if(el(k).value)link.searchParams.set(k,el(k).value)
+ link.hash=location.hash
+ a.href=link.href
+})
 for(const b of buttons)b.addEventListener('click',()=>{
  const id=b.dataset.vol?'vol':'state'
  el(id).value=el(id).value===b.dataset[id]?'':b.dataset[id]

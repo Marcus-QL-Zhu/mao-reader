@@ -160,6 +160,20 @@
 .library .only-activities i{font:700 14px/1 var(--sans);width:18px;height:18px;display:grid;place-items:center;border:1px solid currentColor;border-radius:2px;flex-shrink:0}
 .library .only-activities[aria-pressed=true]{color:var(--blood)}
 .work-list em{display:block;font:600 13px/1.5 var(--sans);color:var(--blood);margin-top:5px}
+.shelf-modes{display:flex;align-items:center;gap:6px 13px;flex-wrap:wrap;justify-content:space-between;padding-block:6px;border-bottom:1px solid var(--rule)}
+.shelf-modes .subject-select{position:relative;display:flex;align-items:center;min-width:0;flex:1 1 9.3em;max-width:100%}
+.shelf-modes select{width:100%;color:var(--ink);border:1px solid var(--rule);border-radius:0;font:inherit;font-size:16px;min-height:44px;background:transparent;padding:5px 28px 5px 9px;appearance:none;cursor:pointer;text-overflow:ellipsis}
+.shelf-modes .subject-select svg{position:absolute;right:5px;width:18px;pointer-events:none}
+.shelf-modes .only-activities{flex:none}
+.shelf-modes:lang(en) .subject-select{flex-basis:209px}
+.library .result-count button{flex:none;display:flex;align-items:center;gap:4px;min-height:44px}
+.library .result-count{padding:4px 0}
+.library .result-total{white-space:nowrap}
+.shelf-empty,.subject-invitation{padding:11px 0;border-bottom:1px solid var(--rule);line-height:1.7}
+.subject-invitation p{margin:0 0 2px;font-size:16px}
+.subject-invitation button{display:flex;gap:7px;align-items:center;text-align:left;min-height:44px;font-size:15px;color:var(--blood);font-weight:670}
+.subject-invitation button svg{flex:none;width:16px}
+#folio[data-writing] :is(.shelf-modes,.subject-invitation){display:none}
 #folio[data-writing] .only-activities{display:none}
 
 .work-list button:has(+.try-here){border-bottom:0;padding-bottom:0}

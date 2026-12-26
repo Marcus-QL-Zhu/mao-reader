@@ -1,0 +1,12 @@
+.period .meeting-ledger,.period .anniversary{background:#ecdfbe}
+.minutes-flow>div{display:flex;gap:10px;align-items:baseline;border-top:1px dashed var(--faded);padding:7px 0}
+.minutes-flow>div>b{width:29%}
+.minutes-flow>div>span{flex:1;min-height:1.8em}
+.minutes-flow strong{display:block;color:var(--claret)}
+.roll-tally,.thirty-years{display:grid;gap:4px;grid-template-columns:repeat(8,1fr);margin:9px 0 16px}
+.roll-tally i{background:#fff7e2;border:1px solid #877557;height:18px}
+.roll-tally [data-ink=true]{background:#8f2917}
+.thirty-years{align-items:end;gap:2px;grid-template-columns:repeat(31,1fr);height:46px;background:#fff4d8}
+.thirty-years i{background:#7a6c54;height:50%}
+.thirty-years i:nth-child(5n+1){height:68%}
+.thirty-years [data-here=true]{height:100%!important;background:var(--claret)}

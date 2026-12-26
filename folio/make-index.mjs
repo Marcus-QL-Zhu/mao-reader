@@ -15,7 +15,7 @@ export function makeIndex({rows,chapters,trail,eras,annotations,sketches,studies
  }
  const result=[
   '# 落笔之前 · 木刻版读图索引','',
-  '[打开全书](../落笔之前·木刻版.html)　·　[看实机画面](实机预览.html)　·　[读法和版本](README.md)　·　[一篇一事](../review/history/index.html)','',
+  '[打开全书](../落笔之前·木刻版.html#cover)　·　[看实机画面](实机预览.html)　·　[读法和版本](README.md)　·　按题材选篇　[中文](../review/history/index.html)　[English](../review/history/en.html)　[日本語](../review/history/ja.html)','',
   '先列互动行程，再列地图和全书。段号从一算起，计入小标题和编注。行程列的是每一步的初始对照段。换人物、换账目后，右下的“读原段”可能随之改变。','',
   '地图按所标日期查找。地点与机构的顺序和阅读器一致。色块表示大致影响范围。地理位置参照现代海岸、河流，遇到并存的势力要看各条说明。空白处省绘。','',
   '外部史料需联网。索引中的链接来自底本和编辑选材，网址可用性可能变化。英日文是工作译稿。','',
@@ -43,16 +43,21 @@ export function makeIndex({rows,chapters,trail,eras,annotations,sketches,studies
   }
   result.push('')
  }
- result.push('## 一百五十九篇','','篇题通向篇首。两栏段号通向对读的两段。后栏列出关联场景。相近的主题有时会出现在不同年份，须以篇题下的写作日期为准。','')
+ result.push('## 一百五十九篇','','篇题通向篇首。两栏段号通向对读的两段。后栏列出关联场景、篇中互动的原文依据和补充史料。相近的主题有时会出现在不同年份，须以篇题下的写作日期为准。','')
  for(let vol=1;vol<=4;vol++){
-  result.push('### 第'+'一二三四'[vol-1]+'卷','','| 篇名和底本 | 第一处 | 第二处 | 行程 |','| --- | --- | --- | --- |')
+  result.push('### 第'+'一二三四'[vol-1]+'卷','','| 篇名和底本 | 第一处 | 第二处 | 行程与互动 |','| --- | --- | --- | --- |')
   for(const a of rows.filter(r=>r.vol===vol)){
    const id=a.id,r=annotations[id],s=studies[id]||sketches[id],[scene,cue]=r.scene.split('.')
    const b=trail.find(v=>v.id===scene)
    const word=(name,at)=>md(name.split('|')[0])+'　'+passage(at,at[0]===id)
    const sketch=s?'　'+link(s.title.split('|')[0],base.slice(0,-1)+'?study='+id+'#read/'+id+'/0'):''
+   const study=studies[id]
+   const related=study?[...study.sources.map(([i])=>[id,i]),...study.related?[study.related]:[],...study.setup?.externals||[]]:[]
+   const supplemental=(study?.setup?.references||[]).map(([caption,url])=>link(caption.split('|')[0],url))
+   const proof=[...related.map(([other,n])=>passage([other,n],other===id)),...supplemental]
+   const touch=sketch+(proof.length?'　'+proof.join('、'):'')
    const external=a.urls.map((url,i)=>link('底本'+(a.urls.length>1?i+1:''),url)).join(' ')
-   result.push('| '+link(a.titles[0],base+'read/'+id+'/0')+'　'+external+' | '+word(r.a,[id,r.from])+' | '+word(r.b,r.other)+' | '+go(b,+cue)+sketch+' |')
+   result.push('| '+link(a.titles[0],base+'read/'+id+'/0')+'　'+external+' | '+word(r.a,[id,r.from])+' | '+word(r.b,r.other)+' | '+go(b,+cue)+touch+' |')
   }
   result.push('')
  }

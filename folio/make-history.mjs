@@ -1,69 +1,85 @@
-// Standalone editorial register. Recompute coverage from the reader's actual links on each audit.
-import {readFileSync,writeFileSync} from 'node:fs'
+// Companion indexes read directly from the book. Original prototypes remain
+// in plans.json for comparison with the chapters that grew out of them.
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const dir='review/history/'
+const languages=['zh','en','ja'],file=['index.html','en.html','ja.html']
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const cn=s=>Array.isArray(s)?s[0]:s.split('|')[0]
-const workPath=(id,n=0)=>'read/'+id+'/'+n
-const href=(hash,lang='zh',study='')=>'../../落笔之前·木刻版.html?lang='+lang+(study?'&amp;study='+study:'')+'#'+hash
-const anchor=(name,hash,style='',lang='zh',study='')=>'<a class="'+style+'" href="'+href(hash,lang,study)+'">'+esc(name)+'</a>'
-const methods={
- '账':'算一笔账','时':'排年月','图':'对照地图','席':'换座位','文':'读两份文书',
- '证':'查证据','路':'通路与运输','声':'听各方说','制':'照章办事','景':'走进现场'
-}
-export function makeHistory(api,plans,update){
- const {tables,trail,annotations,sketches,studies}=api
- const books=tables.meta
- const labels={study:'新试做',sketch:'篇内图解',scene:'原有现场',plan:'待制作'}
- const byId=Object.fromEntries(books.map(a=>[a.id,a]))
- const figures=trail.flatMap(v=>v.cues.map((cue,i)=>({id:cue.at[0],v,i})))
- const entries=books.map(a=>{
-   const {id}=a, scenes=figures.filter(d=>d.id===id), activity=studies[id]||sketches[id]
-   const state=studies[id]?'study':sketches[id]?'sketch':scenes.length?'scene':'plan'
-   const [type,title,action,effect]=plans[id],pair=annotations[id]
-   if(studies[id])assert.equal(title,cn(activity.title),id+' mismatch between reader and draft')
-   let launch='',live='先读原文',chips=''
-   if(activity){
-     launch=workPath(id)
-     live=(state==='study'?'试一试':'看图解')+'　'+cn(activity.title)
-     chips=studies[id]?(studies[id].model?'设例':'据本文'):''
-   }else if(scenes.length){
-     const [v,k]=pair.scene.split('.')
-     launch='walk/'+v+'/'+k
-     live='进现场　'+cn(trail.find(x=>x.id===v).name)
-     chips=scenes.length+' 步对读'
+const path=(id,n=0)=>'read/'+id+'/'+n
+const href=(hash,lang,study='')=>'../../落笔之前·木刻版.html?lang='+lang+(study?'&amp;study='+study:'')+'#'+hash
+const label={study:'篇首互动|Activities|冒頭の体験',sketch:'篇内图解|Diagrams|本文の図解',scene:'走读现场|Scenes|場面'}
+const volume=['第一卷|Vol. I|第一巻','第二卷|Vol. II|第二巻','第三卷|Vol. III|第三巻','第四卷|Vol. IV|第四巻']
+export function makeHistory(api,update,web=false){
+ const output=web?'folio/web/guide/':dir
+ if(update&&web)mkdirSync(output,{recursive:true})
+ const {tables,trail,annotations,sketches,studies,themes,topicOf}=api
+ const books=tables.meta,byId=new Map(books.map(a=>[a.id,a]))
+ const template=readFileSync(dir+'template.html','utf8')
+ for(const [k,lang] of languages.entries()){
+   const t=term=>{
+     const value=(Array.isArray(term)?term:term.split('|'))[k]
+     assert(value?.trim(),'Missing '+lang+' index translation for '+term)
+     return value
    }
-   const first=launch||workPath(id)
-   const go=(label,lang,primary=false)=>anchor(label+(primary?' ↗':''),first,primary?'enter':'idiom',lang,activity?id:'')
-   const spot=([bid,n],text)=>
-     anchor((bid===id?'':'《'+cn(byId[bid].titles)+'》 ')+cn(text)+' §'+(n+1),workPath(bid,n),'source')
-   const refs=studies[id]?studies[id].sources.map(([n,t])=>spot([id,n],t)):[spot([id,pair.from],pair.a),spot(pair.other,pair.b)]
-   const no=String(a.order).padStart(2,'0')
-   const view=`<article id="${id}" data-vol="${a.vol}" data-type="${type}" data-state="${state}" data-names="${esc([...a.titles,activity?.title??''].join(' '))}">
-  <div class="place"><span>${'ⅠⅡⅢⅣ'[a.vol-1]} · ${no}</span><time>${esc(a.date)}</time><span class="badge">${labels[state]}</span></div>
-  <div class="piece"><h3>${anchor(cn(a.titles),workPath(id),'open')}</h3>
-  <div class="leaf"><strong>${state==='study'?'试做':'构想'}　${esc(title)}</strong><span>${methods[type]}</span></div>
-  <p>${esc(action)}</p><p class="note">${esc(effect)}</p>
-  <div class="sources"><span>${state==='study'?'互动出处':'篇前对读'}</span>${refs.join(' ')}</div></div>
-  <div class="visit">${go(live,'zh',true)}
-  <div>${go('EN','en')} ${go('日本語','ja')}</div><small>${chips}</small></div>
- </article>`
-   return {view,state,type,vol:a.vol,id,title}
- })
- const count=(where)=>entries.filter(where).length
- const keyN=k=>count(e=>e.state===k)
- const summary=Object.keys(labels).map(k=>'<button data-state="'+k+'" aria-pressed="false"><i></i>'+labels[k]+' <b>'+keyN(k)+'</b></button>').join('')
- const measures=[1,2,3,4].map(vol=>{
-   const part=entries.filter(e=>e.vol===vol)
-   return '<button class="volume" data-vol="'+vol+'" aria-pressed="false"><span>第'+'一二三四'[vol-1]+'卷</span><span class="spine" aria-hidden="true">'+part.map(e=>'<i data-state="'+e.state+'"></i>').join('')+'</span><b>'+part.filter(e=>e.state!=='plan').length+' / '+part.length+'</b></button>'
- }).join('')
- const modes=Object.keys(methods).map(k=>'<option value="'+k+'">'+methods[k]+' · '+count(e=>e.type===k)+'</option>').join('')
- const top=entries.filter(e=>e.state==='study').map(e=>anchor(e.title,workPath(e.id),'','zh',e.id)).join('')
- const all={summary,measures,modes,top,cards:entries.map(e=>e.view).join('\n')}
- const result=readFileSync(dir+'template.html','utf8').replace(/<!--@(\w+)-->/g,(_,k)=>all[k])
- assert(!result.includes('undefined'))
- const dest=dir+'index.html'
- if(update)writeFileSync(dest,result,'utf8')
- else assert.equal(readFileSync(dest,'utf8')===result,true,'Historical index out of date. Run npm run check:woodcut -- --index')
- console.log('Historical register',entries.length,'works ·',entries.length-keyN('plan'),'direct ·',keyN('plan'),'proposed')
+   const anchor=(name,hash,style='',activity='',lc=lang)=>'<a class="'+style+'" href="'+href(hash,lc,activity)+'">'+esc(name)+'</a>'
+   const entries=books.map(a=>{
+     const {id}=a,activity=studies[id]||sketches[id],pair=annotations[id]
+     const state=studies[id]?'study':sketches[id]?'sketch':'scene'
+     const [v,s]=pair.scene.split('.'),scene=trail.find(x=>x.id===v)
+     const cue=scene.cues[+s]
+     if(!activity)assert.equal(cue.at[0],id,id+' missing scene')
+     const title=activity?t(activity.title):t(scene.name)+' · '+t(cue.name)
+     const subject=themes.find(group=>group.id===topicOf[id])
+     const action=studies[id]?studies[id].prompt:pair.lead
+     const first=activity?path(id):'walk/'+v+'/'+s
+     const go=(name,l,primary=false)=>anchor(name+(primary?' ↗':''),first,primary?'enter':'idiom',activity?id:'',l)
+     const spot=(bid,n,text)=>anchor((bid===id?'':t(byId.get(bid).titles)+' · ')+t(text)+' §'+(n+1),path(bid,n),'source')
+     const spec=studies[id]
+     const refs=spec?spec.sources.map(([n,q])=>spot(id,n,q)):[spot(id,pair.from,pair.a),spot(...pair.other,pair.b)]
+     if(spec?.related)refs.push(spot(...spec.related))
+     for(const link of spec?.setup?.externals||[])refs.push(spot(...link))
+     const notes=spec?.model?t('设例|Illustrative case|仮の例'):spec?t('据文对读|Based on the text|本文に沿って'):''
+     const alt=['中文','English','日本語'].map((l,i)=>i===k?'':go(l,languages[i])).join(' ')
+     const method=t(state==='study'?'进入互动|Open activity|体験を開く':state==='sketch'?'看图解|Open diagram|図解を見る':'进现场|Enter scene|場面を開く')
+     const names=[...a.titles,activity?.title??[...scene.name,...cue.name].join(' '),action,subject.title].join(' ')
+     const place='<span>'+'ⅠⅡⅢⅣ'[a.vol-1]+' · '+String(a.order).padStart(2,'0')+'</span><time>'+esc(a.date)+'</time><span class="badge">'+t(label[state])+'</span>'
+     const view='<article id="'+id+'" data-vol="'+a.vol+'" data-type="'+subject.id+'" data-state="'+state+'" data-names="'+esc(names)+'">'+
+      '<div class="place">'+place+'</div><div class="piece"><h3>'+anchor(t(a.titles),path(id),'open')+'</h3>'+
+      '<div class="leaf"><strong>'+esc(title)+'</strong><span>'+esc(t(subject.title))+'</span></div>'+
+      '<p>'+esc(t(action))+'</p><div class="sources"><span>'+t('对读|Passages|対照')+'</span>'+refs.join(' ')+'</div></div>'+
+      '<div class="visit">'+go(method,lang,true)+'<div>'+alt+'</div><small>'+notes+'</small></div></article>'
+     return {id,view,state,vol:a.vol,go,title}
+   })
+   const count=s=>entries.filter(e=>e.state===s).length
+   const states=Object.keys(label)
+   assert.deepEqual(states.map(count),[137,6,16])
+   const summary=states.map(s=>'<button data-state="'+s+'" aria-pressed="false"><i></i>'+t(label[s])+' <b>'+count(s)+'</b></button>').join('')
+   const measures=volume.map((name,i)=>{
+     const rows=entries.filter(e=>e.vol===i+1)
+     return '<button class="volume" data-vol="'+(i+1)+'" aria-pressed="false"><span>'+t(name)+'</span><span class="spine" aria-hidden="true">'+rows.map(e=>'<i data-state="'+e.state+'"></i>').join('')+'</span><b>'+rows.length+'</b></button>'
+   }).join('')
+   const options=(pairs)=>pairs.map(([id,name])=>'<option value="'+id+'">'+esc(name)+'</option>').join('')
+   const modes=options(themes.map(g=>[g.id,t(g.title)+' · '+g.works.length]))
+   const menu=options(states.map(s=>[s,t(label[s])+' · '+count(s)]))
+   const volumes=options(volume.map((v,i)=>[i+1,t(v)]))
+   const top=themes.map(g=>{
+     if(g.opening){
+       const open=trail.find(v=>v.id===g.opening)
+       assert.equal(open?.cues[0].at[0],g.start,g.id+' starting scene')
+       return anchor(t(g.title)+' · '+t(open.name),'walk/'+open.id+'/0','idiom')
+     }
+     const e=entries.find(d=>g.start===d.id)
+     return e.go(t(g.title)+' · '+e.title,lang)
+   }).join('')
+   const locale=['中文','English','日本語'].map((name,i)=>'<a class="lang" href="'+file[i]+'" lang="'+languages[i]+'"'+(i===k?' aria-current="page"':'')+'>'+name+'</a>').join('')
+   const all={summary,measures,modes,menu,top,locale,volumes,cards:entries.map(e=>e.view).join('\n')}
+   const local=template.replace(/\{\{([^{}]+)\}\}/g,(_,s)=>esc(t(s))).replace(/<!--@(\w+)-->/g,(_,key)=>all[key])
+   const result=web?local.replaceAll('../../落笔之前·木刻版.html','../index.html'):local
+   assert(!result.includes('undefined'))
+   if(web)assert(!result.includes('../../'))
+   const dest=output+file[k]
+   if(update)writeFileSync(dest,result,'utf8')
+   else assert.equal(readFileSync(dest,'utf8')===result,true,web?'Rebuild the web guide with npm run build:woodcut':'Historical index out of date. Run npm run check:woodcut -- --index')
+ }
+ console.log(web?'Web guide':'Historical register',books.length,'works ×',languages.length,'languages ·',themes.length,'themes · 137 activities, 6 diagrams, 16 scenes')
 }

@@ -1,0 +1,11 @@
+.period .fiscal,.period .kitchen,.period .work-summary,.period .trade-register{background:#ecdfbe}
+.fiscal-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-block:6px 12px}
+.fiscal-months span{border:1px solid var(--thin);text-align:center;font-weight:600}
+.fiscal-months [data-here=true]{color:#fff3da;background:#8d2c18}
+.fiscal-months [data-later=true]{opacity:.48}
+.period .kitchen>svg{display:block;width:100%;margin:0 auto 15px}
+.settlement,.settlement span{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.settlement{justify-content:space-between}
+.fullness{position:relative;margin:9px 0;background:#fff4d8;border:1px solid var(--thin)}
+.fullness div{height:16px;background:var(--claret)}
+.fullness:after{content:'';width:2px;background:#272218;position:absolute;left:50%;top:-5px;bottom:-5px}
