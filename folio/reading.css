@@ -35,6 +35,8 @@
 .front-scene img{display:block;width:100%;height:auto;aspect-ratio:1.58;object-fit:cover}
 .front-scene span{padding-top:4px;line-height:1.45;font:600 14px/1.5 var(--sc);color:var(--text)}
 .text-block{position:relative;padding:.45em 0 .55em;scroll-margin-top:20px;line-height:2.01}
+.source-caption{display:flex;align-items:center;gap:12px;margin:0 0 .6em;font:640 clamp(14px,.78em,20px)/1.45 var(--sans);color:var(--accent);text-align:left;text-wrap:balance}
+.source-caption:after{content:"";flex:1;min-width:12px;border-top:1px solid var(--paper-rule)}
 .cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(26px,4.5cqw,70px)}
 .lang-block{font-family:InkSC,InkSCExtra,InkJPExtra,STSong,SimSun,InkJP,serif;font-weight:470;letter-spacing:.018em;text-align:justify;line-break:strict;white-space:pre-wrap}
 .lang-block:lang(en){font-family:var(--roman);font-weight:400;line-height:1.74;letter-spacing:0;text-align:left}
@@ -43,6 +45,7 @@
 .sentence{display:block}
 .sentence+.sentence{margin-top:.55em}
 .text-block.heading{margin-top:.7em;font-size:1.14em;line-height:1.72}
+.text-block.origin-break{margin-top:26px}
 .text-block.foot{font-size:.83em;line-height:1.95}
 .text-block.foot .lang-block{color:var(--mute)}
 .number{width:41px;min-height:39px;position:absolute;top:.75em;right:calc(100% + 6px);color:var(--mute);font:500 13px/1.4 var(--roman);display:grid;place-items:center}

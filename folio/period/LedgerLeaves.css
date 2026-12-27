@@ -8,3 +8,8 @@
 .seasonal-rule [data-set=true]{border-bottom-color:var(--claret)}
 .seasonal-rule [data-em=true]{background:#3e5039;color:var(--vellum)}
 .seasonal-rule [data-year=true]{font-weight:850}
+
+.levy-ledger{margin:.55em 0 0;border-block:1px solid #988564}
+.levy-ledger dt{font-weight:700;color:var(--claret);padding-top:.6em}
+.levy-ledger dd{margin:0;padding:.2em 0 .7em}
+.levy-ledger dd+dt{border-top:1px dashed #ad9971}

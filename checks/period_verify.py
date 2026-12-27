@@ -22,7 +22,7 @@ standard='wide' not in args and mobile
 fast='short' in args
 report={'html':sha256(edition.read_bytes()).hexdigest(),'cases':[], 'errors':[]}
 assert len(ids)==len(set(ids))>0
-if not args:assert len(ids)==127
+if not args:assert len(ids)==85
 errors=report['errors']
 def verify(browser,lang):
     size=(320,568) if standard else (568,320) if mobile else (1280,810)
@@ -96,35 +96,32 @@ def verify(browser,lang):
             if not element.is_visible() or element.is_disabled():return
             hit(element)
             count+=1
-        if kind=='sorting':
-            # Place an item in a plausible but wrong file, then file every slip.
-            for item in range(p.locator('.sorting [data-dial="0"]').count()):
+        if kind=='register':
+            # Ten requests in the circular. Each must show a different source and a concrete limit.
+            pages = set()
+            tabs = p.locator('.period [data-dial="0"]')
+            assert tabs.count()==10
+            for item in range(10):
                 tryone(f'[data-dial="0"][data-to="{item}"]')
-                for desk in range(p.locator('.sorting [data-file]').count()):
-                    tryone(f'[data-file="{desk}"]')
-                    if not p.locator('.sorting [data-file]').count():break
-                assert not p.locator('.sorting [data-file]').count(),(work,item,'no matching file')
-            assert p.locator('.period .study-result').count()
-        elif kind in ('deeds','register'):
-            # Each leaf needs its own working answer and a closed key when edited.
+                pages.add(p.locator('.period .study-result').inner_text())
+            assert len(pages)==10 and not p.locator('.period [data-reveal]').count()
+        elif kind=='wallTown':
             tryone('[data-dial="1"][data-to="1"]')
             tryone('[data-reveal="2"]')
-            tryone('[data-dial="1"][data-to="2"]')
-            assert p.locator('.period [data-reveal="2"]').get_attribute('aria-expanded')=='false'
             tryone('[data-dial="0"][data-to="1"]')
-            assert p.locator('.period [data-dial="1"][data-to="0"]').get_attribute('aria-pressed')=='true'
-            tryone('[data-dial="1"][data-to="1"]')
+            assert p.locator('.period [data-dial="3"][data-to="0"]').get_attribute('aria-pressed')=='true'
+            assert p.locator('.period [data-reveal="4"]').get_attribute('aria-expanded')=='false'
+            tryone('[data-reveal="4"]')
             tryone('[data-dial="0"][data-to="0"]')
-            assert p.locator('.period [data-dial="1"][data-to="2"]').get_attribute('aria-pressed')=='true'
-            tryone('[data-reveal="2"]')
+            assert p.locator('.period [data-dial="1"][data-to="1"]').get_attribute('aria-pressed')=='true'
+            assert p.locator('.period [data-reveal="2"]').get_attribute('aria-expanded')=='true'
         elif kind=='underlines':
             tryone('[data-dial="1"][aria-pressed="false"]')
             tryone('[data-reveal="2"]')
             tryone('[data-dial="0"][aria-pressed="false"]')
         elif kind=='peach':
-            tryone('[data-dial="0"][data-to="2"]')
-            tryone('[data-reveal="1"]')
             tryone('[data-dial="2"][data-to="2"]')
+            assert not p.locator('.period [data-dial="0"], .period [data-reveal="1"]').count()
         elif kind=='scale':
             tryone('[data-dial="2"][data-to="1"]')
             tryone('[data-reveal="0"]')
@@ -134,6 +131,8 @@ def verify(browser,lang):
                 tryone(f'[data-dial="{j}"][aria-pressed="false"]')
             for j in [0,1,2,3]:
                 tryone(f'[data-toggle="{j}"]')
+            if kind=='landPolicy':
+                tryone('[data-dial="6"][aria-pressed="false"]')
             if kind=='returning':
                 tryone('[data-dial="1"][data-to="2"]')
             if kind=='dateline' and work=='v3-31':

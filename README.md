@@ -2,7 +2,7 @@
 
 ## 木刻版
 
-[打开木刻版](落笔之前·木刻版.html#cover)　·　[看封面和篇中互动](review/cases/index.html)　·　[走读画面](folio/实机预览.html)　·　[行程与出处](folio/读图索引.md)　·　[读法、版本和测试](folio/README.md)　·　[静态网站包](落笔之前·木刻版-web.zip)
+[打开木刻版](落笔之前·木刻版.html#cover)　·　[逐篇复核簿](review/reading/index.html)　·　[看封面和篇中互动](review/cases/index.html)　·　[走读画面](folio/实机预览.html)　·　[行程与出处](folio/读图索引.md)　·　[读法、版本和测试](folio/README.md)　·　[静态网站包](落笔之前·木刻版-web.zip)
 
 [![木刻版封面](review/cases/zh-1280x720.png)](落笔之前·木刻版.html#cover)
 
@@ -10,10 +10,15 @@
 
 [中文](落笔之前·木刻版.html?lang=zh#cover)　·　[English](落笔之前·木刻版.html?lang=en#cover)　·　[日本語](落笔之前·木刻版.html?lang=ja#cover)
 
+**English**　Start with the [reading guide](review/history/en.html) or [Zhang Side’s memorial](落笔之前·木刻版.html?lang=en&study=v3-19#read/v3-19/0). The [editorial review](review/reading/index.html?lang=en#v3-19) pairs each earlier introduction with the revision and explains why an activity changed. The English text is a working translation.
+
+**日本語**　[読書案内](review/history/ja.html)から選ぶか、[張思徳の追悼会](落笔之前·木刻版.html?lang=ja&study=v3-19#read/v3-19/0)からお読みください。[全篇の検討記録](review/reading/index.html?lang=ja#v3-19)では各篇の導入を旧稿と見比べ、操作を残した理由や省いた理由を確かめられます。日本語版は読解のための試訳です。
+
 初读可以拉开[轿帘](落笔之前·木刻版.html#walk/chair/0)，也可以进“全书目录”，从九个题材挑一件事。譬如从[东京印刷所](落笔之前·木刻版.html#walk/print/0)看在日留学生如何办报，或从[湖南两城](落笔之前·木刻版.html?study=v2-12#read/v2-12/0)查北伐前后军令出自哪一方。封面可接着上次的位置读。
 
-- [在手机上怎样读](review/mobile/index.html)　看横竖屏、段内续读和跨篇查注。画面来自本机 Edge 的触摸模拟。
-- 逐篇导览　[中文](review/history/index.html)　·　[English](review/history/en.html)　·　[日本語](review/history/ja.html)。四卷 159 篇都有历史互动。137 篇从篇首进入，6 篇在文中展开图解，16 篇进入对应的走读现场。按卷、题材、篇名或互动形式选篇，能从每篇查回原文。
+- [为什么写这一篇](review/reading/index.html)　四卷 159 篇逐篇复核。看旧版的三语初读意见、取舍理由和改后的导读。想直接读一篇，可以从[张思德的追悼会](落笔之前·木刻版.html?study=v3-19#read/v3-19/0)或[两份声明里的和平条件](落笔之前·木刻版.html?study=v4-50#read/v4-50/0)开始。
+- 逐篇导览　[中文](review/history/index.html)　·　[English](review/history/en.html)　·　[日本語](review/history/ja.html)。48 篇对照文书或账目，92 篇保留可操作的材料，4 篇从图解读起，15 篇进走读现场。按卷、题材、篇名或读法选篇。
+- [在手机上怎样读](review/mobile/index.html)　看横竖屏、段内续读和跨篇查注。画面来自本机 Edge 的触摸模拟。另有[逐篇检查范围和结果](review/reading/README.md)，包括 Windows 版 WebKit 的逐篇复测和画面。
 - [英日校读记](review/translation.md)　查译文改动、底本疑点与参校页。读[一月声明的末注](落笔之前·木刻版.html#read/v4-50/6)可展开四月的协定草案，逐条对读。
 
 静态网站包解压后，`index.html` 是阅读器。`guide/index.html`、`guide/en.html`、`guide/ja.html` 是中英日三份独立导览。保持文件夹层级，通过 HTTP 或 HTTPS 访问。离线阅读请直接打开单文件版。

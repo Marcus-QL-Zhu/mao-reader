@@ -1,4 +1,4 @@
-"""Exercise the ten new in-book studies in the offline reader and return to each cited paragraph.
+"""Exercise seven simulations and three document comparisons in the offline reader and return to each cited paragraph.
 Only opens the project HTML and local index, in temporary sandboxed Edge contexts.
 """
 from pathlib import Path
@@ -11,11 +11,11 @@ from folio_verify import memory
 out=Path('.cache/woodcut/studies')
 out.mkdir(parents=True,exist_ok=True)
 specs={
-    'v1-08':('bonds',[2,1]),'v1-09':('tenants',[7,9,12]),
-    'v2-02':('lineup',[33,34]),'v2-07':('debt',[1,9]),
-    'v3-17':('ox',[4,5]),'v3-25':('assembly',[132,129,130,131]),
-    'v4-07':('rail',[2,0,4]),'v4-20':('wage',[4,11]),
-    'v4-43':('proof',[5,12,11]),'v4-69':('aid',[6,1])
+    'v1-08':('bonds',[15,2,1]),'v1-09':('v1-09',[17,7,9,12]),
+    'v2-02':('lineup',[64,33,34]),'v2-07':('debt',[0,1,9,6]),
+    'v3-17':('ox',[18,4,5]),'v3-25':('assembly',[284,132,129,130,131]),
+    'v4-07':('rail',[12,2,0,4]),'v4-20':('v4-20',[2,12,11,4,7,9,17]),
+    'v4-43':('proof',[13,5,12,11]),'v4-69':('v4-69',[6,1])
 }
 def study_test(browser,lang,width,height,full):
     mobile=width<1000
@@ -47,7 +47,7 @@ def study_test(browser,lang,width,height,full):
               if(!r.width||!r.height||!n.clientWidth||getComputedStyle(n).position==='absolute')continue
               // The dashed remainder extends beyond the solid bar. The entire chart must still fit.
               const box=n.closest('.study,button,.work-list')
-              if((box&&r.left<-3)||(box&&r.right>innerWidth+3)||(!n.matches(".aid-row i")&&n.scrollWidth>n.clientWidth+3)){
+              if((box&&r.left<-3)||(box&&r.right>innerWidth+3)||n.scrollWidth>n.clientWidth+3){
                 list.push([n.nodeName,n.getAttribute('class'),n.clientWidth,n.scrollWidth,r.left,r.right])
               }
               if(n.matches('.study button,.study input')&&r.height<41)list.push([n.outerHTML.slice(0,65),r.height])
@@ -84,9 +84,7 @@ def study_test(browser,lang,width,height,full):
             hit('.allocation button',0)
             assert p.locator('[data-front=true]').count()==2
             pick('openbill')
-        elif k=='tenants':
-            for x in (1,0,2):hit(f'[data-record="{x}"]')
-            assert p.locator('.record[aria-expanded=true]').count()==3
+
         elif k=='lineup':
             pick('lineup',1)
             assert p.locator('.lineup-row').last.locator('[data-actor]').count()==2
@@ -114,20 +112,12 @@ def study_test(browser,lang,width,height,full):
                 pick('departure')
                 p.wait_for_selector('.train-print g[transform="translate(241 0)"]',state='attached')
             assert p.locator('[data-option=wagon]').last.get_attribute('aria-pressed')=='true'
-        elif k=='wage':
-            for i,n in ([(1,8),(2,5),(3,4),(4,2)] if full else [(4,2)]):
-                pick('riceprice',i)
-                assert str(n)+' / 10' in p.locator('.study-result b').inner_text()
         elif k=='proof':
             pick('restorefeb')
             pick('restorefour')
             assert p.locator('.tail-leaf').inner_text()=='Ⅴ'
             assert any(s in p.locator('.proof-strip mark').inner_text() for s in ('二月','2月','February'))
-        elif k=='aid':
-            pick('aidunit',1)
-            pick('aidcheck')
-            assert '5,914' in p.locator('.aid-row').last.inner_text()
-            assert p.locator('.blanks li').count()==3
+
         else:raise ValueError(k)
     anchors=0
     try:
@@ -137,6 +127,30 @@ def study_test(browser,lang,width,height,full):
             at_study(k)
             assert_space(k+'-before')
             if width in (320,390,1280):snap(k+'-start')
+            if id in ('v1-09','v4-69','v4-20'):
+                # A source comparison replaces the old buttons and accepts no decisions.
+                assert not p.locator('.study button[aria-pressed],.study input,.study textarea').count()
+                lines=p.locator('.study .print-entry')
+                assert lines.count()>=2
+                assert len(set(lines.all_inner_texts()))==lines.count()
+                assert p.locator('.study .study-controls button').count()==1
+                if id=='v4-20':
+                    assert lines.count()==3
+                    snap('wage')
+                actual=p.locator('.study [data-source-line]').evaluate_all('els=>els.map(el=>Number(el.dataset.sourceLine))')
+                assert actual==sources,(id,actual,sources)
+                for n in sources:
+                    selector=f'.study [data-source-line="{n}"]'
+                    hit(selector)
+                    p.wait_for_selector(f'[data-block="{n}"]'+('.located' if n else ''))
+                    hit('[data-cross-return]')
+                    p.wait_for_selector('.study[open]')
+                    p.wait_for_timeout(120)
+                    assert p.locator(selector).evaluate('e=>{const r=e.getBoundingClientRect(),q=document.querySelector("#pages").getBoundingClientRect();return r.top<q.bottom&&r.bottom>q.top}')
+                    anchors+=1
+                hit('.study-controls button')
+                p.wait_for_selector('.study[open]',state='detached')
+                continue
             before=p.locator('.study-result').inner_text()
             action(k)
             assert_space(k+'-after')
@@ -152,16 +166,17 @@ def study_test(browser,lang,width,height,full):
                 p.wait_for_selector('#desk',state='detached')
                 assert p.locator('.study-result').inner_text()==after
                 assert memory(p)['decisions']['study-fieldtwo']==2
-            assert p.locator('.study-sources button').count()==len(sources)
+            assert p.locator('.study-sources button').count()==len(sources),(id,sources,p.locator('.study-sources button').count())
             for n in (sources if full else sources[:1]):
                 hit(f'.study [data-source-line="{n}"]')
                 p.wait_for_timeout(220)
                 r=p.locator(f'[data-block="{n}"]').evaluate("s=>s.getBoundingClientRect().top-document.querySelector('#pages').getBoundingClientRect().top")
                 assert -6<=r<40,(label,id,n,'target outside view',r,p.url)
-                assert p.locator('.book-foot .return-study').is_visible()
-                if n==sources[-1]:hit('.book-foot .return-study')
-                else:hit(f'[data-block="{n}"] .study-back')
-                at_study(k)
+                p.wait_for_selector('.book-foot [data-cross-return]')
+                if n==sources[-1]:hit('.book-foot [data-cross-return]')
+                else:p.go_back()
+                p.wait_for_selector(f'.study[open][data-study="{k}"]')
+                p.wait_for_function("""n=>{const r=document.querySelector('[data-source-line="'+n+'"]').getBoundingClientRect(),q=document.querySelector("#pages").getBoundingClientRect();return r.top<q.bottom&&r.bottom>q.top}""",arg=n)
                 assert p.locator('.study-result').inner_text()==after
                 anchors+=1
             hit('.study-controls button',0)
@@ -187,13 +202,23 @@ def study_test(browser,lang,width,height,full):
             assert not p.locator('.study[open]').count()
             hit('[data-tool="library"]')
             hit('[data-activity="v4-20"]')
-            at_study('wage')
-            pick('riceprice',3)
+            at_study('v4-20')
+            assert p.locator('.study .print-entry').count()==3
+            # The last search stays in the library on purpose.
+            hit('[data-tool="library"]')
+            p.wait_for_selector('.library input')
+            assert p.locator('.library input').input_value()==s
+            p.fill('.library input','')
+            p.wait_for_function("()=>document.querySelectorAll('[data-work]').length===159")
+            hit('[data-activity="v4-43"]')
+            at_study('proof')
+            if p.locator('[data-option=restorefour]').get_attribute('aria-pressed')!='true':
+                pick('restorefour')
             p.wait_for_timeout(430)
             p.reload()
             p.wait_for_selector('.study')
             if not p.locator('.study[open]').count():hit('.study summary')
-            assert '4 / 10' in p.locator('.study-result').inner_text()
+            assert p.locator('[data-option=restorefour]').get_attribute('aria-pressed')=='true'
         assert not errors,errors[:5]
         return dict(studies=len(specs),anchors=anchors)
     except Exception:
@@ -224,9 +249,9 @@ def index_test(browser,w,h):
         press('.volume[data-vol="3"]')
         count(31)
         p.select_option('#state','study')
-        count(27)
+        count(17)
         press('#clear')
-        for kind,number in [('study',137),('scene',16),('sketch',6)]:
+        for kind,number in [('print',48),('study',92),('scene',15),('sketch',4)]:
             p.select_option('#state',kind)
             count(number)
         press('#clear')
@@ -343,6 +368,15 @@ def paired_test(browser,lang,w,h):
         else:hit.click()
         p.wait_for_timeout(220)
     def visible(selector,edge):
+        # A fold is restored in the second animation frame after reflow.
+        # Check placement after two consecutive frames, including after a rotation.
+        p.wait_for_function("""([sel,edge])=>{
+            const node=document.querySelector(sel),pane=document.querySelector('#pages')
+            if(!node || !pane)return false
+            const y=node.getBoundingClientRect().top-pane.getBoundingClientRect().top
+            return y>=-3 && y<=edge
+        }""",arg=[selector,edge],timeout=2400)
+        p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))")
         y=p.locator(selector).first.evaluate("e=>e.getBoundingClientRect().top-document.querySelector('#pages').getBoundingClientRect().top")
         assert -3<=y<=edge,(selector,y,edge)
     def snap(part):
@@ -489,7 +523,9 @@ def reference_test(browser,lang,w,h):
     def hit(node):
         if mobile:node.tap()
         else:node.click()
-        p.wait_for_timeout(160)
+        # SeeAlso anchors the source after ResizeObserver and two animation frames.
+        # A fixed delay can expire before the first paint under concurrent mobile tests.
+        p.evaluate("()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))")
     def snap(name):
         p.screenshot(path=out/f'{lang}-{w}-{name}.png',scale='css',animations='disabled')
     def compare(ref,host):
@@ -621,8 +657,8 @@ def reference_test(browser,lang,w,h):
         assert full.locator(':scope > button').get_attribute('aria-expanded')=='false'
         assert full.locator(':scope > button').evaluate("""n=>{
             const box=n.closest('#pages').getBoundingClientRect(),r=n.getBoundingClientRect()
-            return r.top>=box.top-4&&r.bottom<=box.bottom+4
-        }""")
+            return n===document.activeElement&&r.top>=box.top-4&&r.bottom<=box.bottom+4
+        }"""),full.locator(':scope > button').bounding_box()
         assert not errors,errors[:3]
         row=start('v4-61',1)
         hit(row.locator('.foot-ref').first)
@@ -740,7 +776,10 @@ def main(args):
                                    args=['--no-first-run','--disable-background-networking'])
         report['edge']=browser.version
         try:
-            only=args[0] if len(args)==1 and args[0] in ('paired','notes','refs','contents','returns','index') else None
+            only=args[0] if len(args)==1 and args[0] in ('paired','notes','refs','contents','returns','index','cases') else None
+            if only=='cases':
+                for lang in ('en','ja','zh'):
+                    run('study',study_test,lang,320,568,True)
             if only=='index':
                 for w,h in [(320,568),(390,844),(1280,810)]:run('index',index_test,w,h)
             if not only or only=='returns':

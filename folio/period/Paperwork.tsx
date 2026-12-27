@@ -61,49 +61,33 @@ export function Relay({b}:{b:Part<'relay'>}){
   {!!go&&<Notice>{t(result)}</Notice>}
  </>
 }
-export function Sorting({b}:{b:Part<'sorting'>}){
+export function Evidence({b}:{b:Part<'evidence'>}){
  const {t}=useInk()
- const [n,turn]=useDial(0),[bits,put]=useDial(1),[attempt,place]=useDial(2)
- const [bin,label,why]=b.notes[n]
- const filed=!!(bits&1<<n)
+ const [n]=useDial(0),[view]=useDial(3)
+ const [caption,claim,scope,later]=b.questions[n]
  return <>
-  <div className="study-plate sorting">
-   <header>{t(b.heading)}<span>{countBits(bits)} / {b.notes.length}</span></header>
-   <div className="period-tabs">{b.notes.map(([,name],q)=>
-    <button key={q} data-dial="0" data-to={q} aria-pressed={n===q} onClick={()=>{place(0);turn(q)}}>{bits&1<<q?<Check/>:null}{t(name)}</button>)}</div>
-   <div className="dispatch-strip">{t(b.clues[n])}</div>
-   {filed?<button className="ticket" aria-pressed="true" data-reveal="1" onClick={()=>{put(bits^1<<n);place(0)}}><Minus/>{t('抽回|Retrieve|戻す')} · {t(label)}</button>:
-   <><small>{t('按手里的证据，选一栏归档。|Choose a file for this evidence.|この資料を入れる欄を選ぶ。')}</small>
-    <div className="period-tabs">{b.bins.map((name,j)=>
-      <button key={j} data-file={j} aria-pressed={attempt===j+1} onClick={()=>{place(j+1);if(j===bin)put(bits|1<<n)}}>{t(name)}</button>)}</div></>}
-   {(filed||attempt>0)&&<div role="status" className="filing-note"><b><ArrowRight/>{t(filed?b.bins[bin]:'先放回案头|Hold for review|いったん保留')}</b>{t(why)}</div>}
-   <div className="pigeonholes">
-     {b.bins.map((name,j)=><div key={j} data-selected={filed&&j===bin}>
-       <b>{t(name)}</b>
-       {b.notes.map(([to,sub],q)=>to===j&&bits&1<<q?<button key={q} onClick={()=>{turn(q);place(0)}}>{t(sub)}<Eye/></button>:null)}
-     </div>)}
-   </div>
+  <div className="study-plate reading-file">
+    <header>{t(b.heading)}</header>
+    <Pick group={0} label={b.heading} options={b.questions.map(q=>q[0])}/>
+    <div className="dispatch-strip"><b>{t(caption)}</b>{t(claim)}</div>
+    <Pick group={3} label="手头有哪些材料|Evidence available|手元にある資料" options={['只看当日文章|Article alone|当日の文章','补查外交文件|Check the protocol|外交文書も読む']}/>
+    {view===1&&<div className="dispatch-strip">{t(b.protocol)}</div>}
   </div>
-  {countBits(bits)===b.notes.length&&<Notice>{t(b.result)}</Notice>}
+  <Notice>{t(view?later:scope)}</Notice>
  </>
 }
 export function Pairing({b}:{b:Part<'pairing'>}){
  const {t}=useInk()
- const [bits,put]=useDial(0),[lens]=useDial(1)
+ const [lens]=useDial(1)
  const row=b.lenses[lens]
  return <>
   <div className="study-plate diptych">
-   <header>{t(b.heading)}<span>{countBits(bits)} / 2</span></header>
+   <header>{t(b.heading)}</header>
    <Pick group={1} label={b.heading} options={b.lenses.map(r=>r[0])}/>
-   <div className="paired-entries">{b.sides.map((entry,i)=>{
-    const on=!!(bits&1<<i)
-    return <div key={i} data-active={on}>
-     <button aria-expanded={on} data-toggle={i} onClick={()=>put(bits^1<<i)}>{on?<Check/>:<Plus/>}{t(entry)}</button>
-     {on&&<div>{t(row[i+1])}</div>}
-    </div>
-   })}</div>
-   {bits!==3&&<small>{t('把两页都翻开，对照着读。|Open both leaves to compare them.|両方の紙を開いて読み比べる。')}</small>}
+   <div className="paired-entries">{b.sides.map((entry,i)=>
+    <div key={i}><strong>{t(entry)}</strong><div>{t(row[i+1])}</div></div>
+   )}</div>
   </div>
-  {bits===3&&<Notice>{t(row[3])}</Notice>}
+  <Notice>{t(row[3])}</Notice>
  </>
 }

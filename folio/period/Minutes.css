@@ -2,6 +2,7 @@
 .minutes-flow>div{display:flex;gap:10px;align-items:baseline;border-top:1px dashed var(--faded);padding:7px 0}
 .minutes-flow>div>b{width:29%}
 .minutes-flow>div>span{flex:1;min-height:1.8em}
+.minutes-flow>div>span>span{display:block;margin-bottom:3px}
 .minutes-flow strong{display:block;color:var(--claret)}
 .roll-tally,.thirty-years{display:grid;gap:4px;grid-template-columns:repeat(8,1fr);margin:9px 0 16px}
 .roll-tally i{background:#fff7e2;border:1px solid #877557;height:18px}

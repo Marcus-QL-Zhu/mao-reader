@@ -36,6 +36,7 @@ h1{font:900 clamp(55px,7.4vw,93px)/1.13 var(--s);letter-spacing:.015em;margin:10
 .spine{display:flex;gap:1px;height:19px}
 [data-state=study]{--tone:var(--red)}
 [data-state=scene]{--tone:var(--blue)}
+[data-state=print]{--tone:#475f47}
 [data-state=sketch]{--tone:#82602b}
 .spine i{width:calc((100% + 1px) / 70 - 1px);background:var(--tone);display:block}
 .atlas .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 7px;margin:9px 0}
@@ -168,7 +169,7 @@ h1:lang(en){font-size:clamp(44px,6vw,72px);letter-spacing:-.04em;text-wrap:balan
   </section>
  </div>
  <details><summary>{{怎样对着原文查证|Checking the evidence|本文で確かめるには}}</summary>
-  <p>{{一百三十七篇可在篇首展开互动。六篇的图解随文排入。另十六篇直通走读中的一幕，点“读原段”回到书里。一篇有几处入口，图上也只计一次。|137 activities open at the head of a work and six diagrams appear in the text. Sixteen other works take you to a scene with a link back to the relevant passage. A work counts once, however many ways lead to it.|一三七篇は冒頭で体験を開き、六篇は本文中の図解へ、残る十六篇は直接その場面へ進む。場面から本文の該当箇所に戻れる。入口がいくつあっても一篇と数えた。}}</p>
+  <p>{{四十八篇把当时的文电、说法与处境并列，直接对读。九十二篇可在篇首推演。四篇附有随文图解。另十五篇从现场读到原文。|Read 48 comparisons, explore 92 cases, examine four diagrams or enter 15 scenes. Each leads back to the work that prompted it.|四十八篇は当時の事情を読み比べ、九十二篇は冒頭で状況を体験できます。四篇は本文中の図解、十五篇は当時の場面から原文へ案内します。}}</p>
   <p>{{“设例”所用的户口、人手和账目只供推演。图上只标出有材料可查的地方。对读栏连到正文或编注，段号从一算起，计入标题。|People and quantities in illustrative cases are hypothetical. Map symbols apply to the places marked. Passage links include both the text and editorial notes. Paragraph numbers start at one and include headings.|「仮の例」の人数や勘定は想定したもの。地図の印は表示した場所を指す。対照欄から本文と編注を引ける。段落番号は見出しを含み一から始まる。}}</p>
  </details>
  <section class="samples"><div><h2>{{从这里读起|Start here|ここから読む}}</h2><small>{{九种题材，各选一篇|One entry per theme|九つのテーマから一篇ずつ}}</small></div><div><!--@top--></div></section>
@@ -182,7 +183,7 @@ h1:lang(en){font-size:clamp(44px,6vw,72px);letter-spacing:-.04em;text-wrap:balan
    <label>{{形式|Format|形式}}<select id="state"><option value="">{{全部形式|All formats|すべて}}</option><!--@menu--></select></label>
    <label>{{题材|Theme|テーマ}}<select id="type"><option value="">{{全部题材|All themes|全テーマ}}</option><!--@modes--></select></label>
   </div>
-  <div class="count"><span role="status" aria-live="polite" id="count">159 / 159</span><span>{{点篇名读原文，点箭头进互动。|A title opens the text. The arrow opens the activity.|題名で本文、矢印で体験を開く。}}</span></div>
+  <div class="count"><span role="status" aria-live="polite" id="count">159 / 159</span><span>{{点篇名读原文，点箭头从当时的处境读起。|The title opens the text. The arrow takes you to its historical setting.|題名で本文へ、矢印から当時の状況へ。}}</span></div>
  </section>
  <div id="works"><!--@cards--></div>
  <p id="empty" hidden>{{没有相符的篇目。可换个词，或清除筛选。|No matches. Try a different term or clear the filters.|該当する作品はありません。語を変えるか、絞り込みを解除してください。}}</p>

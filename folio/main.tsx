@@ -47,7 +47,7 @@ function App({initial,failed}:{initial:Memory;failed:boolean}){
  const [route,move]=useState(()=>{
    const r=getRoute(location.hash.slice(1)||mem.last,mem)
    if(r.mode==='read'&&history.state?.returnStudy&&find(history.state.returnStudy))r.returnStudy=history.state.returnStudy
-   if(r.mode==='read'&&!r.at&&new URLSearchParams(location.search).get('study')===r.id)return {...r,tryPage:true,fraction:0,column:undefined}
+   if(r.mode==='read'&&!r.at&&!r.returnStudy&&new URLSearchParams(location.search).get('study')===r.id)return {...r,tryPage:true,fraction:0,column:undefined}
    return r
  })
  const [line,select]=useState(route.at)
@@ -62,6 +62,15 @@ function App({initial,failed}:{initial:Memory;failed:boolean}){
  const current=useRef(mem),here=useRef(route)
  // A narrow companion covers the page. Back dismisses that one layer.
  const mobileLayer=useRef(false)
+ // A dismissal and a return from a source can both pop back to the very
+ // same URL. Only the latter should reposition the study or comparison.
+ const closingLayerAt=useRef<string|null>(null)
+ function dropLayer(){
+   if(!mobileLayer.current||!history.state?.woodcut)return
+   closingLayerAt.current=location.hash
+   mobileLayer.current=false
+   history.back()
+ }
  const trigger=useRef<HTMLElement|null>(null)
  const previousDrawer=useRef<Drawer>('')
  useLayoutEffect(()=>{
@@ -78,7 +87,7 @@ function App({initial,failed}:{initial:Memory;failed:boolean}){
    const resize=()=>{
      if(!media.matches){
        // Drop only the temporary history entry. Keep the same map beside the now visible book.
-       if(mobileLayer.current&&history.state?.woodcut){mobileLayer.current=false;history.back()}
+       dropLayer()
        return
      }
      if(!mobileLayer.current){
@@ -91,10 +100,7 @@ function App({initial,failed}:{initial:Memory;failed:boolean}){
  },[drawer])
  const dismiss=()=>{
    drawerTo('')
-   if(mobileLayer.current&&history.state?.woodcut){
-    mobileLayer.current=false
-    history.back()
-   }
+   dropLayer()
  }
  const show=(d:Drawer)=>{
    if(!d){dismiss();return}
@@ -130,7 +136,7 @@ function App({initial,failed}:{initial:Memory;failed:boolean}){
      // fold and the first paragraph both live at #read/.../0.
      try{
        history.replaceState({fromPage:location.hash,origin},'',location.href)
-       history.pushState({toPassage:'#'+path,returnStudy:origin.kind==='sketch'||origin.kind==='study'&&origin.line<0?here.current.id:undefined},'','#'+path)
+       history.pushState({toPassage:'#'+path,returnStudy:origin.kind==='sketch'||origin.kind==='study'?here.current.id:undefined},'','#'+path)
        return
      }catch{/* Fall through to ordinary hash navigation for restricted file URLs. */}
    }
@@ -226,7 +232,7 @@ function App({initial,failed}:{initial:Memory;failed:boolean}){
    const m=current.current
    const at=n??(route.mode==='walk'&&!target?route.at:m.spots[id]?.line||0)
    const next=getRoute(pathAt(id,at),m)
-   if(origin?.kind==='sketch'||origin?.kind==='study'&&origin.line<0)next.returnStudy=route.id
+   if(origin?.kind==='sketch'||origin?.kind==='study')next.returnStudy=route.id
    commit(n===undefined?next:{...next,fraction:(exact||ref)&&!at ? .0001:0,column:undefined},'push',origin)
  }
  const tryPage=(id:string)=>{if(find(id))commit({...getRoute(pathAt(id,0),current.current),fraction:0,column:undefined,tryPage:true})}
@@ -286,6 +292,9 @@ function App({initial,failed}:{initial:Memory;failed:boolean}){
  const full=()=>{void (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>notify(t('无法切换全屏|Fullscreen unavailable|全画面は使えません')))}
  useLayoutEffect(()=>{
    const onPop=(e:PopStateEvent)=>{
+    const closed=closingLayerAt.current
+    closingLayerAt.current=null
+    if(closed===location.hash&&!e.state?.woodcut)return
     if(e.state?.woodcut){
       mobileLayer.current=true
       change(current.current)

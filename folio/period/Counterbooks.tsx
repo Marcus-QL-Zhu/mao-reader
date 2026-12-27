@@ -10,7 +10,7 @@ export function Thirds({b}:{b:Part<'thirds'>}){
  const open=n===0
  return <>
   <div className="study-plate seats-register" data-case={b.kind}>
-   <header>{t('民意机关 · 九席|Representative body · 9 seats|民意機関・九議席')}<span>{positions} / 9</span></header>
+   <header>{t('民意机关 · 九席|Representative body · 9 seats|住民を代表する議会・九議席')}<span>{positions} / 9</span></header>
    <div className="ink-seats" aria-hidden="true">{Array.from({length:9},(_,i)=>
     <i key={i} style={{backgroundColor:i===8&&open?'transparent':i<2||i===8&&n===1?color.cpc:'#505441'}}>{i===8&&open?'?':i+1}</i>)}</div>
    <div>{t('中共党员|Communists|共産党員')} {positions}　{t('其他抗日民主人士|Other supporters of resistance and democracy|その他の抗日民主人士')} {open?6:9-positions}</div>

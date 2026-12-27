@@ -5,6 +5,7 @@ import {brand,collection} from '../src/edition'
 import {plate,useInk,getRoute} from './model'
 import {trail} from './catalog'
 import {studies} from './studies'
+import {method} from './readings'
 import {sketches} from './Sketches'
 import './frontcover.css'
 
@@ -14,7 +15,7 @@ export function FrontCover({resume}:{resume:()=>void}){
  const hasPlace=place.mode==='read'?!!mem.spots[place.id]:mem.moments[trail[place.visit].id]!==undefined
  const activity=place.mode==='read'&&mem.study===place.id&&(sketches[place.id]||(!place.at&&studies[place.id]))
  const label=activity?t(activity.title):place.mode==='read'?t(find(place.id)!.titles):t(trail[place.visit].name)
- const line=activity?t('互动|Activity|体験'):place.mode==='read'?'§ '+(place.at+1):(place.cue+1)+' / '+trail[place.visit].cues.length
+ const line=activity?t(method(place.id)):place.mode==='read'?'§ '+(place.at+1):(place.cue+1)+' / '+trail[place.visit].cues.length
  return <div className="frontcover" style={{'--wide-art':'url("'+plate('before')+'")','--tall-art':'url("'+plate('before-pocket')+'")'} as CSSProperties}>
    <div className="cover-print">
      <div className="sewn" aria-hidden="true">{[0,1,2,3].map(n=><i key={n}/>)}</div>

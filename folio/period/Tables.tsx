@@ -4,44 +4,6 @@ import {useInk} from '../model'
 import {Pick,useDial,Notice,type Part} from './Dials'
 import {type Line,countBits} from './format'
 import relief from './theatres.json'
-export function Theatres({b}:{b:Part<'theatres'>}){
- const {t}=useInk(),[front]=useDial(0),[date]=useDial(1)
- const end=[1937,1941,1942][date]
- const named:Line[]=['斯大林格勒|Stalingrad|スターリングラード','卢沟桥|Lugou Bridge|盧溝橋']
- return <>
-  <div className="study-plate two-wars" data-case={b.kind}>
-   <header>{t('两处战场|Two theatres|二つの戦場')}<span>{end}</span></header>
-   <Pick group={0} label="文中所指|Which front?|本文の指す戦場" options={['红军|Red Army|赤軍','我国抗战|Resistance in China|中国の抗戦']}/>
-   <svg className="theatre-world" viewBox="0 0 360 183" aria-hidden="true">
-    <rect x="0" width="360" height="183" fill="#9cb7b5"/>
-    <path fill="#eee1c0" d={relief.land} stroke="#6b735e" strokeWidth=".7"/>
-    <path fill="#9cb7b5" d={relief.lakes}/>
-    {[[44.5,48.7],[116.22,39.85]].map(([x,y],n)=>
-      <g transform={'translate('+(x-4)*2.5+' '+(74-y)*3+')'} key={n}>
-       {front===n&&<circle r="17" fill="transparent" stroke="#8e271b" strokeWidth="2.4"/>}
-       <circle r="6" fill={front===n?'#a01b16':'#4b4639'} stroke="#fff1ce" strokeWidth="2"/>
-       <text textAnchor="middle" x={n?-10:17} y={n?35:-31} fill="#30251d" fontSize="18" stroke="#fff1ce" strokeWidth="4" paintOrder="stroke" fontWeight="700">{t(named[n])}</text>
-      </g>)}
-   </svg>
-   <small>{t('用两处地点辨认战场。地标固定，年份只管下图。|Fixed landmarks identify the theatres. The dates change the chart below.|戦場を見分けるための地点。年を替えると下の表が変わる。')}</small>
-   <Pick group={1} options={['1937 · 7|Jul 1937|1937年7月','1941 · 6|Jun 1941|1941年6月','1942 · 11|Nov 1942|1942年11月']} label="读到哪年|As of|時点"/>
-   {[[0,1941],[1,1937]].map(([n,y])=>
-    <div className="war-years" key={n} data-active={n===front}>
-     <b>{t(n?'中国全面抗战|China · full-scale resistance|中国全面抗戦':'苏德战场|Soviet-German war|独ソ戦')}</b>
-     <div>{[1937,1938,1939,1940,1941,1942].map(z=>
-        <span key={z} data-went={z<=end&&z>=y}>’{z%100}</span>)}</div>
-    </div>)}
-   <small>{t('每格是一年中已经历的部分，首尾不满一年。|Each square marks a calendar year touched, including partial years.|一枠はその年にかかったことを示す。端の年は一年未満。')}</small>
-  </div>
-  <Notice>{t(!front?(date===0?'这里的红军指苏联红军。一九三七年七月，德国进攻苏联的战争还没有开始。|“Red Army” here means the Soviet Red Army. In July 1937 the German invasion of the Soviet Union was still in the future.|ここでの赤軍はソ連赤軍。一九三七年七月にはドイツのソ連侵攻はまだ始まっていない。':
-   date===1?'一九四一年六月德国进攻苏联。这是本文计算的第一个夏季。|Germany invaded the Soviet Union in June 1941. This is the first summer in the comparison.|一九四一年六月、ドイツがソ連に侵攻。これが最初の夏。':
-   '苏德战场已经过两个夏季。红军指苏联红军。说第二次夏季攻势已经破产，是作者在十一月作的判断。|Two summers have passed on the Soviet-German front. Mao judges the second summer offensive against the Soviet Red Army a failure as of November.|独ソ戦で二度の夏を経た。赤軍はソ連赤軍を指す。二度目の夏季攻勢は破綻したという十一月時点の判断だ。'):
-   date===0?'本文所数的五年多，从一九三七年七月全面抗战算起。东北的抗日斗争早于这一天。|The five years run from the nationwide war in July 1937. Resistance in the Northeast had begun earlier.|五年余りは一九三七年七月の全面抗戦から。東北での抵抗はそれ以前からあった。':
-   date===1?'德国进攻苏联时，中国的全面抗战已经将近四年。|By the German invasion of the USSR, China had been fighting nationwide for nearly four years.|独ソ開戦時、中国の全面抗戦はすでに四年近く続いていた。':
-   '从一九三七年七月算到现在，五年有余。六个年格，首尾两年都不满。作者把两处前途联系起来，没有说两场战争同日开始。|From July 1937, over five years have passed. The six calendar boxes include two partial years. Mao links their prospects, not their start dates.|一九三七年七月から五年余り。六枠のうち最初と最後は一年未満だ。著者は戦争の行方を結びつけた。始まりは異なる。')}</Notice>
- </>
-}
-
 export function Formations({b}:{b:Part<'formations'>}){
  const {t}=useInk(),[scope]=useDial(0),[moved]=useDial(1),[open,reveal]=useDial(2)
  return <>
@@ -94,7 +56,7 @@ export function Stock({b}:{b:Part<'stock'>}){
  const ok=season?countBits(cottonRunsOut?bits&~2:bits):b.goods.length
  return <>
   <div className="study-plate stock">
-   <header>{t(b.heading)}<span>{ok} / {b.goods.length}</span></header>
+   <header>{t(b.heading)}<span>{t(season?"设例推算|Projection|仮の見通し":"眼前库存|Stocks on hand|現在の在庫")}</span></header>
    <Pick group={1} label={b.heading} options={b.dates}/>
    {b.goods.map(([item,renew,failure],i)=>{
      const ready=!!(bits&1<<i),missingFibre=i===1&&cottonRunsOut&&ready,covered=season===0||ready&&!missingFibre
@@ -105,6 +67,6 @@ export function Stock({b}:{b:Part<'stock'>}){
      </div>
    })}
   </div>
-  <Notice><b>{t(!season?'旧存还在|Old stores available|手持ちの在庫あり':ok===b.goods.length?'各项都有来路|Each has a source|全品に入手先あり':'缺项|Unfilled orders|不足')}　{!season||ok===b.goods.length?'':b.goods.length-ok}</b>{t(b.note)}</Notice>
+  <Notice><b>{t(!season?'旧存还在|Old stores available|手持ちの在庫あり':ok===b.goods.length?'照这番打算，各项有了来路|If the plan works, each has a source|計画どおりなら各品に入手先あり':'缺项|Unfilled orders|不足')}　{!season||ok===b.goods.length?'':b.goods.length-ok}</b>{t(b.note)}</Notice>
  </>
 }

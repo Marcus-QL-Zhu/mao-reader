@@ -12,9 +12,11 @@ import {preface} from './preface'
 import {Fold} from './Fold'
 import {SeeAlso} from './SeeAlso'
 import {Agreement} from './Agreement'
-import {entryText,outlineStarts} from './contents'
+import {bookIntroduction,entryText,firstText,outlineStarts} from './contents'
 import {Sketch,SketchLink,sketches} from './Sketches'
 import {studies} from './studies'
+import {linkOffset} from './sourceReturn'
+import {shortReturn} from './readings'
 import {Study,StudyBack} from './Study'
 import './fold.css'
 import {cut} from './Cabinet'
@@ -56,11 +58,15 @@ function bodyText(id:string,i:number,l:Lang,soft:boolean,see:(n:number,variant?:
 }
 const comparisonCopy='https://ebook.theorychina.org.cn/ebook/upload/storage/files/2022/07/26/ce338174299cae528b65e87a9ba78a5164510/files/basic-html/page'
 const editorialNotes:Record<string,number[]>={
- 'v2-06':[57],'v2-10':[29],'v2-26':[1],'v2-37':[17],'v2-39':[0,9],'v3-09':[8],
+ 'v1-02':[123],'v2-06':[57],'v2-10':[29],'v2-26':[1],'v2-37':[17],'v2-39':[0,9],'v3-09':[8],
  'v3-23':[1],'v3-28':[0],'v3-30':[3],'v4-12':[3],'v4-63':[0],'v4-69':[20]
 }
 function EditionDetail({id,n}:{id:string;n:number}){
  const {t,examine}=useInk()
+ if(id==='v1-02'&&n===123)return <aside className="edition-detail">
+   {t('校读　“新序?杂事”中的问号，参校本作间隔号。《新序》是书名，“杂事”是篇名。|Textual note　The question mark in 新序?杂事 stands where the comparison edition has a middle dot separating the book title Xin Xu from the chapter title Miscellaneous Anecdotes.|校記　底本の「新序?杂事」は参照した版では「新序·杂事」。中点の前が書名、後ろが篇名。')}{' '}
+   <a href="https://ebook.theorychina.org.cn/ebook/upload/storage/files/2022/07/26/a997a10380dffb8e19c75716cb048b8e28653/files/basic-html/page60.html" target="_blank" rel="noopener noreferrer">{t('核对第一卷第44页|Compare vol. I, p. 44|第一巻44頁を参照')} ↗</a>
+ </aside>
  if(id==='v2-26'&&n===1)return <aside className="edition-detail">
    {t('校读　底本写作“文化人和青年学习”。参校本末字为“生”，英日译文按“青年学生”译。|Textual note　The supplied text reads 青年学习. The comparison copy reads 青年学生, “young students”. Both translations follow that reading.|校記　底本の「青年学习」は、対校本の「青年学生」に従って訳した。')}{' '}
    <a href={comparisonCopy+'334.html'} target="_blank" rel="noopener noreferrer">{t('核对第二卷第662页|Compare vol. II, p. 662|第二巻662頁を参照')} ↗</a>
@@ -169,15 +175,44 @@ export function Reader(){
  const guide=preface(a), sketch=sketches[id],study=studies[id]
  const sourceActivity=route.returnStudy&&(studies[route.returnStudy]||sketches[route.returnStudy])
  const [expandedStudy,setExpandedStudy]=useState(false)
+ const [inSheet,showFirst]=useState(false)
+ useLayoutEffect(()=>{
+   const pane=scroll.current
+   const sheet=pane?.querySelector<HTMLDetailsElement>('#deskwork,#reading-plate')
+   if(!sheet||!pane)return
+   const measure=()=>{
+     if(!pane.clientHeight)return
+     const y=linkOffset(sheet)
+     showFirst(sheet.open&&y<=pane.clientHeight*.4&&y+sheet.offsetHeight>=Math.min(100,pane.clientHeight*.32))
+   }
+   const size=new ResizeObserver(measure)
+   size.observe(sheet);size.observe(pane)
+   pane.addEventListener('scroll',measure,{passive:true})
+   sheet.addEventListener('toggle',measure)
+   measure()
+   return ()=>{size.disconnect();pane.removeEventListener('scroll',measure);sheet.removeEventListener('toggle',measure)}
+ },[id])
+ const startText=()=>{
+  const sheet=scroll.current?.querySelector<HTMLDetailsElement>('#deskwork,#reading-plate')
+  if(!sheet)return
+  const top=linkOffset(sheet)
+  read(id,firstText(id),true,sketch?{kind:'sketch',index:0,top,fromBar:true}:{kind:'study',line:0,top,fromBar:true})
+ }
  const toc=useMemo(()=>outlineStarts(id),[id])
  const refIndex=useMemo(()=>endnotes(id,blocks),[id])
  const readlines=useMemo(()=>blocks.map(([kind,raw],n)=>{
    const foot=kind==='note'||includedNote(id,n)>=0
    const entry=nearby(id,n)
+   const introduction=bookIntroduction(id,n)
+   const afterIntro=n===1&&firstText(id)===1
    const see=(target:number,issue?:NoteVariant)=>examine([id,target<0?n:target],issue)
    const m=mem.marks[linkKey(id,n)]
-   return <section key={n} ref={el=>{rows.current[n]=el}} data-block={n} className={'text-block'+(foot?' foot':'')+(kind==='h'?' heading':'')+(route.at===n&&n?' located':'')}>
+   return <section key={n} ref={el=>{rows.current[n]=el}} data-block={n} className={'text-block'+(foot?' foot':'')+(kind==='h'?' heading':'')+(afterIntro||(introduction&&n>0)?' origin-break':'')+(route.at===n&&n?' located':'')}>
     <button className={'number'+(m?' marked':'')} aria-label={t(ui.note)+' '+(n+1)} onClick={()=>examine([id,n])}>{m?.favorite?<BookmarkCheck/>:m?.note?<NotebookPen/>:n+1}</button>
+    {introduction&&<div className="source-caption" data-text-origin="editors">{t(n===0?
+      '原书题解　·　正文从 § 2 起|Editors’ note in the book · Text starts at § 2|原書の解題・本文は § 2 から':
+      '原书题解|Editors’ note in the book|原書の解題')}</div>}
+    {afterIntro&&<div className="source-caption" data-text-origin="author">{t('正文|Text|本文')}　·　{issued(a.date,l)}</div>}
     <div className="cols">
      <div className="lang-block" lang={locales[l]}>{bodyText(id,n,l,mem.breaks,see,refIndex)}</div>
      {pairL&&<div className="lang-block parallel" lang={locales[pairL]}>{bodyText(id,n,pairL,mem.breaks,see,refIndex)}</div>}
@@ -185,7 +220,7 @@ export function Reader(){
     {editorialNotes[id]?.includes(n)&&<EditionDetail id={id} n={n}/>}
     {(foot||/(?:参看|见)本[书卷]/.test(raw))&&<SeeAlso id={id} n={n}/>}
     {sketch?.at===n&&<Sketch spec={sketch}/>}
-    {study?.sources.some(([i])=>i===n)&&<StudyBack spec={study}/>}
+    {study&&(guide.pair.focus[0]===n||study.sources.some(([i])=>i===n))&&<StudyBack spec={study}/>}
     {m?.note&&<button className="memo" onClick={()=>examine([id,n])}><NotebookPen/> {cut(m.note,'',94)}</button>}
     {!!entry.length&&<div className="inset">{entry.map(({visit:k,step})=><button key={k} data-walk={trail[k].id} onClick={()=>enter(k,step,n)}>
      <img loading="lazy" width="52" height="34" src={plate(trail[k].art)} alt=""/>
@@ -265,7 +300,7 @@ export function Reader(){
  const noteId=noteRef?.[0]==='note'?noteRef[1].match(/^〔(\d+)〕/u)?.[1]:undefined
  const span=a.date.match(/\/(\d{4})(?:-|$)/)?.[1]
  const year=a.date.slice(0,4)+(span&&span!==a.date.slice(0,4)?'–'+span.slice(-2):'')
- const where=[['I','II','III','IV'][a.vol-1]+' · '+num(a.order),year,noteRef?.[0]==='note'?t('编注|Note|編注')+(noteId?' '+noteId:''):''].filter(Boolean).join('  ·  ')
+ const where=[['I','II','III','IV'][a.vol-1]+' · '+num(a.order),year,line>0&&bookIntroduction(id,line)?t('题解|Note|解題'):noteRef?.[0]==='note'?t('编注|Note|編注')+(noteId?' '+noteId:''):''].filter(Boolean).join('  ·  ')
  const sceneCaption=t(mem.moments[visit.id]!==undefined?'上次|Last|前回':'相关|Related|関連')+' '+num(route.visit+1)
  const related=trail[guide.scene]
  const previous=tables.meta[idx-1],next=tables.meta[idx+1]
@@ -292,7 +327,7 @@ export function Reader(){
      {l!=='zh'&&<p className="draft">{t(ui.translation)}</p>}
      <div className="orientation">
       <div>
-       <small>{t('编者按　·　时代背景|Editor’s note · Setting|編者より・時代背景')}</small>
+       <small>{t('本版导读　·　写作缘起|Reader’s guide · Why this piece was written|本版の解説・執筆の背景')}</small>
        <p>{t(guide.text)}</p>
        <div><button onClick={()=>open('map')}><MapIcon/>{t('时局图|Map|地図')}</button>
        <button onClick={()=>open('outline')}><Search/>{t('查词与目录|Terms & outline|用語と目次')}</button>
@@ -318,7 +353,8 @@ export function Reader(){
    <div className="after-book"/>
   </div>
   <nav className="book-foot">
-   {sourceActivity?<button data-back data-cross-return className="return-study" title={t(sourceActivity.title)} onClick={()=>history.back()}><CornerUpLeft/><span>{t('回互动|Activity|体験へ')}</span></button>:
+   {inSheet&&!sourceActivity?<button data-start-text className="return-study" title={t(a.titles)} onClick={startText}><BookOpen/><span>{t('读正文|Read text|本文へ')}</span></button>:
+    sourceActivity?<button data-back data-cross-return className="return-study" title={t(sourceActivity.title)} onClick={()=>history.back()}><CornerUpLeft/><span>{t(shortReturn(route.returnStudy!))}</span></button>:
     study&&expandedStudy?<StudyBack spec={study} bar/>:<button data-back onClick={back} aria-label={sceneCaption+' · '+t(visit.name)} title={t(mem.moments[visit.id]!==undefined?'上次行程|Last scene|前の場面':'相关现场|Related scene|関連場面')+' · '+t(visit.name)}><CornerUpLeft/><span className="scene-short">{sceneCaption}</span><span className="scene-long">{t(visit.name)}</span></button>}
    <button className="first" onClick={()=>read(id,0)}>{t('篇首|Top|冒頭')}</button>
    <PositionControl max={max}/>
@@ -438,9 +474,9 @@ export function Outline(){
    {rows.map(n=>{
     const s=q?atText([id,n],lang):entryText(id,n,lang)
     const active=q?n===line:n===current
-    const label=n===blocks.length-1&&blocks[n][1].startsWith('（')&&blocks[n][1].trimEnd().endsWith('）')
+    const label=bookIntroduction(id,n)
     return <button className="heading-link" key={n} ref={active?marker:null} data-contents-at={n} onClick={()=>read(id,n,true)} aria-current={active?'location':undefined}>
-     <small>{n+1}</small><span>{!q&&label&&<b>{t('题解|Editorial introduction|解題')}</b>}
+     <small>{n+1}</small><span>{!q&&label&&<b>{t('原书题解|Editors’ note in the book|原書の解題')}</b>}{!q&&n===1&&firstText(id)===1&&<b>{t('正文|Text|本文')}</b>}
      {cut(q&&!s.toLowerCase().includes(q)?zh(id,n):s,q,lang==='en'?104:52)}
      {!q&&(active||n===next)&&<em>{!active?t('接下来|Next|次の箇所'):n===line?t('正在读|Reading now|いま読んでいる箇所'):
        t('本节开头|Section start|この節の冒頭')+' · § '+(current+1)+'–'+(next??blocks.length)}</em>}</span><ChevronRight/></button>

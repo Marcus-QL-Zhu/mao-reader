@@ -50,9 +50,9 @@ def verify(results, texts):
         assert case not in cases, case
         cases.add(case)
         if kind == 'layout':
-            assert info == {'stops': 66, 'buttons': 132}
+            assert info == {'stops': 66, 'buttons': 130}
         if kind == 'study':
-            assert info == {'studies': 10, 'anchors': 25 if args[1] in (320, 390) else 10}
+            assert info == {'studies': 10, 'anchors': 39 if args[1] in (320, 390) else 20}
     assert (texts['width'], texts['height']) == (320, 568)
     assert len(texts['runs']) == 7
     assert {(x['lang'], x['pair']) for x in texts['runs']} == {

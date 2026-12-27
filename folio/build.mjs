@@ -37,6 +37,14 @@ for(const name of expected){
 }
 for(const k of fs.readdirSync(file('texts')))if(k.endsWith('.json'))texts['texts/'+k]=JSON.parse(read(file('texts/'+k)))
 // Corrections apply to the woodcut edition only.
+const titles=JSON.parse(read('folio/titles.json'))
+const index=texts['texts/index.json']
+for(const [id,revised] of Object.entries(titles)){
+ const row=index.find(work=>work.id===id)
+ if(!row||row.titles[0]!==revised[0]||revised.length!==3||revised.some(s=>!s.trim()))throw Error('Recheck title '+id)
+ row.titles=revised
+}
+text(file('texts/index.json'),JSON.stringify(index))
 const edits=JSON.parse(read('folio/revisions.json'))
 for(const [id,ns] of Object.entries(edits))for(const [at,[check,en,ja]] of Object.entries(ns)){
  if(!texts['texts/zh'+id[1]+'.json'][id][at][1].includes(check)||!en||!ja)throw Error('Recheck source '+id+' '+at)

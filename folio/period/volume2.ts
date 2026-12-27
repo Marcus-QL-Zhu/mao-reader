@@ -17,28 +17,11 @@ export const volume2:Book={
    follow:'明早开仓|Open the storehouse|翌朝、倉を開ける',
    channels:[
     ['在会上说|In session|会議で言う',7,'三个人都在，名册也在。|All three are present, and so is the roll.|三人ともいて、名簿も手元にある。','当场还有核对的工夫。那一户能否领到，须经查实。|There is still time to check. The family’s claim needs verifying.|その場で調べる時間があった。支給されるかは確認次第だ。'],
-    ['散会后私下说|Tell a friend later|散会後に友人だけに言う',2,'熟人也说漏了一家。写名册的人已走了。|Your friend agrees. The clerk has gone home.|知人も漏れに気づいていた。書いた本人は帰った。','设无人转告。两个人都晓得错了，仓前照读的还是旧册。|Suppose neither passes it on. Two people know, but the old list is read at the door.|二人とも伝えなかったとする。二人が知っていても、倉の前で読み上げるのは元の名簿だ。'],
+    ['散会后只跟熟人说|Tell only a friend after the meeting|散会後、同席の知人にだけ話す',2,'熟人也说漏了一家。写名册的人已走了。|Your friend agrees. The clerk has gone home.|知人も漏れに気づいていた。書いた本人は帰った。','设无人转告。两个人都晓得错了，仓前照读的还是旧册。|Suppose neither passes it on. Two people know, but the old list is read at the door.|二人とも伝えなかったとする。二人が知っていても、倉の前で読み上げるのは元の名簿だ。'],
     ['顾情面不提|Spare a colleague|顔を立てて黙る',0,'老同事不至于当众难堪。|An old colleague is spared embarrassment.|古い仲間は恥をかかずにすむ。','同事连补写的机会也没有。被漏掉的一家得自己跑来说明。读到本文第八种，记着这家人。|Your colleague loses the chance to correct it. The family must come and argue its own case. Keep them in mind at the eighth example.|仲間は直す機会を失う。漏れた家の人がわざわざ申し出に来る。この一家を思い浮かべて第八の例を読む。']
    ]}},
- 'v2-04':{title:'合作消息见报以后|After the alliance made the papers|国共合作が紙面に出たあと',
-  prompt:'九月二十九日，工会里来了人，要借报纸抄两党的共同纲领。把桌上四张剪条逐张核过，看看今天能交给来人哪几张。|29 September. A visitor from a trade union wants to copy the two parties’ joint programme from your paper. Check four slips against the record. Which can go home with the visitor today?|九月二十九日、労働組合の人が両党の共同綱領を新聞から写しに来た。机の上の四枚を照合して、今日渡せるものを確かめる。',
-  model:true,
-  more:[
-   [3,'七月交稿，九月见报|July copy, September release|七月に渡し、九月に発表','九月二十二日和二十三日']
-  ],
-  board:{kind:'sorting',
-   clues:['七月交去，九月二十二日中央社发出。|Submitted in July and released by the Central News Agency on 22 September.|七月に提出、九月二十二日に中央通信社が発表。','次日中央社又发一篇谈话。|Another statement crossed the wire the next day.|翌日、談話も配信された。','工会要抄一份由两党共同认可的文件。桌上只有各自的两份。|The union wants a joint programme. You only have separate statements.|組合が求めるのは両党が認めた綱領。机には別々の発表が二つ。','宣言上有两党，工会还等着在厂里公开活动。|Two parties appear in the news. The union is still waiting to organize openly.|発表には両党が登場する。組合は工場での公開活動を待っている。'],
-   heading:'报馆剪存　九月|September cuttings|九月の切り抜き',
-   bins:['已发表|In print|発表済み','仍待办|Still pending|未実現'],
-   notes:[
-    [0,'中共宣言|CPC declaration|共産党の宣言','七月十五日交国民党，中央通讯社到九月二十二日才发表。|Handed to the Kuomintang on 15 July. Its Central News Agency released it on 22 September.|七月十五日に国民党に渡した。中央通信社の発表は九月二十二日。'],
-    [0,'蒋介石谈话|Chiang’s statement|蒋介石の談話','九月二十三日发表。照毛泽东的解读，谈话承认了共产党的合法地位。|Published on 23 September. Mao read it as recognition of the Communist Party’s legal status.|九月二十三日発表。毛沢東は共産党の合法的地位を認めたと読んだ。'],
-    [1,'共同纲领|Joint programme|共同綱領','一方的宣言可以抄到。两党共同承认、正式公布的纲领，本文说还没有。|You can copy one party’s declaration. The article reports no formal publication of a programme endorsed by both.|一方の宣言は写せる。両党が認め、正式に公布した綱領はまだないと本文にある。'],
-    [1,'工农参加|Workers and farmers|労働者と農民の参加','照本文所说，两党合作还没有把广大的工人农民组织起来。|The article says cooperation between the two parties has yet to bring workers and peasants into the movement on a large scale.|本文では両党の合作が広く労働者と農民を組織するまでに至っていないとする。']
-   ],
-   result:'原要抄一份共同纲领，带走的却是两份各自发表的文件。两党合作到了哪一步，正好从这里看。|The visitor came for a joint programme and leaves with two separate statements. That gap measures how far cooperation has gone.|共同綱領を写しに来て、持ち帰るのは別々の発表二枚。そこに合作の到達点が見える。'}},
  'v2-10':{title:'同一个词，两国的责任|One word, different obligations|同じ言葉、二つの国での責任',
-  prompt:'在中国和日本的两份读书笔记上，各写了一个“国际主义”。把两页并排，先看谁的军队越过了国界，再看作者要两国的共产党人各尽什么责任。|Two readers, one in China and one in Japan, have both written “internationalism.” Open their notebooks together. Start with whose army crossed the border, then compare what Mao asks of Communists in each country.|中国と日本、二人の読書ノートに同じ「国際主義」の字がある。二冊を並べ、どちらの軍隊が国境を越えたか、毛沢東が両国の共産党員に何を求めたかを読み比べる。',
+  prompt:'两个国家的共产党人都讲国际主义。把笔记从战场翻到本国，看看作者主张他们各自做什么。|Communists in both countries invoked internationalism. Compare the direction of each army’s march with the duties Mao assigned at home.|両国の共産党員がともに国際主義を唱えた。軍隊の向かう先と、毛がそれぞれの国の党員に求めた行動を読み比べる。',
   model:true,
   board:{kind:'pairing',
    heading:'国际主义|Internationalism|国際主義',
@@ -47,18 +30,18 @@ export const volume2:Book={
     ['战争的方向|Invasion|戦争の方向','一九三八年，日本军队在中国作战。中国各地的人逃难、抵抗。|In 1938 Japanese forces are fighting in China. People flee or resist in towns and villages across China.|一九三八年、日本軍は中国で戦っている。中国各地で人々は逃れ、あるいは抵抗していた。','下令进攻的是本国政府，开去中国的是本国军队。|Your own government orders the advance. Your own country’s troops go to China.|中国に進攻するのは自国の軍隊で、命じるのも自国の政府だ。','把“本国”二字换一面看，赞成本国政府作战，意思恰好相反。|Change the country meant by “our own” and support for its war effort changes meaning.|「自国」が指す国を入れ替えると、自国の戦争を支持することの意味が逆になる。'],
     ['作者的主张|Mao’s argument|著者の主張','为本国抵抗侵略，作者说这就尽了国际主义的责任。|Mao argues that defending China against invasion fulfils an international duty.|中国を侵略から守ることで国際主義の責任を果たすと説く。','作者希望日本共产党人反对本国的侵略，使这场战争归于失败。|He wants Japanese Communists to oppose their own country’s invasion and work for its defeat.|日本の共産党員には、自国の侵略戦争に反対し、それを敗北に導くことを求める。','去年纲领里还提到朝鲜和日本的工农。作者把日本军队和日本人民分开写了。|Last year’s programme also named workers and peasants in Korea and Japan. Mao distinguishes Japan’s army from its people.|前年の綱領には朝鮮と日本の労働者や農民も出てくる。日本軍と日本の人々を書き分けている。']
    ]}},
- 'v2-11':{title:'一纸公文的去处|Where the file goes next|決裁に回す一通の文書',
+ 'v2-11':{title:'一纸公文的去处|Where the file goes next|国民党の承認が要るのはどちらか',
   prompt:'一九三八年，国共两党正在合作。桌上有两件公事。你管发文，试一试一律送批，或由本方径办，看看各耽误了什么。|In 1938 the Kuomintang and the Communists are cooperating. Two files await dispatch. Try sending each for prior approval, then try acting independently.|一九三八年、国共両党は合作中だ。発送する文書が二通ある。両方とも事前承認に回す場合と、自分たちで処理する場合を試す。',
   model:true,
   board:{kind:'contact',
    heading:'两件公事|Two files|二件の公務',
    face:'pass',
-   names:['更改正式番号|Change a designation|部隊の正式な番号変更','召集边区议会|Convene an assembly|辺区議会の招集'],
+   names:['更改正式番号|Change a designation|部隊の正式な呼び名を変更','召集边区议会|Convene an assembly|辺区議会の招集'],
    business:['先送国民党批准|Seek KMT approval|国民党の承認を待つ','本方径办|Act independently|独自に処理'],
    rows:[
     [
-     ['先报|Request first|先に上申','从三个师的番号改成三个军的番号，要别家也照此承认。作者把这件列入先报后办。|Changing the official designation from three divisions to three corps needs recognition from the other side. Mao would seek approval first.|三個師団を三個軍の番号に変えるには相手側の承認も要る。著者は先に申し出る例に挙げた。'],
-     ['两本名册|Two rolls|名簿が二通り','本方公文改了，另一方还照旧名册办事。改番号的目的达不到。|Your copy changes. The other office may still use its old list. The new designation has no common force.|こちらの公文書だけを直しても、相手は元の名簿を使い続けるかもしれない。番号がそろわない。']
+     ['先报|Request first|先に上申','从三个师的番号改成三个军的番号，要别家也照此承认。作者把这件列入先报后办。|Changing the official designation from three divisions to three corps needs recognition from the other side. Mao would seek approval first.|三個師団を三個軍に格上げして呼び名を変える。毛はこの場合、国民党の同意を先に得るべきだと述べた。'],
+     ['两本名册|Two rolls|名簿が二通り','本方公文改了，另一方还照旧名册办事。改番号的目的达不到。|Your copy changes. The other office may still use its old list. The new designation has no common force.|こちらの公文書だけを直しても、相手は元の名簿を使い続けるかもしれない。部隊の呼び名がそろわない。']
     ],
     [
      ['等批|Pending|決裁待ち','照文中的估计，国民党眼下不会同意。议会要等到哪一天，也就说不准了。|In Mao’s view the Kuomintang would withhold consent for now. The assembly could wait indefinitely.|著者の見立てでは国民党はいま同意しない。いつ議会が開けるかも決まらない。'],
@@ -102,12 +85,12 @@ export const volume2:Book={
      [
       ['japan','japan'],
       '日军占太原、上海华界。租界另计。|Japan holds Taiyuan and Chinese-administered Shanghai. The concessions are separate.|日本軍が太原と上海の中国側管轄地を占領。租界は別。',
-      '十二日上海华界沦陷，租界成了“孤岛”。这两枚菱形只记城里失守，四围各县的情形要另查。|On the 12th the Chinese districts of Shanghai fell. The foreign concessions became an isolated enclave. The two diamonds say nothing about the surrounding counties.|十二日に上海の中国側管轄地が陥落し、租界は「孤島」となった。二つの菱は市街だけを示す。周囲の県は別に調べる必要がある。'
+      '十二日上海华界沦陷，租界成了“孤岛”。这两枚菱形只记城里失守，四围各县的情形要另查。|On the 12th the Chinese districts of Shanghai fell. The foreign concessions became an isolated enclave. The two diamonds say nothing about the surrounding counties.|十二日に上海の中国側管轄地が陥落し、租界は「孤島」となった。二つのひし形は市街だけを示す。周囲の県は別に調べる必要がある。'
      ],
      [
       ['japan','japan'],
       '蓝菱形仍标两城。红栏所说的事不限于两城。|Blue diamonds still mark the two cities. The proposal in red reaches beyond them.|青い菱形は両都市。赤い欄の提案は両都市に限らない。',
-      '同一天的延安报告说，民众运动有了进展，统制民众的政策却还没有根本改变。两城失守的战报，量不出各地人能不能结社参加抗战。|That day in Yan’an, Mao reported some progress in popular movements but no basic change in restrictions. A city’s fall cannot tell us whether people elsewhere can organize to resist.|同日の延安での報告は、民衆運動が一歩進む一方、統制政策に根本的な変化はないとした。都市の陥落だけでは各地で人々が団結して抗戦に加われるかはわからない。'
+      '毛泽东在十二日的报告中说，城池相继失守，专靠政府和军队难以为继。地方民众虽有行动，仍受统制。红栏列的是他要求改变的事，地图的蓝记号只说占城。|On the 12th Mao argued that the loss of cities exposed the limits of relying on government and army alone. People were mobilising under restrictions. Red marks his proposal. Blue marks cities under occupation.|十二日の報告で毛は、都市の相次ぐ陥落に政府と軍だけに頼る抗戦の限界を見た。住民の活動にはなお制約があった。赤は毛の提案で、青は都市の占領を表す。'
      ]
     ]
    ]}},
@@ -118,8 +101,9 @@ export const volume2:Book={
    [60,'三种地区|Three kinds of territory|三つの地域','双方争夺的中间地带']
   ],
   board:{kind:'village'}},
- 'v2-12':{title:'同省的两块地盘|Two centres of power in Hunan|一省に並び立つ二つの勢力',
-  prompt:'一九三八年讲到从前军阀的地盘。把日历退回一九二六年六月，循湘江找长沙、衡阳两处。先把省名写上，再把各处能调兵、能发号令的人写上。|In 1938 Mao looks back at the warlords. Turn to June 1926. Find Changsha and Hengyang along the Xiang River. Mark the province first, then the men who could give orders in each place.|一九三八年に著者が振り返った軍閥の割拠。一九二六年六月に戻って湘江沿いの長沙と衡陽を探す。省名を記し、次にそれぞれの土地で命令を出せた人物を記す。',
+ 'v2-12':{sourceExample:true,title:'同省的两块地盘|Two centres of power in Hunan|一省に並び立つ二つの勢力',
+  prompt:'文中说，湖南的谭延闿当了省长，还要兼督军掌兵。编者另据湖南北伐史料，取长沙、衡阳作例。在六月、七月之间切换，再对看两地谁驻军、谁发号令。|Mao recalls how Tan Yankai in Hunan insisted on military command as well as the civil governorship. To illustrate this, the editors draw on accounts of the Northern Expedition in Hunan. Compare the garrisons and chains of command in Changsha and Hengyang in June and July 1926.|湖南で省長と督軍の兼任を望んだ譚延闓の話が本文に出てくる。ここでは別に湖南の北伐史料を使う。一九二六年六月と七月を切り替え、長沙と衡陽の駐屯軍と命令系統を見比べる。',
+  more:[[14,'谭延闿要兼督军|Why Tan wanted military command too|譚延闓と督軍の兼任','谭延闿']],
   references:[
    ['湖南省政府 · 湖南与北伐|Hunan provincial history · Northern Expedition|湖南省政府・湖南と北伐','https://www.hunan.gov.cn/topic/fdbnlqhxzc/hxcbns/202106/t20210616_19553094.html']
   ],
@@ -166,28 +150,13 @@ export const volume2:Book={
      [
       ['republic','republic'],
       '国民革命军北进。|The National Revolutionary Army moves north.|国民革命軍が北上。',
-      '七月中旬长沙已开欢迎北伐军的大会。两城同在北伐军一方，乡间政权怎样，还须另读湖南农运的调查。|By mid-July Changsha was welcoming the expedition. Both cities are on the same side. For village authority we need the Hunan investigation as well.|七月中旬、長沙では北伐軍の歓迎大会が開かれた。両市は同じ側になったが、村の権力は湖南農民運動の調査も読んで確かめたい。'
+      '七月中旬，长沙已开欢迎北伐军的大会。省名照旧，调兵发令的人已换。再看一九三八年讲的军事问题，单凭省名认权力的归属，是要认错的。|By mid-July Changsha was welcoming the Northern Expedition. The province kept its name but command changed hands. A provincial boundary alone tells us little about the power Mao discussed in 1938.|七月半ば、長沙では北伐軍の歓迎大会が開かれた。省名は同じでも指揮する者は変わった。一九三八年の軍事をめぐる議論に戻ると、省名だけで権力のありかを決める危うさがわかる。'
      ]
     ]
    ],
    map:['jun26','wu']}},
- 'v2-13':{title:'谁先上街，谁接着来|Who first took to the streets?|街頭に立った人、後に続いた人',
-  prompt:'给五四二十周年的展览写图说。先把北京学生放回五月四日的街头，再添工人、商人和农民。末一栏记一九三九年的判断，不能拿来作当日点名册。|Write captions for a twentieth-anniversary exhibition. Put the students back on the streets of Beijing, then add workers, merchants and peasants. The last caption gives Mao’s judgement in 1939. It cannot serve as the roll for 4 May.|五・四運動二十周年の展示に説明をつける。まず北京の学生を五月四日の街頭に戻し、労働者、商人、農民を加える。最後の段は一九三九年の評価。当日の参加者名簿とは区別する。',
-  more:[
-   [6,'北京街头到六月以后|From Beijing to the June protests|北京の街頭から六月以降へ','北京学生游行示威']
-  ],
-  board:{kind:'roster',
-   heading:'五四纪念展|May Fourth exhibition|五・四記念展',
-   lists:['1919 · 5 · 4　北京|4 May 1919 · Beijing|一九一九年五月四日　北京','六月以后参加的各方举例|Examples of wider participation in June|六月に広がった参加の例','1939　作者所说的根本力量|1939 · Mao’s fundamental forces|一九三九年　著者のいう根本の力'],
-   cards:[
-    ['北京学生|Beijing students|北京の学生','巴黎和会上山东权益的处置，激起学生抗议。正文把知识分子列为首先觉悟的人。|Students protested the settlement of Shandong’s fate at Paris. Mao calls intellectuals the first to awaken.|パリ講和会議での山東権益の処理に学生たちが抗議した。本文では知識人が先に目覚めたとする。',1],
-    ['工人|Workers|労働者','工人的名字在后两栏都出现。参加运动是一件事，作者给他们的政治地位又是一件事。|Workers appear twice. Their participation and the political role Mao assigns them are separate claims.|二つの欄に名が出る。参加した事実と、著者が与えた政治的な位置づけは別の事柄だ。',6],
-    ['商人|Merchants|商人','商人参加，运动的范围扩大了。本文列工农兵学商，另提工农两项。|Merchants joined as the movement spread. The article lists a wide coalition, then singles out workers and peasants.|商人も加わって運動が広がった。本文は幅広い参加者を列挙し、さらに労働者と農民を取り出す。',2],
-    ['农民|Peasants|農民','作者把农民列入民主革命的根本力量。不能据此添写当天北京游行的名单。|Mao sees peasants as fundamental to the democratic revolution. This does not put them on the Beijing march that day.|民主革命の根本の力に農民を挙げている。それを根拠に当日の北京の行進に書き加えることはできない。',4]
-   ],
-   finish:'第一行记发端，末一行论革命靠谁。两行隔着二十年。|The first caption identifies a beginning. The last is an argument about who could carry a revolution, twenty years later.|一段目は始まりの記録、最終段は革命を誰が担うかの議論。間に二十年がある。'}},
  'v2-14':{title:'纪念会散场|The week after the rally|記念集会が終わったら',
-  prompt:'延安五四纪念会散了。你从外地来求学，下一星期有三天空闲。替自己排个日程。去过一处记一笔，同那里的人办了件事，再记一笔。|The May Fourth rally in Yan’an is over. You came here to study. Plan three free days next week. Keep separate notes of places visited and work done with the people there.|延安の五・四記念集会が終わった。学びに来たあなたには来週三日空きがある。訪ねた先と、そこで誰かと一緒にした仕事を分けて記す。',
+  prompt:'五四纪念会散了。你到延安来求学，替自己排三天日程。日记上，去过哪里都记着。再看看同工人、同农民，究竟一道办过哪件事。|You came to Yan’an to study. After the May Fourth rally, plan three days. The diary shows where you went. What did you actually do with workers and with farmers?|延安へ学びに来たあなたは、五四記念集会のあと三日分の予定を組む。日記には訪問先が残る。労働者や農民と一緒に何をしたかも確かめよう。',
   model:true,
   board:{kind:'diary',
    heading:'下星期的日记|Next week’s diary|来週の日記',
@@ -215,36 +184,9 @@ export const volume2:Book={
     ]
    ],
    marks:['同工人共事|Worked with workers|労働者との共同作業','同农民共事|Worked with farmers|農民との共同作業'],
-   verdict:['三个地方都到了。若照讲演中说的“结合”二字来查，日记里还找不出一道办的事。|Three places visited. The diary still has no example of the joint work Mao asks for.|三か所を訪ねた。講演のいう「結びつき」に当たる共同作業はまだ日記に見つからない。','这一星期同一方面的人办了事。多跑一次地方，未必多结一层关系。|You have worked with one group. An extra visit need not make a new connection.|一方の人々と一緒に仕事をした。訪問を増やすだけで新たな関係ができるとは限らない。','同工人、同农民一道办的事各有一件。把它同原文所说延安青年开荒的事对读。一个星期还看不出往来能否长久。|You have worked with both workers and farmers. Compare it with the land reclamation in the speech. A week cannot tell us which ties will last.|労働者とも農民とも仕事をした。講演の延安の青年の開墾と読み比べたい。一週間で関係の長続きまではわからない。']}},
- 'v2-15':{title:'两个“和”字|Two meanings of peace|二つの「和」',
-  prompt:'校样上两个“和”字，一个要反对，一个要争取。排字时落了两行。先补年月，再补谈判的两方。|One proof rejects peace and the other seeks it. Two lines of type have gone missing. Restore the dates, then the parties to the talks.|校正刷りに「和」の字が二つ。一方は反対し、もう一方は求めている。抜けた年月と交渉の両当事者を順に戻す。',
-  board:{kind:'restore',
-    compare:['同是一个和字，两张校样都缺交涉的对象。|The word is the same. Neither proof tells you who is across the table.|同じ和の字でも、交渉相手がまだ見えない。','六年过去。先后有了，两张桌上各坐着谁还空着。|Six years apart. We know when, but the chairs are still empty.|六年の隔たりがある。前後はわかるが席は空白だ。','外敌与内战的区别已显出来。把时间补上，看战事变在何处。|The distinction between invasion and civil conflict is visible. Restore the dates to see the change.|外からの侵略と内戦の違いが見えた。日時を戻して戦局の変わり目を見よう。','前一次还在抵抗日本的进攻。后一次日本已经投降，要避免的是国共内战。点开另一卷的谈判记录，还能看见协议和战事同时存在。|First came a war against invasion. By the second date Japan had surrendered and the aim was to avert civil war. Volume IV describes an agreement and fighting at the same time.|一方は日本の侵攻に抵抗する時期。もう一方は日本が降伏し、国共内戦を避けようとする時期。第四巻では協定と戦闘が並ぶ。'],
-   heading:'两张校样|Two proofs|校正刷り二枚',
-   keys:['补年月|Restore dates|年月を戻す','补双方|Name the parties|当事者を戻す'],
-   pages:[
-    ['反对求和|Reject a call for peace|講和に反対','1939 · 6|June 1939|一九三九年六月','中国与侵华日军一方|China and the invading Japanese power|中国と侵略を進める日本','在本文里，作者认为这时求和将走到对日投降。|Mao argues that making peace now would lead to surrender to Japan.|このときの和平は日本への降伏につながると著者は論じた。'],
-    ['争取和平|Work for peace|平和を求める','1945 · 10|October 1945|一九四五年十月','重庆谈判中的国共两党|Kuomintang and Communists in Chongqing|重慶で交渉する国共両党','抗战胜利以后，签了协议，国内的战事却没有就此停下。|After Japan’s defeat an agreement was signed, but fighting inside China continued.|日本の敗戦後、協定は結ばれたが、国内の戦闘は続いた。']
-   ]}},
- 'v2-16':{title:'平江案卷缺的几页|The missing pages of the Pingjiang file|平江事件の記録にないもの',
-  prompt:'八月一日，延安开追悼会。手里的材料有当天的演说，也有后来加的注释。替平江死者立一宗案卷，遇到只有指控、还没有原件的地方，留个空。|At the memorial in Yan’an on 1 August, compile a file for the dead at Pingjiang. The speech and a later note are in front of you. Leave space where an allegation has no accompanying document.|八月一日、延安での追悼会。平江で亡くなった人々の記録を作る。当日の演説と後年の注を分け、告発だけで原文書のない所は空けておく。',
-  more:[
-   [6,'后来编注所指的命令|The order named in the later note|後の注が挙げた命令','蒋介石的秘密命令']
-  ],
-  board:{kind:'sorting',
-   clues:['会上点了涂正坤、罗梓铭两个人的名字。|Tu Zhengkun and Luo Ziming are named at the memorial.|追悼会で塗正坤と羅梓銘の名を挙げた。','讲演人说军队奉命，背后还有指使的人。|The speaker charges that others gave the soldiers their orders.|演説者は軍に命じた者がいると指摘した。','篇末注〔1〕列出人数、地名、部队番号。|Note 1 supplies a count, place and army designation.|篇末の注〔1〕に人数、地名、部隊番号がある。','要找签发人和签发字样，手里只有别人的转述。|You want the signature and wording. All you have is an account of them.|署名と文言を求めても伝聞しかない。','追悼会上还在追问，案子有法官过问没有。|The speaker is still asking if a judge has taken up the case.|追悼会で裁判官が取り上げたかなお尋ねている。'],
-   heading:'六月十二日至八月一日|12 June to 1 August|六月十二日から八月一日',
-   bins:['讲演所述|Speech|演説での記述','后来编注|Later annotation|後年の注','缺原件或答复|Documents outstanding|原本・回答なし'],
-   notes:[
-    [0,'遇难者|The dead|犠牲者','文中举涂正坤、罗梓铭，地点在湖南平江的新四军通讯处。|The speech names Tu Zhengkun and Luo Ziming at the New Fourth Army liaison office in Pingjiang, Hunan.|演説は湖南平江の新四軍連絡所の塗正坤と羅梓銘らを挙げる。'],
-    [0,'会场的指控|Allegation|演説の告発','毛泽东把矛头指向他所说的反动派，并指控他们听命于日本和汪精卫。|Mao accuses those he calls reactionaries of acting on orders from Japan and Wang Jingwei.|著者は自分が反動派と呼ぶ者が日本と汪精衛の命に従ったと非難した。'],
-    [1,'注中人名|Name in the note|注の人名','注〔1〕说嘉义镇六人遇害，把命令归于蒋介石，指明国民党第二十七集团军。|Note 1 records six deaths in Jiayi, attributes the order to Chiang Kai-shek and names the Kuomintang’s 27th Army Group.|注〔1〕は嘉義鎮の死者を六人、命令を蒋介石によるものとし、国民党第二十七集団軍を挙げる。'],
-    [2,'命令原件|Order itself|命令書原本','本篇没有附命令原件。事后编注同当时签发的命令须分开。|The order itself is not attached. A later note and a signed order are different records.|命令書の原本は添えられていない。後年の注と当時の命令書は分ける。'],
-    [2,'调查与处理|Inquiry and ruling|調査と処分','演说人说到八月一日仍未见法官过问。这里没有可填的判决。|The speaker says he has seen no judicial inquiry by 1 August. No verdict is supplied.|演説では八月一日まで裁判官が取り上げた形跡がないという。判決は載っていない。']
-   ],
-   result:'抗日的军人在后方遇害。讲演人追问的是同在一个抗战阵线里，出了这样的事，法律为什么管不到。|Men fighting Japan were killed in the rear. Mao asks why the law failed to reach a killing within the united front.|抗日軍の人々が後方で殺された。同じ抗日戦線で起きた事件になぜ法の手が届かないのか。これが演説での追及だった。'}},
+   verdict:['三个地方都到了。若照讲演中说的“结合”二字来查，日记里还找不出一道办的事。|Three places visited. The diary still has no example of the joint work Mao asks for.|三か所を訪ねた。講演のいう「結びつき」に当たる共同作業はまだ日記に見つからない。','这一星期同一方面的人办了事。多跑一次地方，未必多结一层关系。|You have worked with one group. An extra visit need not make a new connection.|一方の人々と一緒に仕事をした。訪問を増やすだけで新たな関係ができるとは限らない。','工人、农民两方面都有人同你办过事。把它同原文所说延安青年开荒的事对读。一个星期还看不出往来能否长久。|You have worked with both workers and farmers. Compare it with the land reclamation in the speech. A week cannot tell us which ties will last.|労働者とも農民とも仕事をした。講演の延安の青年の開墾と読み比べたい。一週間で関係の長続きまではわからない。']}},
  'v2-17':{title:'记者截稿以前|Before the correspondent files|記者の締め切りまで',
-  prompt:'九月一日，替《新华日报》整理一次谈话。协定已经签字。你动笔说中国的战局进到了相持，须把答话中两个“条件”一并发去。试删其一，看哪句话失了根据。|1 September. Prepare an interview for Xinhua Daily. The pact has been signed. Try reporting a strategic stalemate in China with one of the two conditions in the answer left out.|九月一日、『新華日報』の談話を整理する。条約の調印は済んだ。中国の戦局が戦略的対峙の段階に入ったと打電するとき、答えの二条件を一つずつ抜いてみる。',
+  prompt:'九月一日，替《新华日报》整理一次谈话。协定已经签字。你动笔说中国的战局进到了相持，须把答话中两个“条件”一并发去。试删其一，看哪句话失了根据。|1 September. You are writing for the New China Daily. The pact is signed. Can you report that the war in China has reached a stalemate if either of the two conditions in Mao’s answer is missing?|九月一日、記者が原稿に書くのは条約の調印と、中国の戦局についての毛の判断だ。「日本の困難が増す」「中国が妥協しない」を一つずつ外し、どちらの項目が書けなくなるかを見てみよう。',
   more:[
    [14,'正面相持，敌后吃紧|Front settles, fighting intensifies in the rear|正面で対峙、敵後では激化','敌后斗争的局面就要紧张'],
    [25,'协定签字日|Date of signature|調印日','八月二十三日']
@@ -259,7 +201,7 @@ export const volume2:Book={
    ],
    record:'正面两军相持了，敌后的战斗反会加紧。这也是答话里的估计。报上若只写一个“停”字，乡间读者怕要摇头。|Mao expects fighting behind Japanese lines to intensify as the front settles. A reader living there might well object to a headline saying the war had stopped.|正面で両軍が対峙すれば、日本軍後方では戦闘が激しくなるという見通しだ。戦いが止まると見出しに書けば、現地の読者は首をかしげるだろう。'}},
  'v2-18':{title:'撤销一个机关以后|If the office closes|役所を廃したら',
-  prompt:'三位记者问，既要统一，边区政府可否撤销。你替外地来的教员办一张证明，又替农家递一份保地的呈文。试着收掉一枚印，再看前一年布告上还有谁署名。|Three reporters ask if unity requires abolishing the Border Region government. A visiting teacher needs a permit and a farm family seeks protection for its land. Remove one seal and check who else signed last year’s notice.|記者三人が、統一するなら辺区政府を廃止すべきかと尋ねた。外から来た教師の証明書と農家の土地保護の願いを扱う。印を一つ外し、前年の布告のもう一人の発行者を確かめる。',
+  prompt:'三位记者问，既要统一，边区政府可否撤销。你替外地来的教员办一张证明，又替农家递一份保地的呈文。试着收掉一枚印，再看前一年布告上还有谁署名。|Three reporters ask if unity requires abolishing the Border Region government. A visiting teacher needs a permit and a farm family seeks protection for its land. Remove one seal and check who else signed last year’s notice.|記者三人が、統一するなら辺区政府を廃止すべきかと尋ねた。外から来た教師の証明書と農家の土地保護の願いを扱う。印を一つ外し、前年の布告を辺区政府と一緒に出した機関を確かめる。',
   model:true,
   externals:[['v2-07',1,'第一条保护的土地|Land covered by clause one|第一条が保護する土地','属于边区管辖地域内']],
   compare:['v2-07',3,'两机关都可出具的证明|Who can issue a certificate|どちらも発給できる証明書','本府或本处同意'],
@@ -267,11 +209,11 @@ export const volume2:Book={
    heading:'两枚印的布告|A notice with two seals|二つの印の布告',
    face:'pass',
    names:['外来教员|Visiting teacher|外来の教師','分过地的农家|Farm family|分配を受けた農家'],
-   business:['两印都在|Both offices|両機関あり','撤政府一印|Remove the civil seal|政府の印を外す','两处俱撤|Remove both|両方を外す'],
+   business:['两印都在|Both offices|両機関あり','撤政府一印|Remove the civil seal|政府の印を外す','假如两处俱撤|Suppose both offices close|仮に両方を廃止'],
    rows:[
     [
-     ['有处可投|Receivable|提出先あり','到边区停留活动，布告第三条要有边区政府或八路军后方留守处的同意和证明。|To stay and work, clause three requires consent and a certificate from the government or the Eighth Route Army’s rear headquarters.|滞在して働くには第三条により辺区政府または八路軍後方留守処の同意と証明が要る。'],
-     ['另有一处|One remains|別の窓口あり','布告用的是“或”字。尚可到留守处去申请，并非一定能获准。|The notice says “or”. The teacher can still apply at rear headquarters, with no guarantee of approval.|布告は「または」と書く。留守処にも申請できるが、許可が下りるとは限らない。'],
+     ['有处可投|Can apply|提出先あり','到边区停留活动，布告第三条要有边区政府或八路军后方留守处的同意和证明。|To stay and work, clause three requires consent and a certificate from the government or the Eighth Route Army’s rear headquarters.|滞在して働くには第三条により辺区政府または八路軍後方留守処の同意と証明が要る。'],
+     ['另有一处|One remains|別の窓口あり','照布告的“或”字，教员还可以找留守处申请。能开一张证明，能不能代替边区政府组织抗日？翻到答记者的第二十一段。|The notice says “or”. The teacher can still apply at rear headquarters. Could an office able to issue a permit also take over the government’s job of organising resistance? See §21.|布告には「または」とある。教員は留守処に申請できる。証明書を出せる留守処が、辺区政府に代わって抗日活動をまとめられるのか。答えは第21段にある。'],
      ['无原收件处|No listed office|宛先なし','两处全撤又不指定接办处，照这张布告找不到发证明的人。|Without a successor, neither issuer named in the notice is available.|引継先を決めなければ、布告にある発給先は一つも残らない。']
     ],
     [
@@ -281,40 +223,20 @@ export const volume2:Book={
     ]
    ]}},
  'v2-19':{title:'波兰来电和中国报纸|Polish dispatches on a Chinese desk|ポーランド発の電報と中国の新聞',
-  prompt:'九月二十八日，中国报纸在争论苏军进入波兰的事。把日期、作者辩护的理由、作者对中国的估计分别装袋。另有一页秘密议定书，放在案末，供今天的读者复查。|28 September. Chinese newspapers debate the Soviet entry into Poland. File the dates, Mao’s defence and his forecast for China separately. Keep a later archival comparison out of the day’s news.|九月二十八日、中国の紙面でソ連軍のポーランド侵攻が論じられる。日付、毛沢東の弁護、中国への見通しを別々に綴じる。後から照合できる外交文書は当日の記事と分ける。',
+  prompt:'先读九月的文章，再翻出后来公开的秘密议定书。关于苏军进兵波兰的理由，哪一点得重新考虑？这份文件又能告诉你，中国后来收到了多少援助吗？|Read the September article, then open the secret protocol made public later. How does it affect Mao’s explanation for Soviet troops entering Poland? Can it tell you how much aid China received?|まず九月の文章を読み、のちに公表された秘密議定書を開く。ソ連軍がポーランドに入った理由について、どの説明を考え直す必要があるか。中国がその後受け取った援助の量までわかるだろうか。',
   references:[
    ['美国大屠杀纪念馆 · 波兰遭入侵|USHMM · Invasion of Poland|米国ホロコースト記念博物館・ポーランド侵攻','https://encyclopedia.ushmm.org/content/en/article/invasion-of-poland-fall-1939'],
    ['耶鲁大学文献库 · 秘密附加议定书|Yale Avalon Project · Secret Additional Protocol|イェール大学史料集・秘密追加議定書','https://avalon.law.yale.edu/20th_century/addsepro.asp']
   ],
-  board:{kind:'sorting',
-   clues:['九月一日波兰西部的战事和十七日东面的进兵。|War in western Poland on 1 September and the invasion from the east on the 17th.|九月一日のポーランド西部の戦闘と十七日の東からの侵攻。','著者说，苏军此举意在制止德国东进。|Mao says the Soviet move was meant to stop Germany advancing east.|著者はソ連軍の狙いをドイツの東進阻止とする。','诺蒙坎停战，作者估计援华的可能性增加。|After the Nomonhan ceasefire Mao sees greater scope for aid to China.|ノモンハン停戦後、対中援助の可能性は増すと見る。'],
-   heading:'九月的剪报夹|September press file|九月の新聞綴り',
-   bins:['事件|Events|出来事','作者的辩护|Mao’s defence|著者の弁護','对华估计|Forecast for China|中国への見通し'],
-   notes:[
-    [0,'德军、苏军|Two armies|ドイツ軍とソ連軍','九月一日德军侵入波兰。十七日苏军从东面侵入。日期可查页末资料。|German forces invaded Poland on 1 September. Soviet forces invaded from the east on the 17th. See the sources below.|九月一日にドイツ軍が、十七日にソ連軍が東からポーランドに侵攻した。日付は下の史料で確認できる。'],
-    [1,'苏军的目的|Soviet motives|ソ連軍の目的','毛泽东称苏军要解放受压迫的民族，并制止德国东进。这是他给出的理由。本文没有波兰居民的证词。|Mao argues that Soviet forces aimed to free oppressed peoples and halt German expansion eastwards. The article gives no testimony from residents of Poland.|毛沢東は、被抑圧民族の解放とドイツの東進阻止を理由に挙げた。本文にポーランド住民の証言はない。'],
-    [2,'中国的外援|Aid to China|中国への援助','有读者担心诺蒙坎停战后苏联不再援华。毛泽东估计援助可能增加。这一段没有列实际交付的物资。|Some feared Soviet aid might end after the Nomonhan ceasefire. Mao expected more scope for aid. There is no inventory of deliveries here.|ノモンハン停戦でソ連の援助が途絶えると心配する人に、著者は援助の可能性は増すと答えた。引渡しの明細はない。']
-   ],
-   result:'今日复查　八月二十三日的秘密附加议定书已谈到两国在波兰划分势力范围。本文没有给读者这份文件。把它同第二袋对读，苏军行动的动机须另作考察。|Archival check today · The secret protocol of 23 August already addressed a division of spheres in Poland. The article did not give readers this document. Compare it with the defence in the second file when weighing Soviet motives.|今の史料で照合　八月二十三日の秘密追加議定書は、すでにポーランドにおける勢力圏の分割に触れていた。本文には示されていない。二つ目の綴りと合わせてソ連の動機を考えたい。'}},
- 'v2-20':{title:'一本给党内人看的刊物|A journal for Party members|党内に配る雑誌',
-  prompt:'一九三九年十月，编一本党内刊物。新同志带来疑问，老支部也来约稿。纸只够先印两篇。编定以后，看看下一期欠谁一篇。|October 1939. A new member sends a question and an old branch requests an article. You have paper for two pieces in an internal journal. Print the issue and see who must wait.|一九三九年十月、党内誌を編集する。新しい党員から質問があり、古い支部も記事を求めてきた。紙は二篇分。どの原稿を次号に回すか決めよう。',
-  model:true,
-  more:[[6,'前线配合友军|Alongside allied troops|前線での友軍との協力','配合友军同敌人']],
-  board:{kind:'docket',
-   cap:2,
-   full:'纸只够印这两篇。要换稿，先撤下一篇。|The paper will take just these two articles. Remove one before substituting another.|紙は二篇で尽きる。差し替えるには一篇下ろす。',
-   minimum:2,
-   heading:'《共产党人》试排目录|The Communist · trial contents|『共産党人』仮目次',
-   done:'付印|In print|入稿',
-   action:['印出这一期|Print this issue|今号を印刷','拆版重排|Reset the type|組み直す'],
-   tasks:[
-    ['给新支部的入门一课|First lesson for a new branch|新支部の入門講座','新党员读到，人数加多以后，组织还有许多地方要巩固。|New members see how much work remains after recruitment.|党員を増やした後も組織を固める仕事が残るとわかる。','新成立的支部还等着头一份材料。|New branches still lack their first reading.|発足した支部は最初の教材を待っている。'],
-    ['老党员谈两次合作|Veterans on two alliances|古参党員が語る二度の合作','老经验同今天的环境摆在了一起。|Earlier experience is set beside present conditions.|以前の経験を今の状況と並べられた。','有些人还在套用内战时期的办法。|Members may still be relying on habits from the civil war.|内戦期のやり方を持ち込む人の疑問が残る。'],
-    ['前线来信与本地工作|A front-line letter and local work|前線の便りと地元の仕事','前线配合友军抗日，后方发展新组织，两种事情都入了稿。|Fighting alongside allied forces and building new branches both find a place.|友軍と協力して日本軍と戦う前線と、組織をつくる後方の両方が載った。','读者只见内部的事，同友军合作的难处留在版外。|The difficulty of working with allied armies stays off the page.|友軍と協力する難しさは紙面から漏れた。']
-   ],
-   record:'目录是试排的。发刊词把大批新党员和老组织并提。党大了，所处的环境也变了，刊物得同时给两头的人看。|The contents are imagined. The foreword puts new members and old organizations side by side. The Party and the world around it have changed. Both groups need the journal.|目次は試案。発刊の辞は多数の新入党員と旧来の組織を並べる。党の規模も環境も変わり、雑誌は両方の読者に応える必要があった。'}},
+  board:{kind:'evidence',heading:'九月二十八日的文章|The article of 28 September|九月二十八日の文章',
+   protocol:'后查 · 八月二十三日，苏德秘密附加议定书已经谈到两国在波兰划分势力范围。毛泽东这篇文章没有附这份文件。|Later evidence · The secret Soviet–German protocol of 23 August had already addressed spheres of influence in Poland. The article did not include this document.|後からの照合　八月二十三日の独ソ秘密追加議定書はすでにポーランドにおける両国の勢力圏の分割に触れていた。毛の文章にこの文書は添えられていない。',
+   questions:[
+    ["德军、苏军|Two armies|ドイツ軍とソ連軍", "九月一日波兰西部的战事和十七日东面的进兵。|War in western Poland on 1 September and the invasion from the east on the 17th.|九月一日のポーランド西部の戦闘と十七日の東からの侵攻。", "九月一日德军侵入波兰。十七日苏军从东面侵入。日期可查页末资料。|German forces invaded Poland on 1 September. Soviet forces invaded from the east on the 17th. See the sources below.|九月一日にドイツ軍が、十七日にソ連軍が東からポーランドに侵攻した。日付は下の史料で確認できる。", "议定书记的是八月两国怎样打算。九月哪天进兵，还得查两军行动的记录。|The protocol records plans made in August. The dates when armies actually entered Poland need separate records.|議定書にあるのは八月の両国の取り決めだ。九月の進軍日は別の記録で確かめる必要がある。"],
+    ["苏军的目的|Soviet motives|ソ連軍の目的", "著者说，苏军此举意在制止德国东进。|Mao says the Soviet move was meant to stop Germany advancing east.|著者はソ連軍の狙いをドイツの東進阻止とする。", "毛泽东称苏军要解放受压迫的民族，并制止德国东进。这是他给出的理由。本文没有波兰居民的证词。|Mao argues that Soviet forces aimed to free oppressed peoples and halt German expansion eastwards. The article gives no testimony from residents of Poland.|毛沢東は、被抑圧民族の解放とドイツの東進阻止を理由に挙げた。本文にポーランド住民の証言はない。", "若只看毛泽东的解释，便漏了苏德已经私下划分势力范围这件事。两国的打算仍不能代替当地居民的看法。|Mao’s defence leaves out the prior division of spheres of influence. Neither government speaks here for people living in Poland.|毛の説明には、その前に独ソが勢力圏を取り決めていたことが出てこない。どちらの国の取り決めからもポーランドの住民の考えは分からない。"],
+    ["中国的外援|Aid to China|中国への援助", "诺蒙坎停战，作者估计援华的可能性增加。|After the Nomonhan ceasefire Mao sees greater scope for aid to China.|ノモンハン停戦後、対中援助の可能性は増すと見る。", "有读者担心诺蒙坎停战后苏联不再援华。毛泽东估计援助可能增加。这一段没有列实际交付的物资。|Some feared Soviet aid might end after the Nomonhan ceasefire. Mao expected more scope for aid. There is no inventory of deliveries here.|ノモンハン停戦でソ連の援助が途絶えると心配する人に、著者は援助の可能性は増すと答えた。引渡しの明細はない。", "这份议定书谈的是欧洲各地。它能改变我们对波兰事件的理解，却没有记载后来运到中国的物资。|The document changes how one might read the Polish case. It concerns Europe and gives no record of subsequent deliveries to China.|ポーランドの件は読み直せるが、議定書が扱うのは欧州である。その後中国へ届いた物資の記録は載っていない。"],
+   ]}},
  'v2-21':{title:'战线以外的另一层|A second layer beyond the front|戦線の外にもう一枚',
-  prompt:'十月十日。把武汉、重庆标在一张图上。先照军队的占驻看，再换一张透明纸，顺着本文头两条把日本企图达到的目的标出来。|10 October. Mark Wuhan and Chongqing. Locate the forces holding the two cities. On a second sheet trace the aims Mao attributes to Japan in the opening two points.|十月十日、武漢と重慶を記す。まず両市を押さえる軍を見てから、薄紙を重ね、本文の最初の二項で日本の狙いとされたことを記す。',
+  prompt:'十月十日。把武汉、重庆标在一张图上。先照军队的占驻看，再换一张透明纸，顺着本文头两条把日本企图达到的目的标出来。|10 October. Mark Wuhan and Chongqing. Locate the forces holding the two cities. On a second sheet trace the aims Mao attributes to Japan in the opening two points.|十月十日の武漢と重慶を比べる。どちらの側が各都市を押さえているかを見たら、図を「著者の見通し」に切り替える。毛は日本側の次の狙いをどう見ていたか。',
   board:{kind:'survey',
    heading:'长江两地|Along the Yangtze|長江沿いの二都市',
    box:[110.4,30,15.3],
@@ -373,40 +295,8 @@ export const volume2:Book={
      ['一起办事|Joint work|一緒に働く','按文中第三条，可同不愿入党而适合工作的人建立合作关系。党籍一栏照旧留空。|Point three allows cooperation with suitable people who do not wish to join. The membership field stays blank.|第三項は、適任で入党を望まない人とも協力できるとする。党籍の欄は空白のままだ。']
     ]
    ]}},
- 'v2-24':{title:'祝词里的尺子|The test of friendship in a birthday tribute|祝辞に見る友の物差し',
-  prompt:'十二月二十日，报纸上要登一篇祝词。照原来的次序读三段，拿三色笔分别记下，哪一句表示亲近，哪一句举出援助，哪一句下了判断。|20 December. A birthday tribute goes to press. Mark three passages in their original order. Distinguish the language of closeness, the aid cited and the conclusion drawn.|十二月二十日、紙面に祝辞を載せる。三段を原文の順に読み、親しさを表す言葉、援助の実例、そこから出した判断にそれぞれ色をつける。',
-  more:[
-   [8,'空军和物资|Air support and supplies|空軍と物資','空军和物资'],
-   [11,'结语|Conclusion|結び','忠实的朋友']
-  ],
-  board:{kind:'margin',
-   heading:'祝词的页边|In the margin|祝辞の余白',
-   items:[
-    [5,'朋友与弟兄|Friends and brothers|友と兄弟','前一段说有人口头称友。这一句把亲疏之情写在纸上。|The preceding paragraph challenges professions of friendship. This one appeals to kinship.|前段は口先の友を疑った。ここで身内のような近しさを書く。'],
-    [8,'援助的种类|Kinds of aid|援助の種類','空军，物资，两项可以另查。要证明“只有”，还得查同期别国怎样做。|Air support and supplies can be checked. The word “alone” also requires evidence about other governments.|空軍と物資は調べられる。「だけ」を確かめるには、同じ時期の他国の行動も必要だ。'],
-    [11,'作者的判断|The judgement|著者の判断','忠实的朋友，是祝寿人对斯大林的评语。|“Faithful friend” is the tribute writer’s verdict on Stalin.|「誠実な友」は祝辞を寄せた側のスターリン評だ。']
-   ],
-   finish:'颜色合在一页，能看出作者怎样从抗战中求援的处境，写到个人的友谊。要算援助账，手头仍缺日期、数量和交付记录。|Together the markings show how a wartime need for help becomes a claim about personal friendship. For an account of aid we still lack dates, quantities and receipts.|色を重ねると、戦時の援助の必要から個人への友情へと進む筆運びが見える。援助の集計には日付、数量、受領記録がまだ要る。'}},
- 'v2-25':{title:'见过一面，写过几封信|One meeting, many letters, one reply|一度の面会と手紙の往来',
-  prompt:'整理白求恩的纪念文字。先读从前线回来的人怎样说，再查两人见过几面。把去信和回信各排一行。到末了，有一栏只能空着。|Put together the record of Bethune. Read what people returning from the front said, then check how often the two men met. Trace letters in each direction. One box must stay empty.|ベチューンをしのぶ文章をたどる。前線から戻った人の話を読み、二人が会った回数を確かめる。来信と返事を別の行に記すと、一欄だけ空白が残る。',
-  more:[
-   [1,'从前线回来的人|Those who came back|前線から戻った人','从前线回来的人']
-  ],
-  board:{kind:'post'}},
- 'v2-26':{title:'共和国的三张凭据|Three certificates for a future republic|共和国の三枚の証書',
-  prompt:'一九四〇年一月。照文章设想的共和国，试填三张凭据。盖印以前先读清栏名。给大银行填所有人，给规模大到私人办不了的铁路填经管人，给农家填地权人。|January 1940. Try three certificates for the republic envisaged in the essay. Check the field on each. A bank needs an owner, a railway too large for private enterprise needs an operator, a farm a title holder.|一九四〇年一月、論文が構想した共和国の証書を三枚試しに埋める。大銀行は所有者、私営の手に余る鉄道は経営者、農家は土地の所有者を確かめてから押印する。',
-  model:true,
-  board:{kind:'deeds',
-   heading:'一九四〇年 · 设想|1940 · proposal|一九四〇年の構想',
-   field:'拟交给|Assign to|記入先',
-   issuers:['国家|State|国家','农户|Farm family|農家','私人公司|Private firm|私企業'],
-   items:[
-    ['大银行 · 产权|Large bank · owner|大銀行・所有者',1,'原文一开头就把大银行列入国家所有。|Large banks are explicitly listed as state property.|大銀行は冒頭で国有と明記する。','同段又准许一定范围的私营生产，不能据此把街上每家小铺也收归国有。|The paragraph still allows private production within limits. It does not nationalize every small shop.|同じ段で一定の私営生産を認める。町の小店まで国有とするわけではない。'],
-    ['铁路 · 经管|Railway · operator|鉄道・経営者',1,'这里取规模大到私人办不了的一条铁路。所引宣言说由国家经营管理。|Assume a railway beyond private capacity. The declaration quoted calls for state operation and management.|私人の手に余る規模の鉄道を仮定する。引用した宣言は国が経営管理するとした。','这一栏问谁经管。作者借国民党一大宣言说明节制资本。|This field concerns management. Mao cites the first Kuomintang congress on regulating capital.|ここで問うのは経営。資本の節制を国民党第一回大会の宣言から説明している。'],
-    ['分得的田 · 地权|Allotted plot · owner|分配された田・所有者',2,'把地分给无地少地农民，成为农民私产，是下一段的主张。|The next paragraph proposes giving landless and land-poor peasants title as private owners.|次の段は、土地のない、あるいは少ない農民に分けて私有地にすると提案する。','合作经营有了可能，土地凭据上并没有因此改填国家。三张都是战时提出的设想。|Cooperation becomes possible without substituting the state on the title. All three slips describe wartime proposals.|協同経営が可能になっても名義は国に替わらない。三枚とも戦時の構想だ。']
-   ]}},
  'v2-27':{title:'二月一日开会以前|Preparing the 1 February meeting|二月一日の大会まで',
-  prompt:'一月二十八日收到党内通知。先把会期和要请的人记在簿上。到了二月一日，再拿延安会场的讲话核一核。别处开会的日期，不可照抄延安的。|A Party circular arrives on 28 January. Note when to meet and whom to invite. Check the Yan’an speech on 1 February. Other localities have their own timetable.|一月二十八日に党内通知を受けた。日程と招く人を控えて、二月一日の延安の演説と照合する。各地の日付に延安の予定をそのまま写すわけにはいかない。',
+  prompt:'一月二十八日，延安已经定下会期。翻开给各地的通知，看看要请谁到会。到二月一日，再查延安会场上讲了些什么。|On 28 January Yan’an has set a date for a meeting. Read the circular to see whom other regions should invite. On 1 February, check what was said at the meeting in Yan’an.|一月二十八日、延安の会期が決まった。各地への通知で招く相手を確かめる。二月一日になったら、延安の会場で何が語られたかを調べよう。',
   board:{kind:'dateline',
    heading:'大会筹备簿|Rally notebook|大会準備帳',
    dates:[
@@ -416,24 +306,12 @@ export const volume2:Book={
    cables:[
     [0,'延安会期|Yan’an date|延安の日程','延安定在二月一日，反对汪精卫的协定。|Yan’an sets 1 February for a rally against Wang Jingwei’s agreement.|延安では汪精衛の協定に反対する大会を二月一日とした。','写进日历的是预定日期。看下一篇才知道当天讲了些什么。|The diary gives a plan. The next article supplies the speech.|手帳に記したのは予定。実際の演説は次の篇で読める。'],
     [0,'各地通知|Other places|各地への通知','各地定在二月上旬或中旬，联络各界和国民党抗日派。|Elsewhere, organize in early or mid-February with local groups and Kuomintang members supporting resistance.|各地は二月上旬か中旬。各界と国民党の抗日派に連絡を取る。','一纸通知下去，不能据此填报各地已经到会的人数。|An instruction is no evidence of local attendance.|通知には各地で実際に何人集まったかは出ない。'],
-    [1,'会场开头|Opening words|演説の冒頭','声讨汪精卫，团结一切抗日力量，反对反共顽固派。|Denounce Wang, unite all who resist Japan and oppose die-hard anti-Communists.|汪精衛を糾弾し、すべての抗日勢力を結集し、反共頑固派に反対する。','内部通知写明请谁来。公开讲话先说在场的人为何聚在这里。|The circular lists people to invite. The speech opens with why those present have gathered.|内部通知は招く相手、演説の冒頭は集まった理由を示す。']
+    [1,'会场开头|Opening words|演説の冒頭','声讨汪精卫，团结一切抗日力量，反对反共顽固派。|Denounce Wang, unite all who resist Japan and oppose die-hard anti-Communists.|汪精衛を糾弾し、すべての抗日勢力を結集し、反共頑迷派に反対する。','内部通知写明请谁来。公开讲话先说在场的人为何聚在这里。|The circular lists people to invite. The speech opens with why those present have gathered.|内部通知は招く相手、演説の冒頭は集まった理由を示す。']
    ],
    future:'会还没有开。留着这一栏，到了二月一日再看。|The meeting has yet to take place. Reopen this entry on 1 February.|大会はまだ開かれていない。二月一日にこの欄を開こう。'}},
- 'v2-28':{title:'会场和收报处|At the rally and the telegraph office|大会場と電報の宛先',
-  prompt:'延安大会还没有散，电报已经拟好。把几张名签放上去，看大会要反对谁、同谁合作，十点要求又请哪些人采纳。|The Yan’an rally is still in session. A telegram is ready. Add names to the record. Who comes under criticism, who is sought as an ally and who is asked to act on the ten demands?|延安の大会が続くうちに電報がまとまった。名札を加え、反対する相手、協力する相手、十項目を実行してほしい相手を見分ける。',
-  board:{kind:'roster',
-   heading:'二月一日 · 名签|Name slips · 1 February|二月一日・名札',
-   lists:['讲话中反对|Opposed in the speech|演説で反対','讲话中团结|Sought as allies|団結の相手','电报请其采纳|Asked to act|採用を求める宛先'],
-   cards:[
-    ['汪精卫一派|Wang Jingwei’s group|汪精衛派','大会因声讨汪精卫而开。|The rally was called to denounce Wang.|汪精衛を糾弾するための大会だ。',1],
-    ['国民党内反共顽固派|Die-hard anti-Communists in the KMT|国民党内の反共頑固派','讲话点名反对这一派。电报的抬头却广及各党各派。|The speech singles out this faction for opposition. The appeal itself addresses parties and groups across the country.|この派を名指しで批判する。一方、電報は各党各派に広く訴えた。',1],
-    ['国民党内抗日派|KMT supporters of resistance|国民党の抗日派','在合作的范围之内，也在通电号召的各党各派之中。|They are prospective partners as well as part of the broad audience of the appeal.|協力相手でもあり、電報が呼びかける各党各派にも含まれる。',6],
-    ['国民政府|National Government|国民政府','十点要求的开篇把政府列在第一位，后面才是各党各派、将士和同胞。|The telegram names the government first, then parties, troops and fellow citizens.|政府が電報の筆頭。続いて各党各派、将兵、同胞を挙げる。',4]
-   ],
-   finish:'上面是讲演中的分法，下面是通电的称呼，所取的几张名签只举例。以一党的党名概括党内各派，就解释不通那两条政策。|These slips illustrate how the speech distinguishes factions while the public wire addresses broad groups. A party label alone cannot account for both policies.|名札は一例。演説は党内の派を分け、電報は広く呼びかける。党名だけでは二つの方針を説明できない。'}},
  'v2-29':{title:'十条电文的收报簿|Ten demands on the telegraph desk|十項目の受信簿',
-  prompt:'二月一日，延安大会拟了一封通电。你在收报处抄录，逐条试分给办事的各桌。第五条涉及被拘的人，第六条涉及衣食和医药。收文簿还得留一栏，记下尚待查证的事。|1 February. Copy the public wire from the Yan’an rally and route each demand by subject. Point five concerns detainees, point six food, clothing and medical care. Reserve one column for evidence still needed.|二月一日、延安の大会が起草した電報を受け付け、事項別に回す。第五項は拘束された人、第六項は衣食と医療。受信簿には、さらに確かめる事柄の欄も作る。',
-  model:true,
+  prompt:'电报第五条提到西安一带被拘的青年，第六条提到前线缺衣少药。换一条读，看看每一项要求背后还缺什么凭据。|Point five concerns young people detained near Xi’an. Point six raises shortages of clothing and medicine at the front. Follow each demand as far as the evidence allows.|第五項には西安付近で拘束された青年、第六項には前線の衣服と医薬品の不足が出てくる。項目を選ぶと、何を求め、何が未確認かが分かる。',
+
   only:[
    [0,'电报发给谁|Addressees|宛先','愿国民政府'],
    [1,'一　全国讨汪|1 · Denounce Wang|一　汪の糾弾','一曰全国讨汪'],
@@ -449,22 +327,21 @@ export const volume2:Book={
    [13,'要纲与密约|Outline and secret agreement|要綱と密約','其内容有所修改']
   ],
   board:{kind:'register',
-   heading:'十条 · 办事桌为设例|Ten points · sample desks|十項目・仮の受付',
-   desks:['政治主张|Policy|政治方針','法令与权益|Rights and law|法令と権利','前线给养|Front supplies|前線補給','调查与监察|Inquiry|調査監察'],
+   heading:'延安大会通电 · 十条|Ten demands from Yan’an|延安の大会から各地への電報　十項目',
    lists:[
-    ['讨汪|Denounce Wang|汪の糾弾',1,'汪精卫同日方订约，电文还指有暗中附和的人。|The wire cites Wang’s agreement with Japan and alleges hidden support.|汪精衛の対日協定と、ひそかに同調する者を挙げる。','政府下令，发动全国声讨。|A government call for national denunciation.|政府が全国に糾弾を呼びかける。','注〔1〕区分了香港公布的《要纲》和十二月三十日秘密签订的修订文本。暗中附和的指控须另查。|Note 1 distinguishes the outline published in Hong Kong from the revised agreement signed secretly on 30 December. Claims of covert support need separate evidence.|注〔1〕は香港で公表された要綱と十二月三十日に秘密裏に結ばれた修正版を区別する。ひそかな支持の有無は別に調べる。'],
-    ['团结|Unity|団結',1,'有人把取消别的抗日力量叫作统一。|Some call for unity by dissolving other resistance forces.|他の抗日勢力の解消を統一と呼ぶ者がいる。','平等看待、接济地方抗日力量。|Support local resistance forces without discrimination.|地元の抗日勢力を公平に支える。','要看接济是否一样，须调各地领款、领物的单据。|Compare receipts for funds and supplies by region.|各地の金品の受領書を比べる。'],
-    ['宪政|Constitution|憲政',2,'言论和党派活动受限制。|Speech and party activity face restrictions.|言論と政党活動に制限がある。','开放党禁，扶植舆论。|Lift bans on parties and foster public debate.|政党の禁を解き世論を育てる。','须把成文规定和报刊能否出版对照起来。|Compare written rules with what papers could publish.|規定と実際に発行できた紙面を比べる。'],
-    ['磨擦|Clashes|衝突',4,'电文列举山西等地抗日阵营内部的冲突。|The wire lists conflicts within the resistance, including in Shanxi.|山西などでの抗日陣営内の衝突を列挙する。','追究责任，制止再犯。|Investigate responsibility and prevent repetition.|責任を追及し再発を防ぐ。','同地同日各方的报告要并看。|Seek reports from all sides for the same places and dates.|同じ日付、同じ場所の各側の記録が要る。'],
-    ['青年|Youth|青年',2,'电称西安附近拘有七百余名进步青年。|The wire reports over 700 young progressives detained near Xi’an.|西安付近で進歩的な青年七百人余りが拘束されていると訴える。','撤销集中营，保护青年。|Close the camp and protect young people.|収容所を廃し、青年を保護する。','七百余是电文的数字。要逐人查名册、拘押和释放记录。|The figure comes from the wire. It needs checking against names, detention records and releases.|人数は電文による。名簿、拘束、釈放の記録と一人ずつ照合する。'],
-    ['前线|Front|前線',3,'电称八路军、新四军等衣食单薄，医疗不足。|The Eighth Route and New Fourth Armies and others are said to lack clothes, food and care.|八路軍、新四軍などで衣食や医療が不足していると訴える。','补给有功军队，制止诬陷。|Supply the troops and curb false accusations.|軍の補給を充実させ、中傷を止める。','发出多少，送到多少，须对照两头的账。通电本身不是收据。|Match issues to receipts at the front. The appeal cannot tell us what arrived.|発送簿と現地の受領簿を突き合わせる。電文だけで到着数はわからない。'],
-    ['特务机关|Secret services|特務機関',4,'电报指控这些机关把力量用在对内。|The wire accuses the agencies of turning against fellow citizens.|国内の人々を取り締まっていると非難する。','取缔、改组，把职责限定在对敌和汉奸。|Reorganize the agencies and limit their remit to the enemy and collaborators.|機関を改組し、任務を敵と対敵協力者に限る。','机构命令和具体案件分开查。|Check institutional orders separately from individual cases.|機関への命令と個別の事件は別々に調べる。'],
-    ['贪污|Graft|汚職',4,'灾民难民的救济也有人借以发财。|The wire alleges profiteering even from relief funds.|被災者や難民の救済で私腹を肥やす者もいるという。','查禁贪污。|Act against corrupt officials.|汚職を取り締まる。','钱拨了，灾民有没有领到，要找放款簿，也要找领款人。|Check both the relief accounts and what families actually received.|支出簿と受給者の双方で確かめる。'],
-    ['遗嘱|Sun’s will|孫文の遺訓',1,'文中说诵读《总理遗嘱》的人多，照办的少。|Many recite Sun Yat-sen’s testament, says the wire, but few act on it.|孫文の遺訓を唱える人は多いが、実行は少ないという。','依照唤起民众的主张办事。|Act on the call to arouse the people.|民衆を奮い立たせるという遺訓を実行する。','找得到诵读的记录，还要看团体能否开会。|Beyond ceremonial readings, could groups actually meet?|朗読の記録に加え、実際に団体が集会を開けたかを調べる。'],
-    ['三民主义|Three Principles|三民主義',1,'电报把抗日、民主权利、百姓生活逐件列出。|Resistance, democratic rights and livelihoods are examined separately.|抗日、民主的権利、暮らしを別々に取り上げる。','重申实行三民主义，并有赏罚。|Reaffirm the Three Principles of the People and enforce them.|三民主義の実行を改めて命じ賞罰を設ける。','三项各有自己的凭据。一纸回电还看不出生活有没有改善。|Each needs its own evidence. A reply alone cannot establish better living conditions.|三項それぞれに根拠が要る。返電だけで暮らしの改善はわからない。']
+    ['讨汪|Denounce Wang|汪の糾弾','汪精卫同日方订约，电文还指有暗中附和的人。|The wire cites Wang’s agreement with Japan and alleges hidden support.|汪精衛の対日協定と、ひそかに同調する者を挙げる。','政府下令，发动全国声讨。|A government call for national denunciation.|政府が全国に糾弾を呼びかける。','注〔1〕区分了香港公布的《要纲》和十二月三十日秘密签订的修订文本。暗中附和的指控须另查。|Note 1 distinguishes the outline published in Hong Kong from the revised agreement signed secretly on 30 December. Claims of covert support need separate evidence.|注〔1〕は香港で公表された要綱と十二月三十日に秘密裏に結ばれた修正版を区別する。ひそかな支持の有無は別に調べる。'],
+    ['团结|Unity|団結','有人把取消别的抗日力量叫作统一。|Some call for unity by dissolving other resistance forces.|他の抗日勢力の解消を統一と呼ぶ者がいる。','平等看待、接济地方抗日力量。|Support local resistance forces without discrimination.|地元の抗日勢力を公平に支える。','要看接济是否一样，须调各地领款、领物的单据。|Compare receipts for funds and supplies by region.|各地の金品の受領書を比べる。'],
+    ['宪政|Constitution|憲政','言论和党派活动受限制。|Speech and party activity face restrictions.|言論と政党活動に制限がある。','开放党禁，扶植舆论。|Lift bans on parties and foster public debate.|政党の禁を解き世論を育てる。','须把成文规定和报刊能否出版对照起来。|Compare written rules with what papers could publish.|規定と実際に発行できた紙面を比べる。'],
+    ['磨擦|Clashes|衝突','电文列举山西等地抗日阵营内部的冲突。|The wire lists conflicts within the resistance, including in Shanxi.|山西などでの抗日陣営内の衝突を列挙する。','追究责任，制止再犯。|Investigate responsibility and prevent repetition.|責任を追及し再発を防ぐ。','同地同日各方的报告要并看。|Seek reports from all sides for the same places and dates.|同じ日付、同じ場所の各側の記録が要る。'],
+    ['青年|Youth|青年','电称西安附近拘有七百余名进步青年。|The wire reports over 700 young progressives detained near Xi’an.|西安付近で進歩的な青年七百人余りが拘束されていると訴える。','撤销集中营，保护青年。|Close the camp and protect young people.|収容所を廃し、青年を保護する。','七百余是电文的数字。要逐人查名册、拘押和释放记录。|The figure comes from the wire. It needs checking against names, detention records and releases.|人数は電文による。名簿、拘束、釈放の記録と一人ずつ照合する。'],
+    ['前线|Front|前線','电称八路军、新四军等衣食单薄，医疗不足。|The Eighth Route and New Fourth Armies and others are said to lack clothes, food and care.|八路軍、新四軍などで衣食や医療が不足していると訴える。','补给有功军队，制止诬陷。|Supply the troops and curb false accusations.|軍の補給を充実させ、中傷を止める。','发出多少，送到多少，须对照两头的账。通电本身不是收据。|Match issues to receipts at the front. The appeal cannot tell us what arrived.|発送簿と現地の受領簿を突き合わせる。電文だけで到着数はわからない。'],
+    ['特务机关|Secret services|特務機関','电报指控这些机关把力量用在对内。|The wire accuses the agencies of turning against fellow citizens.|国内の人々を取り締まっていると非難する。','取缔、改组，把职责限定在对敌和汉奸。|Reorganize the agencies and limit their remit to the enemy and collaborators.|機関を改組し、任務を敵と対敵協力者に限る。','机构命令和具体案件分开查。|Check institutional orders separately from individual cases.|機関への命令と個別の事件は別々に調べる。'],
+    ['贪污|Graft|汚職','灾民难民的救济也有人借以发财。|The wire alleges profiteering even from relief funds.|被災者や難民の救済で私腹を肥やす者もいるという。','查禁贪污。|Act against corrupt officials.|汚職を取り締まる。','钱拨了，灾民有没有领到，要找放款簿，也要找领款人。|Check both the relief accounts and what families actually received.|支出簿と受給者の双方で確かめる。'],
+    ['遗嘱|Sun’s will|孫文の遺訓','文中说诵读《总理遗嘱》的人多，照办的少。|Many recite Sun Yat-sen’s testament, says the wire, but few act on it.|孫文の遺訓を唱える人は多いが、実行は少ないという。','依照唤起民众的主张办事。|Act on the call to arouse the people.|民衆を奮い立たせるという遺訓を実行する。','找得到诵读的记录，还要看团体能否开会。|Beyond ceremonial readings, could groups actually meet?|朗読の記録に加え、実際に団体が集会を開けたかを調べる。'],
+    ['三民主义|Three Principles|三民主義','电报把抗日、民主权利、百姓生活逐件列出。|Resistance, democratic rights and livelihoods are examined separately.|抗日、民主的権利、暮らしを別々に取り上げる。','重申实行三民主义，并有赏罚。|Reaffirm the Three Principles of the People and enforce them.|三民主義の実行を改めて命じ賞罰を設ける。','三项各有自己的凭据。一纸回电还看不出生活有没有改善。|Each needs its own evidence. A reply alone cannot establish better living conditions.|三項それぞれに根拠が要る。返電だけで暮らしの改善はわからない。']
    ]}},
- 'v2-30':{title:'工厂的读报人|A reader on the factory floor|工場で新聞を読む人',
-  prompt:'工歇的时候，《中国工人》传到你手里。读一读办报人的话，挑一件希望他改的事，退回一张意见条。可以自己添几句，留在手记里。|On a break you get hold of The Chinese Worker. Read the editor’s brief and send back a suggestion on paper. You can add a few words of your own to the journal.|休憩時間に『中国労働者』が回ってきた。紙面づくりについての文章を読み、直してほしい所を選んで意見を返す。自分の言葉も手記に残せる。',
+ 'v2-30':{title:'工厂的读报人|A reader on the factory floor|工場で『中国工人』を読む人',
+  prompt:'工歇的时候，《中国工人》传到你手里。读一读办报人的话，挑一件希望他改的事，退回一张意见条。可以自己添几句，留在手记里。|On a break you get hold of The Chinese Worker. Read the editor’s brief and send back a suggestion on paper. You can add a few words of your own to the journal.|休憩時間に『中国工人』が回ってきた。本文で毛が「この新聞」と呼んだ月刊誌だ。文章のどこを直してほしいか、読者の立場で編集部への意見を選ぶ。自分の言葉も手記に残せる。',
   model:true,
   board:{kind:'edit',
    heading:'工歇时的校样|A proof on the break|休憩中の校正刷り',
@@ -474,16 +351,6 @@ export const volume2:Book={
     ['死板|Too stiff|堅苦しい','你叫我们写活些。能不能先讲昨晚夜班的事？|You ask us to write vividly. Could we start with last night’s shift?|生き生きと書けという。それなら昨晩の夜勤の話から始めてはどうか。','昨夜夜班换了人，接班的一摸，机子还是热的。请把两班人碰头的情形写来。|The machine was still hot when the next shift came on. Tell us what happened when the two shifts met.|昨晩、引き継ぐ人が触ると機械はまだ熱かった。交替のときの様子を書いてほしい。'],
     ['老套|Stock phrases|決まり文句','往后若每期只说大家努力，我们还是不晓得谁多做了一件事，哪一件办不下去。|If every issue just calls for more effort, how will we know who did extra work and what held them up?|これから毎号、努力しようとだけ書いたら、誰が余分に働き、何で行き詰まったかはわからない。','一班人提议办夜校。地方借到了，教员还没请着。哪一家工厂办过，请来信。|A shift wants an evening school. They have a room but no teacher. Write in if your factory has tried it.|夜学を開きたいという班がある。部屋は借りたが、先生がいない。開いたことのある工場から便りがほしい。'],
     ['看不懂|Hard to follow|わかりにくい','要读者提意见，不妨把写法也讲得具体些。|You want letters from readers. Tell us what to put in one.|意見を求めるなら、何を書いたらよいかも教えてほしい。','哪一行看不明白，就把那一行抄来。有一句意见，就写一句。|Copy out the line that puzzled you. One sentence of comment will do.|わからない一行を書き写して送ってほしい。意見はひと言でもいい。']
-   ]}},
- 'v2-31':{title:'三个词写在一起|Three words set together|三つの言葉を並べる',
-  prompt:'把二月和七月两篇放在一张桌上。给两篇都加上“抗战”“团结”“进步”三条眉签，分别查到一句话落到自己这一方，要办什么事。|Lay the February and July texts side by side. Use three index tabs to find what each asks of the writer’s own side.|二月と七月の文章を並べ、「抗戦」「団結」「進歩」の見出しをつける。それぞれ自分たちに何を求めるか読み比べる。',
-  board:{kind:'pairing',
-   heading:'一九四〇年|1940|一九四〇年',
-   sides:['二月七日|7 February|二月七日','七月五日|5 July|七月五日'],
-   lenses:[
-    ['抗战|Resistance|抗戦','反对汪精卫同日本的协定。|Oppose Wang Jingwei’s agreement with Japan.|汪精衛の対日協定に反対。','共产党员自己要做抗战的模范。|Communists are to set an example in resisting Japan.|共産党員自ら抗戦の模範になる。','七月把要求直接写到每个党员身上。|The July appeal addresses every Party member directly.|七月は党員一人ひとりに呼びかける。'],
-    ['团结|Unity|団結','反对各军内部的冲突，反对破坏抗日根据地。|Oppose clashes among allied forces and attacks on resistance bases.|味方同士の衝突と抗日根拠地の破壊に反対。','同一切尚能抗日的人团结，对自己的党员也有约束。|Seek unity with all still prepared to resist. This also constrains Party members.|なお抗日できる人と団結する。自党の党員も制約を受ける。','读下一段，一党在政权里应占多少名额，也成了团结的问题。|The next paragraph makes even the allocation of government posts a matter of unity.|次の段では、政権で一党が占める割合も団結の問題になる。'],
-    ['进步|Progress|進歩','被拘的青年、说话和出报的自由，都在这一栏。|Detained young people and freedom of speech and publication enter here.|拘束された青年、発言と出版の自由が挙がる。','七月这段把目标写到建立独立、自由、民主的共和国。|In the July passage the goal is an independent, free, democratic republic.|七月のこの段は、独立した自由で民主的な共和国を目標に掲げる。','题签是为便于对读加的。七月没有把二月各件事照原次序重说一遍。|These are editorial tabs. The July text does not repeat February’s list in order.|見出しは比較のために加えた。七月は二月の項目を順に繰り返してはいない。']
    ]}},
  'v2-32':{title:'延安会场外的收件人|Beyond the meeting hall in Yan’an|延安の会場の外へ',
   prompt:'宪政促进会在延安开了会。会外还有人不晓得你们议了什么。假定只有一次传递的工夫，选一条路，再查能不能收到回音。|The constitutional government association has met in Yan’an. People elsewhere still do not know what was discussed. Suppose there is time for one dispatch. Choose a channel and check who could reply.|延安で憲政促進会が開かれた。会場の外には内容を知らない人もいる。一度だけ伝える時間があるとし、方法を選んで返事をもらえそうな相手を確かめる。',
@@ -496,7 +363,7 @@ export const volume2:Book={
    channels:[
     ['再开会|Meet again|もう一度集会',1,'只通知原来的到会人。|Only those present are called back.|出席者だけに再度知らせた。','代表可以当面问，外地人却连问题也没听到。|Delegates can ask questions at once. Distant readers have yet to hear the proposal.|代表はその場で尋ねられる。遠くの人には問いも届かない。'],
     ['打电报|Wire a paper|打電',2,'把电报送到外地一家报馆。|The wire reaches one newspaper out of town.|他地方の新聞社一社に届いた。','收报和登报又隔了一层。要知夜校的人看见没有，得再查有没有刊发、有没有报送到。|Receipt is one step short of publication. Check printing and delivery before claiming the reading group saw it.|受信と掲載は別だ。夜学で読めたかは掲載と配達の両方を確かめる。'],
-    ['写成文章|Publish an article|記事にする',6,'设报馆刊出，夜校订有这张报。|Assume publication and a subscription at the school.|新聞に載り夜学が購読していたと仮定する。','读报组来问，实行宪政于我们有什么好处。这才用得着原文所说的另一件事，研究。|Suppose the readers ask what constitutional government would do for them. Now the other duty in the speech, study, becomes pressing.|読書会から憲政が自分たちに何の役に立つかと聞かれた。ここで講演が挙げたもう一つの役目、研究が要る。']
+    ['写成文章|Publish an article|記事にする',6,'设报馆刊出，夜校订有这张报。|Assume publication and a subscription at the school.|新聞に載り夜学が購読していたと仮定する。','读报组回信追问，照这套办法，本地人能不能自由结社，能不能自己选举？这样的来信，才给会上的人送来一件要研究的实事。|The reading group writes back. Would people here be free to form associations and hold elections? Now the meeting has a specific problem to investigate.|読書会から手紙が来た。この地域でも自由に団体をつくり、自分たちで選挙ができるのか。会の参加者には、具体的に調べるべきことができた。']
    ]}},
  'v2-34':{title:'“中间”的三个位置|Three positions in the middle|「中間」にいる三者',
   prompt:'三月的抗日统一战线策略报告，把三种人都列在中间。请他们坐在一桌。先谈眼前的一桩利害，再谈要同哪一方合作。下列各席依据文中的分类设想，个人怎样作主还不知道。|A March report places three groups in the middle. Seat their representatives at one table. Examine what is at stake before discussing cooperation. These seats illustrate Mao’s categories. No individual’s decision is known.|三月の統一戦線に関する報告は三者を中間に置いた。一卓に着いてもらい、利害を見てから協力について考える。席は本文の分類に基づく仮例で、個人の決断はわからない。',
@@ -504,7 +371,7 @@ export const volume2:Book={
   board:{kind:'contact',
    face:'meeting',
    heading:'三张座签|Three place cards|三枚の席札',
-   names:['本地厂主|Local mill owner|地元の工場主','开明绅士|Reform-minded gentry|開明紳士','地方实力派|Regional commander|地方軍の有力者'],
+   names:['本地厂主|Local mill owner|地元の工場主','开明绅士|Reform-minded gentry|改革に理解のある名望家','地方实力派|Regional commander|地方軍の有力者'],
    business:['本身的利害|Own interests|自分の利害','同别派的关系|Other groups|他派との関係'],
    rows:[
     [
@@ -517,11 +384,11 @@ export const volume2:Book={
     ],
     [
      ['地方军|Regional forces|地方軍','有的有地盘，有的只有不属嫡系的军队。两种情形都写在这一项里。|Some have territory. Others command troops outside the central leadership’s own forces. The text includes both.|地盤をもつ者もいれば、中央の直系でない部隊だけを率いる者もいる。両者がこの項に入る。'],
-     ['可能中立|Neutrality possible|中立の可能性','同国民党中央有矛盾，同进步势力也有矛盾。作者在这里说的结果，可能仅是中立。再看下段的三个条件。|There are tensions with the Kuomintang centre and with progressive forces. Mao sees neutrality as one possibility. Check the three conditions in the next paragraph.|国民党中央とも進歩勢力とも対立する。著者が見る可能性の一つは中立にとどまることだ。次の段の三条件も読む。']
+     ['抗日与暂时中立|Two different conflicts|抗日と一時的な中立','在抗日上，可以同这些地方军合作。共产党同顽固派斗争时，至多可能争取到他们暂时中立。说到共同建立政权，他们又不愿参加。|Mao thought these regional forces could work with the Communists against Japan. In a clash with Kuomintang hardliners he expected at most temporary neutrality from them. He saw little willingness to share a government.|日本への抵抗では地方軍と協力できる。共産党が国民党の強硬派と争う時は、一時的な中立を取りつけるのがせいぜいで、共同で政権をつくる意思はないと毛は見た。']
     ]
    ]}},
- 'v2-35':{title:'同一份指示的两个去处|Two destinations for one directive|一通の指示、二つの宛先',
-  prompt:'两张抄件，一张写放手发展，一张写谨慎从事。你替收文人查清，哪一张讲战区，哪一张讲国民党统治区。指示原送东南局。图上举几处适用的地方，还须查第六条末句的例外。|One copy calls for expansion and the other for caution. Check which concerns a war zone and which a Kuomintang-administered area. The directive went to the Southeast Bureau. Restore the places and check the qualification at the end of point six.|一枚は思い切って広げよ、もう一枚は慎重にせよとある。戦区と国民党支配区のどちらに当たるか確かめ、宛先は東南局。適用の例を見て第六項末尾の但し書きも調べよう。',
+ 'v2-35':{title:'一份指示，两类地区|One directive for two kinds of territory|東南局への一通の指示、二つの地域',
+  prompt:'东南局收到一份指示，头一条叫放手发展，第六条叫谨慎从事。把省去的地名放回地图，看看两条各管什么地方。第六条末了还有一句例外。|The Southeast Bureau received one directive. The first point urged expansion, the sixth caution. Put the place names back on the map to see where each applied. Check the exception at the end of the sixth point.|東南局が受け取った一通の指示で、第一項は思い切って広げよ、第六項は慎重にせよと説く。地名を地図に戻し、それぞれどの地域に当てはまるかを確かめる。第六項の末尾にはただし書きもある。',
   more:[[20,'指示的收件机关|Actual addressee|実際の宛先','中共中央东南局']],
   board:{kind:'survey',
    conceal:true,
@@ -539,7 +406,7 @@ export const volume2:Book={
      [
       ['-','-','-'],
       '第一条　放手发展。|Point 1 · Expand freely.|第一項　思い切って広げる。',
-      '抄件省下了开头几个字。送错地方，会把战争区域内的主张当作各地通例。|The opening words are missing. A misdirected copy might turn a policy for war zones into a rule for every place.|冒頭の数文字が抜けている。宛先を誤ると戦区の方針をどこにでも当てはめてしまう。'
+      '抄件省下了开头几个字。送错地方，会把战争区域内的主张当作各地通例。|The opening words are missing. A misdirected copy might turn a policy for war zones into a rule for every place.|書き出しの地名が抜けている。どの地域での話かを取り違えると、戦区の方針をどこにでも当てはめてしまう。'
      ],
      [
       ['-','fifth','-'],
@@ -574,7 +441,7 @@ export const volume2:Book={
   ],
   board:{kind:'rent'}},
  'v2-38':{title:'同一天的两种公文|Two documents dated the same day|同日付の二つの文書',
-  prompt:'一月二十日。部队里要知道由谁接办，报馆里要知道叶挺的处境。先把命令和谈话分别送出，再把两页并起来，按人名找。|20 January. The troops need to know who takes charge. Newspapers want news of Ye Ting. Open the order and the interview separately, then follow each name across both.|一月二十日、部隊では誰が引き継ぐか、新聞社では葉挺がどうなったかが知りたい。命令と談話を別々に開いてから、人名ごとに二枚を照合する。',
+  prompt:'部队接到重建新四军的命令，报馆收到同一天的谈话。换一个人名，分别看他的处境和两份文书对他的说法。|On 20 January the Communist military leadership issued an order to reorganise the New Fourth Army and a statement for the press. What did each say about Ye Ting and Chen Yi?|部隊には新四軍再建の命令、新聞社には同じ日付の談話が届いた。人名を切り替えて二つの文書を読み比べる。',
   more:[
    [31,'谈话的第四项|Fourth demand|談話の第四項','恢复叶挺自由'],
    [40,'谈话末尾的任命|Appointments at the close|談話末尾の任命','陈毅为代理军长']

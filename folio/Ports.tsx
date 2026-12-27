@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useRef,type CSSProperties} from 'react'
 import {ArrowDown,ArrowLeftRight,ArrowRight,ArrowUp,ArrowUpRight,ChevronRight,CornerDownRight,Check,Repeat2,RotateCcw,Stamp,Waypoints} from 'lucide-react'
 import {Choice,Frame,Quote,Passage,MapLink,Step,Cite,Write} from './Frame'
-import {WallMap,atlasChoice,Recalled,ProofNote,InkDesk,CalendarTag} from './Furniture'
+import {WallMap,atlasChoice,ProofNote,InkDesk,CalendarTag} from './Furniture'
 import {Proof} from './Proof'
 import {useInk,plate} from './model'
 import {report,trail,safe,type Words} from './catalog'
@@ -126,8 +126,10 @@ export function Mill(){
     <p className="aside">{t('本幕引《毛选》第一卷编者注〔9〕。|See editorial note 9 in volume I.|第一巻の編注〔9〕参照。')}</p>
    </Frame>
  if(n===1)return <Frame title="五月三十日|The thirtieth of May|五月三十日" kind="evidence" art="" scene={<LetterBox recipient={k}/>}>
-   <p>{t('半个月后，公共租界的巡捕逮捕了作街头演说的学生。群众到南京路老闸巡捕房要人，巡捕向群众开了枪。租界在上海，巡捕听命于外国人把持的工部局。|Two weeks later settlement police arrested students speaking in the streets. A crowd demanded their release outside Louza police station on Nanjing Road. Police fired into the crowd. They answered to the foreign-controlled Municipal Council of Shanghai’s International Settlement.|半月後、共同租界の警察が街頭演説中の学生を逮捕した。南京路の老閘警察署前で釈放を求める群衆に警察が発砲した。この警察を指揮したのは外国人が支配する工部局だった。')}</p>
-   <h3>{t('替厂里的工人递一封信|Deliver a worker’s letter|工員の手紙を届ける')}</h3>
+   <p className="aside">{t('这里借一九三九年合写的课本《中国革命和中国共产党》，回看十四年前上海租界里的一桩事。|A look back from 1939. The textbook The Chinese Revolution and the Chinese Communist Party, written by Mao and others, helps explain who held power here fourteen years earlier.|一九三九年に毛らが書いた教科書『中国革命と中国共産党』を手がかりに、十四年前の上海の租界を振り返る。')}</p>
+   <p>{t('一九二五年五月十五日，日资纱厂的工人顾正红中枪，学生上街声援。半个月后，公共租界的巡捕逮捕了作街头演说的学生。群众到南京路老闸巡捕房要人，巡捕向群众开了枪。租界在上海，巡捕听命于外国人把持的工部局。|On 15 May 1925, a worker named Gu Zhenghong was shot at a Japanese-owned mill. Students rallied in support. Two weeks later settlement police arrested students speaking in the streets. A crowd demanded their release outside Laozha police station on Nanjing Road. Police fired into the crowd. They answered to the foreign-controlled Municipal Council of Shanghai’s International Settlement.|一九二五年五月十五日、日系紡績工場の工員、顧正紅が撃たれ、学生が街頭で支援に立った。半月後、共同租界の警察が街頭演説中の学生を逮捕した。南京路の老閘警察署前で釈放を求める群衆に警察が発砲した。この警察を指揮したのは外国人が支配する工部局だった。')}</p>
+   <Passage id="v2-23" n={173}>{t('编注〔31〕 · 老闸巡捕房门前|Note 31 · At Laozha police station|注〔31〕　老閘警察署の前で')}</Passage>
+   <h3>{t('沪西工人四处投书（设例）|Where could a mill worker appeal? (Illustration)|滬西の工員の訴え先（仮定）')}</h3>
    <Choice id="recipient" labels={address} initial={1}/>
    <p className="answer">{t(reply[k])}</p>
    {k===2?<><p className="aside">{t('会审公廨是租界内的审判机关。|The Mixed Court heard cases in the settlement.|会審公廨は租界内の裁判機関。')}</p><Cite k="demands"/></>:<Cite k={k===0?'factory':k===1?'shanghai25':'may30'}/>}
@@ -135,8 +137,11 @@ export function Mill(){
  return <Frame title="一停都停|When the mill stops|一斉に止まる" kind="try" art="" scene={<Spindles still={still}/>}>
    <p>{t('厂里把几百双手集中在一起，也叫这几百双手有了合起来停工的可能。|The mill brings hundreds of pairs of hands together. Once together, those hands can stop work together.|工場は何百人もの手を一か所に集めた。その手をいっせいに休めることもできるようになった。')}</p>
    <Choice id="strike" labels={['开工|At work|操業中','一组停|One group|一組が停止','同停|All out|一斉停止']}/>
-   <p>{t(['纱一锭一锭地出来。工人指着工钱，厂主指着出纱。|Yarn comes off the spindles. The workers depend on pay, the owners on output.|糸ができていく。工員には賃金、工場主には製品が要る。','这里一排歇下来，那边几排还转。先停的人，家里先得另想法子买米。|One row stops, others keep turning. The first workers out have to find another way to buy rice.|一列が止まり、ほかの列は回っている。先に休んだ家から米代に困る。','厂里没有纱出来了。工人家里也要过日子。罢工要维持，工友相互接济便成了一件正事。|No yarn leaves the mill. Workers still have households to feed. To sustain a strike they need support from one another.|糸が出なくなる。工員の家では暮らしが続く。ストを続けるには仲間どうしの助け合いが要る。'][still])}</p>
-   <Quote words="他们所以能如此，第一个原因是集中。|The first reason they can do this is their concentration.|彼らがそうできる第一の理由は、集中していることにある。"/>
+   <p>{t(['纱一锭一锭地出来。工人指着工钱，厂主指着出纱。|Yarn comes off the spindles. The workers depend on pay, the owners on output.|糸ができていく。工員には賃金、工場主には製品が要る。','这里一排歇下来，那边几排还转。先停的人，家里先得另想法子买米。|One row stops, others keep turning. The first workers out have to find another way to buy rice.|一列が止まり、ほかの列は回っている。先に休んだ家から米代に困る。','全厂停下来，厂主没纱卖，工人也没工钱买米。工友能接济几天？再看乡下，半自耕农靠自己的田，一年也短了约半年的口粮。毛泽东请党内只看工厂或只看国民党的人，把这些人也算进去。|All the spindles stop. The owner has no yarn to sell. The workers have no wages to buy rice. How long can they help one another? In the countryside a family farming its own small plot might lack half a year’s grain. Mao asked colleagues looking to urban labour or to the Nationalists to reckon with these families too.|工場主には売る糸がなく、工員には米を買う賃金がない。仲間で何日支え合えるか。農村では、自分の田だけでは半年分の食糧が足りない半自作農がいた。都市の労働者か国民党にだけ目を向ける党員に、毛はこうした農家のことも考えるよう求めた。'][still])}</p>
+   <p>{t('把眼光再移到一家华商纱厂。厂主吃过外资的亏，工人要抵制外货，他也许肯一道干。工人要罢工、要加工钱，他还肯一道干吗？这是拿本文论民族资产阶级的一段来设想。|Now imagine a Chinese mill owner losing orders to foreign firms. He might join a boycott of imported goods. How would he respond to a strike for higher wages at his own mill? The example draws on Mao’s account of the national bourgeoisie.|今度は外国資本に注文を奪われた中国人の工場主を考える。外国製品の不買には賛成しても、自分の工場で賃上げを求めるストが起きたらどうか。民族資産階級を論じた段から考えた例である。')}</p>
+   <Passage id="v1-01" n={3}>{t('厂主的两种态度|Where the mill owner might stand|工場主の二つの態度')}</Passage>
+   <Passage id="v1-01" n={5}>{t('再查乡下的半自耕农|What a part-owner farmer lacked|半自作農の暮らし')}</Passage>
+   <Quote words="他们所以能如此，第一个原因是集中。|What gives the workers this strength? First, their concentration.|なぜこれだけの力があるのか。第一に、集中しているからである。"/>
    <p className="aside">{t('原文说到上海、香港两处大罢工。停机演示只说明集中生产的关系，实际停工经过与救济另须查证。|Mao cites strikes in Shanghai and Hong Kong. The model explains concentration. It does not reconstruct shifts or relief payments.|本文は上海と香港のストに触れる。図は集中生産の関係を示す例で、当日の操業や救済を再現したものではない。')}</p>
   </Frame>
 }
@@ -144,7 +149,7 @@ export function Mill(){
 const stores=['食盐|Salt|塩','布和药|Cloth & medicine|布と薬','木材和茶油|Wood & tea oil|木材と茶油']
 function Goods({k}:{k:number}){
  const {t,setChoice}=useInk()
- return <InkDesk heading="宁冈 · 永新　 /　1928.11|Ninggang · Yongxin　 /　1928.11|寧岡・永新　 /　1928.11" footer={t('据《井冈山的斗争》。“山上山下”只示货物流向。|From The Struggle in the Chingkang Mountains. Arrows indicate trade direction only.|『井岡山の闘争』より。上下は商品の移動方向の例。')}>
+ return <InkDesk heading="宁冈 · 永新　 /　1928.11|Ninggang · Yongxin　 /　1928.11|寧岡・永新　 /　1928.11" footer={t('据《井冈山的斗争》。“山上山下”只示货物流向。|From The Struggle in the Jinggang Mountains. Arrows indicate the direction of trade.|『井岡山の闘争』より。上下は商品の移動方向の例。')}>
    <div className="passage-lines">
     <div><span>{t('山下|Below|麓')}</span><span>{t('山上|Base area|山上')}</span></div>
     {stores.map((l,i)=><button key={i} onClick={()=>setChoice('stores',i)} aria-pressed={k===i}>
@@ -167,22 +172,24 @@ export function Border(){
    <p>{t('一九二七年，长沙的省农会挨了枪。到了一九二八年，湖南、江西两省交界处，却有一块地方由共产党领导的红军保护，另立了政权。毛泽东把四周与它对立的政权叫作白色政权。|In 1927 troops attacked the provincial peasant association in Changsha. A year later, a government protected by the Communist-led Red Army held a small area on the Hunan–Jiangxi border. Mao called the opposing authorities around it “White”.|一九二七年、長沙の省農民協会が襲撃された。翌年には湖南と江西の境に共産党の率いる紅軍が守る政権ができていた。毛沢東は周囲の対立する政権を白色政権と呼んだ。')}</p>
    <Choice id="ridgearea" labels={era.groups.map(g=>g.name)}/>
    <p className="answer">{t(group.fact)}</p>
-   <Quote words="那就是白色政权之间的战争。|That is, war between the White regimes.|すなわち白色政権どうしの戦争である。"/>
+   <Quote words="那就是白色政权之间的战争。|For this remarkable phenomenon necessarily goes hand in hand with another, war among the White regimes.|この珍しい現象には、必ずもう一つの珍しい現象、すなわち白色政権どうしの戦争が伴うからである。"/>
   </Frame>
  if(n===1)return <Frame title="趁隙立脚|A foothold|足場を築く" position="48%" scene={<div className="voice-tags">
    {pillars.map((l,i)=><button key={i} aria-pressed={view===i} onClick={()=>setChoice('pillars',i)}>{t(l)}</button>)}
   </div>}>
    <p>{t('两省的军队各有各的打算。分头打仗的时候，边界有空隙。两边一时讲和，又可以合兵来攻。|The two provincial armies had interests of their own. When divided they left an opening on the border. A truce allowed them to attack together.|二省の軍隊にはそれぞれの利害がある。分裂すると省境に隙ができ、いったん和解すれば共同で攻めてくる。')}</p>
-   <Quote words="但军阀之间的战争不是每天不停的。|But wars between warlords do not go on every day.|しかし軍閥どうしの戦争が毎日絶え間なく続くわけではない。"/>
+   <Quote words="但军阀之间的战争不是每天不停的。|But the warlords do not fight one another every day.|だが、軍閥どうしの戦争は毎日休みなくつづくわけではない。"/>
    <Choice id="pillars" labels={pillars}/>
-   <p>{t(['在湖南，许多农民已经一同办过会，派过工，清过账。作者把这一段经历也数作条件。|Many Hunan villagers had already organised together, assigned labour and examined accounts. Mao counted that experience among the conditions for survival.|湖南ではすでに多くの農民が協会をつくり、労働を割り振り、帳簿を調べていた。著者はこの経験も条件の一つに数えた。','乡里有赤卫队，还得有能对付正规军的红军。报告提到对方出动过十八个团。作者说，己方不足四个团。|Village Red Guards alone could not face regular troops. Mao says the opposing forces once reached eighteen regiments. He puts his own strength at fewer than four.|村の赤衛隊のほかに正規軍に対抗できる紅軍が要る。敵は多い時で十八個連隊、自軍は四個連隊に満たなかったと記す。','土地一分，地方上的事务由新组织经管。这些人怎样办事，国内形势怎样变动，作者也列入能否站稳的条件。|New local bodies handled affairs as land was redistributed. Mao also counted the quality of their leadership and developments across China among the conditions.|土地を分け、新しい組織が地域を治める。党の指導や全国情勢の変化も条件に挙げた。'][view])}</p>
+   <p>{t(['在湖南，许多农民已经一同办过会，派过工，清过账。作者把这一段经历也数作条件。|Many Hunan villagers had already organised together, assigned labour and examined accounts. Mao counted that experience among the conditions for survival.|湖南ではすでに多くの農民が協会をつくり、地元の有力者と争った。毛は、住民が団結して行動した経験を政権が存続する条件の一つに数えた。','乡里有赤卫队，还得有能对付正规军的红军。决议说，对方最多出动过十八个团，红军还不足四个团。|Village Red Guards alone could not face regular troops. The resolution puts the opposing forces at up to eighteen regiments and the Red Army at fewer than four.|村の赤衛隊のほかに正規軍に対抗できる紅軍が要る。敵は多い時で十八個連隊、自軍は四個連隊に満たなかったと記す。','土地一分，地方上的事务由新组织经管。这些人怎样办事，国内形势怎样变动，作者也列入能否站稳的条件。|New local bodies handled affairs as land was redistributed. Mao also counted the quality of their leadership and developments across China among the conditions.|土地を分け、新しい組織が地域を治める。党の指導や全国情勢の変化も条件に挙げた。'][view])}</p>
+   <p>{t('四月至七月，两省都派兵来攻，又不尽同心，红军守住了。八月，红军一部分向湘南走，边界却打了败仗。十月会上，分兵出击的主张也就得拿这两段经过来检验。|From April to July the Red Army held against two provincial forces whose aims did not fully coincide. In August part of the force left for southern Hunan and the border area suffered a defeat. The October meeting could weigh the decision to divide the force against both experiences.|四月から七月にかけて、両省の軍の足並みはそろわず、紅軍は持ちこたえた。八月、一部が湖南南部へ向かい、省境では敗北を喫した。十月の会議では兵力を分ける方針をこの二つの経過に照らして考えることができた。')}</p>
+   <Passage id="v1-03" n={8}>{t('八月分兵的经过|What happened in August|八月の分兵の経過')}</Passage>
    <Passage id="v1-03" n={6}>{t('合看五项条件|Read the five conditions|五条件を読む')}</Passage>
   </Frame>
  return <Frame title="挑不上来，挑不下去|Trade cut both ways|両方の道が閉ざされる" art="" scene={<Goods k={k}/>}>
-   <p>{t('从前在湖南，河里少来几条船，盐就贵了。如今井冈山周围，山下的东西上不来，山上的东西也下不去。|In Hunan even a few missing boats could make salt dear. Around Jinggangshan goods could barely get in or out.|湖南では船が減ると塩が高くなった。井岡山の周辺では麓の品が届かず、山の品も出ていかない。')}</p>
+   <p>{t('从前在湖南，河里少来几条船，盐就贵了。如今井冈山周围，山下的东西上不来，山上的东西也下不去。|In Hunan even a few missing boats could make salt dear. In the Jinggang Mountains goods could barely get in or out.|湖南では船が減ると塩が高くなった。井岡山の周辺では麓の品が届かず、山の品も出ていかない。')}</p>
    <Choice id="stores" labels={stores}/>
-   <p className="answer">{t(['宁冈、永新先是没有盐吃。到写报告时有盐卖了，价钱还极贵。|First there was no salt in Ninggang or Yongxin. By November some was on sale at a very high price.|寧岡と永新には塩がなかった。十一月には売られていたが、ひどく高かった。','买药和买布又不同。报告写这两样依然断绝，有钱也买不来。|Medicine and cloth were different. Mao reported neither could be had, even for cash.|薬と布は依然として途絶え、金があっても買えなかった。','木材、茶油出不了山。手里有出产，手里却没有买盐的钱。|Timber and tea-seed oil had no way out. A household with produce could still lack the cash to buy salt.|木材と茶油が外へ出ない。産物があっても塩を買う現金がない。'][k])}</p>
-   <Quote words="因为敌人的严密封锁和我们对小资产阶级的处理失当这两个原因，两区几乎完全断绝贸易|Trade between the two areas almost ceased for two reasons, the enemy’s tight blockade and our own mishandling of the petty bourgeoisie.|敵の厳重な封鎖とわれわれの小ブルジョア階級への処置の誤りという二つの原因で、両地区の交易はほとんど途絶えた。"/>
+   <p className="answer">{t(['宁冈、永新先是没有盐吃。到写报告时有盐卖了，价钱还极贵。|First there was no salt in Ninggang or Yongxin. By November some was on sale at a very high price.|寧岡と永新には塩がなかった。十一月には売られていたが、ひどく高かった。','布和药跟盐不同。这两样仍然断绝，有钱也买不来。|Medicine and cloth were different. Mao reported neither could be had, even for cash.|薬と布は依然として途絶え、金があっても買えなかった。','木材、茶油出不了山，农户再有出产，也没进款买盐。毛泽东担心，这样熬下去，原先肯同红军来往的中间阶级会转过身去投靠豪绅。|Timber and tea-seed oil could not get out. Even a farm with a good harvest might earn no cash for salt. Mao feared the hardship would drive the middle strata back to the local gentry.|木材と茶油が山を下りない。産物があっても、塩を買う現金が入らない。この苦境が続くと、中間層はまた地元の有力者を頼るようになると毛は危ぶんだ。'][k])}</p>
+   <Quote words="因为敌人的严密封锁和我们对小资产阶级的处理失当这两个原因，两区几乎完全断绝贸易|Trade between them has almost ceased, both because of the enemy’s tight blockade and because we have mishandled the petty bourgeoisie.|敵の封鎖が厳重なうえ、われわれの小ブルジョアジーにたいする扱いにも誤りがあったため、両地区の取引はほとんど絶えてしまった。"/>
    <button className="inline-ref" onClick={()=>enter(1,1)}>{t('回湖南看那包盐|Return to salt in Hunan|湖南の塩へ戻る')}<ArrowUpRight/></button>
   </Frame>
 }
@@ -199,10 +206,11 @@ export function Practice(){
  if(!n)return <Frame title="起初的断语|First impressions|初めの判断" kind="desk" position="33%" scene={<button className="chalkboard" onClick={()=>setChoice('primer',+!word)}>
    <b>{t(text)}</b><small>{t('换上或抽去“这所”|Add or remove “this”|「この」を入れる・外す')}<Repeat2/></small>
   </button>}>
-   <p>{t('从前有学生回乡，见农民反对新式学堂，怪农民不明白事理。那学生就是毛泽东。到一九二五年，自己在乡下住了半年，他才说先前错了。|A student went home, found villagers hostile to the new schools and blamed them for it. The student was Mao. In 1925, after half a year in the countryside, he decided he had been wrong.|帰郷した学生は、新式の学校に反対する農民の方が間違いだと考えた。その学生が毛沢東だった。一九二五年、農村に半年住んで、自分が間違っていたと気づいた。')}</p>
+   <p>{t('从前有学生回乡，见农民反对新式学堂，怪农民不明白事理。那学生就是毛泽东。到一九二五年，自己在乡下住了半年，他才说先前错了。|A student went home, found villagers hostile to the new schools and blamed them for it. The student was Mao. In 1925, after half a year in the countryside, he decided he had been wrong.|学生時代、毛沢東は帰郷したとき、新式の学校に反対する農民の方が間違いだと思っていた。共産党員となっていた一九二五年、農村に半年暮らして自分の思い違いに気づいた。')}</p>
    <Choice id="primer" labels={['学堂|School|学校','这所学堂|This school|この学校']}/>
    <p className="aside">{t('黑板上是编者试拟的两句话。|The two lines on the board are an editorial exercise.|黒板の二文は編者による例。')}</p>
-   <Write id="practice" label="依我初看|My first reading|私の第一印象" placeholder={text} rows={2}/>
+   <details className="spare-note"><summary>{t('记下初见（可选）|Jot down an impression (optional)|第一印象を記す（任意）')}</summary>
+   <Write id="practice" label="依我初看|My first reading|私の第一印象" placeholder={text} rows={2}/></details>
    <Step to={1}>{t('查三件事|Check three observations|三つの事実を調べる')}</Step>
   </Frame>
  if(n===1)return <Frame title="回头查一查|Go back and check|調べ直す" art="" kind="evidence" scene={
@@ -212,21 +220,33 @@ export function Practice(){
     <b>{t(records[i])}</b>
    </button>)}</div>
   </InkDesk>}>
-   <p>{t('先前只听见一个“反”字。再问一句，反的是哪一所，愿进的又是哪一所，三件事情就得一同查清。|“They oppose school” was all we heard. To find out which school they opposed and which they wanted, examine the three observations together.|最初に聞いたのは「反対」の一語。どの学校に反対し、どれを望むかを知るには、三つの事実を一緒に調べる必要がある。')}</p>
+   <p>{t('试拿三年前湖南调查里的一件事来想。有人报告说农民反对办学。县里要拿公款办小学，听了这句话便罢手，漏掉了什么？|Consider a case from Mao’s Hunan inquiry three years earlier. Someone reports that villagers oppose schools. If the county drops its plan to spend public funds on education, what has it missed?|三年前の湖南調査の一例を借りよう。農民は学校に反対だという報告が届く。県がそれを聞いて教育に公金を出すのをやめたら、何を見落とすか。')}</p>
    <Choice id="matter" labels={topics}/>
    <p className="answer">{t(['送孩子去私塾的人，也要孩子识字。|Parents who send a child to a tutor want that child to read.|私塾に通わせる親も、子に字を覚えてほしい。','把一本课本、一个教员的事，说成全村人厌恶读书，断语就下得太快了。|A bad primer and an unhelpful teacher are thin grounds for saying a village shuns learning.|一冊の教材、一人の教師の話で、村中が勉強嫌いとは決められない。','要一所学堂，争到拿什么钱来办，谁来经管，才算争到手。|Getting a school meant securing its funds and a say in how to spend them.|資金を確保し、その管理にも加わってこそ、自分たちの学校を持てる。'][slip])}</p>
-   <Quote words="一切结论产生于调查情况的末尾，而不是在它的先头。|All conclusions come at the end of an investigation, not at its beginning.|あらゆる結論は調査の最後に生まれるのであって、その前に生まれるのではない。"/>
-   <Passage n={90}>{t('核对三件事|Check all three|三点を確かめる')}</Passage>
+   <Quote words="一切结论产生于调查情况的末尾，而不是在它的先头。|All conclusions come at the end of an investigation, never at the beginning.|どんな結論も、事情を調査した最後に出る。調査をする前に出るものではない。"/>
+   <Passage id="v1-02" n={90}>{t('核对三件事|Check all three|湖南の報告で三点を確かめる')}</Passage>
    <MapLink>{t('再看寻乌 · 赶圩人怎样换盐|Xunwu · Salt on market day|尋烏・市で塩を交換する')}</MapLink>
   </Frame>
- return <Frame title="再落一回笔|A second draft|もう一度書く" kind="desk" scene={<ProofNote label={mem.drafts.practice?'我的初见|My first impression|私の第一印象':'编者例句|Editorial example|編者の例文'}>
-    {mem.drafts.practice||t(text)}<hr/><small>{t('查访所得　·　湖南 §91|Field notes　·　Hunan §91|調査の結果　·　湖南 §91')}</small>{t(records[slip])}
-  </ProofNote>}>
-   <p>{t('一九二七年，湖南报告里记了一件自己认错的事。一九三〇年《反对本本主义》说调查。一九三七年《实践论》再往前讲一步，零星的印象怎样合到一处，变成判断。|In 1927 Mao recorded his change of mind. In 1930 he wrote on investigation. In On Practice, in 1937, he considered how separate impressions come together in a judgement.|一九二七年の湖南報告には自分の誤りを認めた一件がある。三〇年には調査について書き、三七年の『実践論』では個々の印象からどのように判断に至るかを論じた。')}</p>
-   <Quote words="概念同感觉，不但是数量上的差别，而且有了性质上的差别。|Concepts and sensations differ in quality as well as in quantity.|概念と感覚の違いは量だけでなく、質にも及ぶ。"/>
-   <Recalled name="practice" label="初稿|First draft|初稿" empty="回去写上第一句|Write a first line|初めの一文を書く" to={12}/>
-   <Choice id="verdict" initial={-1} labels={['保留|Keep|残す','修改|Revise|直す','暂不判断|Undecided|保留']}/>
-   <Write id="revision" label="原意保留或改写，附上根据|Keep or revise it, with reasons|初稿を残しても直してもよい。根拠を添える" rows={3}/>
-   <p className="aside">{t('三篇合读是编者的安排。查访所得取自上页选中的一条。|The three works are paired here by the editors. The field note is the one selected on the previous page.|三篇の組合せは編者による。調査の記録は前の頁で選んだもの。')}</p>
+ const prediction=choice('schooltest',-1)
+ return <Frame title="这笔钱若由农民作主|If villagers controlled the funds|農民が資金を使えるなら" kind="try" scene={
+   <ProofNote label="湖南 · 一九二七年调查摘意|Hunan · From the 1927 inquiry|湖南・一九二七年の調査から">
+    {t('农民反对新式学堂。|Villagers opposed the new schools.|農民は新式の学校に反対した。')}<hr/>
+    {t(records[slip===2?1:slip])}
+   </ProofNote>}>
+   <p>{t('借用十年前湖南的事，试试这两种判断。若农民自己管得着祠堂那笔钱，照你的判断，他们会不会拿出钱来办学？|Put two explanations to the test with a case from Hunan ten years earlier. If the villagers had a say over clan funds, would they spend any of the money on a school?|十年前の湖南の事例を借りて二つの見方を試す。農民が一族の資金の使い道を決められたら、学校にお金を出すだろうか。')}</p>
+   <Choice id="schooltest" initial={-1} vertical labels={['不愿读书，钱另作他用|They dislike schooling and will spend it elsewhere|学ぶのが嫌で、他に使う','不满意原来的学堂，会另办一所|They object to this school and may open their own|今の学校に不満があり、自分たちで開く']}/>
+   {prediction>=0&&<section aria-live="polite" className="field-test">
+    <p className="answer">{t(records[2])}</p>
+    <p>{t(prediction===0?'若当真厌恶读书，何至于为夜学争经费？先前听到的反对声是真的，拿这声音断定他们什么书也不愿读，错了。|Why fight for school funds if you dislike learning? The opposition was real. The prediction about all schooling failed.|学ぶことが嫌なら、なぜ夜学の資金を求めて争ったのか。反対の声は事実でも、どんな勉強も嫌うという予想は外れた。':'湖南农民争着办夜学。这回讲得通了。|In Hunan the villagers fought for night classes. Your explanation fits what happened there.|湖南の農民は夜学を開こうとした。この村の出来事には、その説明が当てはまる。')}</p>
+    <p>{t('再设一个村子。照样拨了钱，换了课本，夜里学堂仍空着。沿用头一村的解释就够了吗？到学生家里去问，晚上那段工夫，原是拿来做什么的。|Now imagine a second village. It has funding and new books, yet the night school stays empty. Does the first explanation still hold? Ask a family what work usually fills those evening hours.|もう一つの村を仮定する。予算もつき教科書も替えたのに、夜の教室は空のままだ。前の村の説明がここでも通じるか。まず家を訪ね、夜のその時間には何をしているか聞いてみよう。')}</p>
+   </section>}
+   <Passage id="v1-02" n={90}>{t('湖南报告怎样记这笔争款|The dispute in the Hunan report|湖南報告に見る資金の争い')}</Passage>
+   <Quote words="概念同感觉，不但是数量上的差别，而且有了性质上的差别。|The difference between a concept and a sensation is qualitative as well as quantitative.|概念と感覚の違いは、量の違いにとどまらず、質の違いでもある。"/>
+   <Passage id="v1-17" n={25}>{t('一九三七年讲的再实践|The 1937 lecture on returning to practice|一九三七年の講義で再び実践へ')}</Passage>
+   <details className="spare-note"><summary>{t('对照自己的笔记（可选）|Compare your notes (optional)|自分のメモと比べる（任意）')}</summary>
+   {mem.drafts.practice&&<p>{mem.drafts.practice}</p>}
+   <Write id="revision" label="换个村子，还须查什么|What would you check in the second village?|次の村で何を調べるか" rows={3}/></details>
+   <p className="aside">{t('夜学的材料出于一九二七年的报告。编者借来举例，《实践论》里并没有这一段。|The night school comes from the 1927 report. The editors use it here to illustrate the argument of On Practice.|夜学は一九二七年の報告にある例で、編集部が『実践論』を読むために取り上げた。')}</p>
   </Frame>
+
 }

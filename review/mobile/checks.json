@@ -1,5 +1,5 @@
 {
-  "html": "9447d0dd030cef70c4db2a6427e3cad2dd728930624ea0e9c565bf92b660a4d0",
+  "html": "a1fc665ab4abf503676424584c8a5a1c000899446449902ed87eebd7f069ddf0",
   "runs": [
     [
       "returns",
@@ -231,7 +231,7 @@
       true,
       {
         "studies": 10,
-        "anchors": 25
+        "anchors": 39
       }
     ],
     [
@@ -242,7 +242,7 @@
       true,
       {
         "studies": 10,
-        "anchors": 25
+        "anchors": 39
       }
     ],
     [
@@ -253,7 +253,7 @@
       false,
       {
         "studies": 10,
-        "anchors": 10
+        "anchors": 20
       }
     ],
     [
@@ -264,7 +264,7 @@
       false,
       {
         "studies": 10,
-        "anchors": 10
+        "anchors": 20
       }
     ],
     [
@@ -275,7 +275,7 @@
       true,
       {
         "studies": 10,
-        "anchors": 25
+        "anchors": 39
       }
     ],
     [
@@ -286,7 +286,7 @@
       true,
       {
         "studies": 10,
-        "anchors": 25
+        "anchors": 39
       }
     ],
     [
@@ -297,7 +297,7 @@
       false,
       {
         "studies": 10,
-        "anchors": 10
+        "anchors": 20
       }
     ],
     [
@@ -308,7 +308,7 @@
       false,
       {
         "studies": 10,
-        "anchors": 10
+        "anchors": 20
       }
     ],
     [
@@ -319,7 +319,7 @@
       true,
       {
         "studies": 10,
-        "anchors": 25
+        "anchors": 39
       }
     ],
     [
@@ -330,7 +330,7 @@
       true,
       {
         "studies": 10,
-        "anchors": 25
+        "anchors": 39
       }
     ],
     [
@@ -341,7 +341,7 @@
       false,
       {
         "studies": 10,
-        "anchors": 10
+        "anchors": 20
       }
     ],
     [
@@ -352,7 +352,7 @@
       false,
       {
         "studies": 10,
-        "anchors": 10
+        "anchors": 20
       }
     ],
     [
@@ -434,7 +434,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -445,7 +445,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -456,7 +456,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -467,7 +467,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -478,7 +478,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -489,7 +489,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -500,7 +500,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -511,7 +511,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -522,7 +522,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -533,7 +533,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -544,7 +544,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -555,7 +555,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -566,7 +566,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ],
     [
@@ -577,7 +577,7 @@
       true,
       {
         "stops": 66,
-        "buttons": 132
+        "buttons": 130
       }
     ]
   ],

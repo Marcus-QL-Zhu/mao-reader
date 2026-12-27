@@ -1,7 +1,7 @@
 """Build or check a trilingual proof gallery from one tested, offline edition.
 
---refresh imports the three complete 127-work suites and two cover/bookshelf
-runs, plus the eight close readings. Read-only by default. --open-links tests the archived pages in Edge.
+--refresh imports the three complete 85-work suites and two cover/bookshelf
+runs, plus the nineteen close readings. Read-only by default. --open-links tests the archived pages in Edge.
 """
 from pathlib import Path
 from html import escape
@@ -25,7 +25,7 @@ runs = {key: cache/'period'/key/'report.json' for key in sizes}
 runs.update({key: cache/key/'report.json' for key in ('themes', 'cover', 'stories')})
 works = set(re.findall(r"""^\s*'(v\d-\d+)':\{""", '\n'.join(
     (root / f'folio/period/volume{i}.ts').read_text(encoding='utf8') for i in range(1, 5)), re.M))
-assert len(works) == 127 and set(picks) <= works
+assert len(works) == 85 and set(picks) <= works
 
 
 def verify(data):
@@ -36,7 +36,8 @@ def verify(data):
         assert report['edge']
     assert set(data) == set(runs)
     cover, themes = data['cover'], data['themes']
-    checked_works = {'v1-18','v2-12','v2-30','v2-37','v3-07','v3-09','v4-54','v4-63'}
+    checked_works = {'v1-18','v2-12','v2-30','v2-37','v3-07','v3-09','v4-54','v4-63',
+                     'v1-06','v2-19','v4-08','v4-17','v4-36','v4-37','v4-41','v4-50','v4-12','v4-26','v4-38'}
     assert set(map(tuple, data['stories']['flows'])) == {(lc, title) for lc in languages for title in checked_works}
     assert cover['flows'] == list(languages)
     assert len(set(map(tuple, cover['sizes']))) == 69
@@ -46,12 +47,12 @@ def verify(data):
     totals = {}
     for key, size in sizes.items():
         cases = data[key]['cases']
-        assert len(cases) == 381
-        assert len({s['board'] for s in cases}) == 64
+        assert len(cases) == 255
+        assert len({s['board'] for s in cases}) == 48
         assert {(r['lang'], r['id']) for r in cases} == {(lc, wid) for lc in languages for wid in works}
         assert all((r['width'], r['height']) == size and min(r['actions'], r['sources']) > 0 for r in cases)
         count = sum(r['sources'] for r in cases)
-        assert count == (1119 if key == 'phone' else 381), (key, count)
+        assert count == (993 if key == 'phone' else 255), (key, count)
         totals[key] = count
     return totals
 
@@ -114,7 +115,7 @@ def main(refresh):
     for name, blob in files.items():
         if name.endswith('.html'):
             assert (gallery/name).read_text(encoding='utf8') == blob.decode(), name+' is out of date'
-    print('69 cover layouts, 108 thematic entries, 24 close readings, 127 activities x 3 languages x 3 viewports, returns', stats)
+    print('69 cover layouts, 108 thematic entries, 57 close readings, 85 activities x 3 languages x 3 viewports, returns', stats)
 
 
 def test_links():

@@ -36,23 +36,3 @@ export function Attendance({b}:{b:Part<'attendance'>}){
   </Notice>
  </>
 }
-export function Delegates({b}:{b:Part<'delegates'>}){
- const {t}=useInk(),[assembly]=useDial(0),[seen,reveal]=useDial(1)
- return <>
-  <div className="study-plate councillors" data-case={b.kind}>
-   <header>{t('重庆 · 七月七日|Chongqing · 7 July|重慶・七月七日')}<span>1945</span></header>
-   <Pick group={0} label="会议|Meeting|会議" options={['国民参政会|People’s Political Council|国民参政会','国民大会|National Assembly|国民大会']}/>
-   {assembly===0?<div>
-    <div className="attendance-list" aria-hidden="true">{Array.from({length:290},(_,q)=><i key={q} data-in={!!seen&&q<180}/>)}</div>
-    <small>{t('一格一人，依次填记。看不出个人姓名和座次。|One mark per member, filled in order. Names and seating unknown.|一点が一名分。順に記入したもので個人名や席順は不明。')}</small>
-    <button className="case-primary" data-reveal="1" aria-expanded={!!seen} onClick={()=>reveal(1-seen)}>{seen?<Minus/>:<Eye/>}{t(seen?'只看定额|Show quota only|定員だけ見る':'对点出席人数|Count those present|出席者を数える')}</button>
-   </div>:<div className="dispatch-strip">
-    {seen>0?<small>{t('参政会签到簿另存 · 一百八十人已点过|Council roll filed separately · 180 counted|参政会の出席簿は別冊・百八十人を確認')}</small>:<small>{t('参政会签到簿还没有点过。|The council roll is still unchecked.|参政会の出席簿は未確認。')}</small>}
-    <b>{t('原说十一月十二日召集|Proposed for 12 November|十一月十二日の招集案')}</b>
-    {t('七月这一天，蒋介石说政府不拟提出具体方案，听取诸位意见。“诸位”是眼前的参政员。|On 7 July Chiang says the government will hear opinions without proposing a definite plan. His audience is the council then in session.|七月七日、蒋介石は具体案を出さずに意見を聴くと述べた。聞き手は今ここにいる参政員だ。')}
-    </div>}
-  </div>
-  <Notice><b>{t(assembly?'国民大会 · 召集问题尚在议|Assembly · Convening still under discussion|国民大会・招集を協議中':seen?'到会 180　缺席 110|180 present · 110 absent|出席180　欠席110':'参政员定额 290|Council · 290 places|参政員の定員290')}</b>
-  {t(assembly?'毛说赫尔利曾怂恿蒋召集这个大会，并据七月的发言估计此案将收场。到会的一百八十人不能记到这本册子里。|Mao says Hurley pressed Chiang to convene this assembly. From the July remarks he infers the plan is likely to lapse. The 180 belong to a different register.|毛はハーレーが蒋にこの大会の招集を促したとし、七月の発言から案は立ち消えになると見た。百八十人は別の名簿の数字だ。':seen?'按本文，中共无人出席，此外也有不少人缺席。把一百一十人都算在中共名下就错了。|Mao says no CCP members attended, and many others stayed away. All 110 absences cannot be assigned to the CCP.|本文によれば中共は全員欠席し、ほかにも欠席者は多かった。百十人をすべて中共とは数えられない。':'定额只说明应有的席位。翻出七月这次会议的签到数。|The quota counts places. Check how many attended in July.|定員から分かるのは席の数。七月の実際の出席を確かめよう。')}</Notice>
- </>
-}

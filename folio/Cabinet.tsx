@@ -1,5 +1,6 @@
 import {useRef,useState,useLayoutEffect,useMemo,useDeferredValue} from 'react'
 import {studies} from './studies'
+import {method} from './readings'
 import {themes,topicOf} from './themes'
 import {annotations} from './annotations'
 import {sketches} from './Sketches'
@@ -154,14 +155,14 @@ function Library(){
    const name=activity(a.id)?.title
    if(!filter||a.titles.some(x=>x.toLowerCase().includes(filter)))return [{a,i:-1,s:''}]
   const i=tables.cn[a.id].findIndex(([,s],n)=>s.toLowerCase().includes(filter)||atText([a.id,n],lang).toLowerCase().includes(filter))
-  if(i===-1)return name?.split('|').some(s=>s.toLowerCase().includes(filter))?[{a,i:-1,s:''}]:[]
+  if(i===-1)return [name,annotations[a.id].lead,annotations[a.id].why].some(s=>s?.toLowerCase().includes(filter))?[{a,i:-1,s:''}]:[]
   const x=atText([a.id,i],lang)
   return [{a,i,s:x.toLowerCase().includes(filter)?x:zh(a.id,i)}]
  }),[lang,which,filter,only,topic])
  const resume=Object.values(mem.spots).sort((x,y)=>y.when-x.when).slice(0,3)
  return <div className="library">
   <div className="fixed-tools">
-   <div className="fields"><Search/><input value={q} type="search" placeholder={t('查篇名、互动或全文|Title, activity or text|作品名・体験・全文を検索')} aria-label={t(ui.filter)} onChange={e=>{shelf.text=e.target.value;search(shelf.text)}}/></div>
+   <div className="fields"><Search/><input value={q} type="search" placeholder={t('查篇名、导读或全文|Title, introduction or text|作品名・導入・全文を検索')} aria-label={t(ui.filter)} onChange={e=>{shelf.text=e.target.value;search(shelf.text)}}/></div>
    <div className="volumes">{[0,1,2,3,4].map(k=><button key={k} aria-pressed={which===k} onClick={()=>{shelf.vol=k;volume(k)}}>{k?vol(k,lang):t(ui.all)}</button>)}</div>
   </div>
   <div className="shelf-modes">
@@ -171,7 +172,7 @@ function Library(){
    </select><ChevronDown/></label>
    <button className="only-activities" aria-pressed={only} onClick={()=>{shelf.activities=!only;restrict(!only)}}>
     <i aria-hidden="true">{only?'✓':''}</i>
-    <span>{t('篇名直达互动|Titles open activities|題名から体験へ')}</span>
+    <span>{t('篇名直达导读|Open the introduction first|題名から導入へ')}</span>
   </button>
   </div>
   {selected&&!filter&&results.some(r=>r.a.id===selected.start)&&<div className="subject-invitation">
@@ -182,16 +183,16 @@ function Library(){
    <b>{t(ui.resume)}</b>
    {resume.map(v=><button onClick={()=>read(v.id)} key={v.id}>{t(find(v.id)!.titles)} <small>§ {v.line+1}</small></button>)}
   </div>}
-  <div className="result-count"><span>{only?t('历史互动|Activities|歴史をたどる'):filter?t('含此词的篇目|Matches|該当作品'):t('毛泽东选集|Works|毛沢東選集')}　<span className="result-total"><b>{results.length}</b> / 159</span></span><button onClick={()=>open('about')}>{t('版本|Edition|版について')} <ArrowUpRight/></button></div>
+  <div className="result-count"><span>{only?t('篇前导读|Introductions|各篇の導入'):filter?t('含此词的篇目|Matches|該当作品'):t('毛泽东选集|Works|毛沢東選集')}　<span className="result-total"><b>{results.length}</b> / 159</span></span><button onClick={()=>open('about')}>{t('版本|Edition|版について')} <ArrowUpRight/></button></div>
   <ol className="work-list" key={filter+which+only+topic}>
    {results.map(({a,i,s},index)=><li key={a.id}>
     {(!index||a.vol!==results[index-1].a.vol)&&<h3>{vol(a.vol,lang)}</h3>}
     <button data-work={a.id} aria-current={route.mode==='read'&&route.id===a.id?'page':undefined} onClick={()=>only?launch(a.id):read(a.id,filter&&i>=0?i:undefined,!!filter&&i>=0)}>
      <span>{num(a.order)}</span>
-     <div><b>{cut(t(a.titles),filter,220)}</b><small>{issued(a.date,lang)}{mem.spots[a.id]&&!only&&!filter?'　·　'+t('接读|Resume|続き')+' § '+(mem.spots[a.id].line+1):''}</small>{only&&activity(a.id)&&<em>{t('互动|Activity|体験')}　{cut(t(activity(a.id).title),filter,140)}</em>}{s&&<p>{cut(s,filter,lang==='en'?125:56)}</p>}</div>
+     <div><b>{cut(t(a.titles),filter,220)}</b><small>{issued(a.date,lang)}{mem.spots[a.id]&&!only&&!filter?'　·　'+t('接读|Resume|続き')+' § '+(mem.spots[a.id].line+1):''}</small>{only&&activity(a.id)&&<em>{t(studies[a.id]?method(a.id):sketches[a.id]?'图解|Diagram|図解':'现场|Scene|場面')}　{cut(t(activity(a.id).title),filter,140)}</em>}{s&&<p>{cut(s,filter,lang==='en'?125:56)}</p>}</div>
      <ChevronRight/>
     </button>
-    {!only&&activity(a.id)&&<button className="try-here" data-activity={a.id} onClick={()=>launch(a.id)}><em>{t('互动|Activity|体験')}　{cut(t(activity(a.id).title),filter,140)}</em><ArrowUpRight/></button>}
+    {!only&&activity(a.id)&&<button className="try-here" data-activity={a.id} onClick={()=>launch(a.id)}><em>{t(studies[a.id]?method(a.id):sketches[a.id]?'图解|Diagram|図解':'现场|Scene|場面')}　{cut(t(activity(a.id).title),filter,140)}</em><ArrowUpRight/></button>}
    </li>)}
   </ol>
   {!results.length&&<div className="shelf-empty"><p className="micro">{t('所选范围里没有相合的篇目。|No matches in this selection.|該当する作品がありません。')}</p><button className="link" onClick={allWorks}>{t('清除筛选|Clear filters|絞り込みを解除')}</button></div>}

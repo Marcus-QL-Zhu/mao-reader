@@ -75,3 +75,10 @@
  .month-chart output{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.vote-arm,.grain-bag,.fraction i{transition:none}}
+
+.sketch .tally-reading{display:flex;gap:.2em .9em;flex-wrap:wrap;font:600 .83em/1.6 var(--sans)}
+.sketch .tally-reading span{white-space:normal}
+.estimate-box,.no-register{border-inline-start:3px solid var(--accent);padding-inline-start:1em;margin-block:1.4em}
+.estimate-box>strong{display:block;line-height:1.5;font-variant-numeric:tabular-nums}
+
+.sketch button,.sketch .respond button{min-height:44px}

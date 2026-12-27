@@ -1,6 +1,6 @@
 /* The ten studies unfold in the book itself. Each contains a printed figure with its own palette. */
 .study{margin:20px 0 9px;container:study / inline-size;border-block:1px solid var(--paper-rule);isolation:isolate;max-width:920px;text-align:left;break-inside:avoid;font-size:clamp(16px,.89em,23px)}
-.study>summary,.study-back,.study-controls,.study-controls button,.study-sources,.study-sources button,.study-action,.study-options,.study-plate>header,.study .allocation,.study .counter-label,.study .price-ticks,.study .proof-label{display:flex;align-items:center}
+.study>summary,.study-back,.study-controls,.study-controls button,.study-sources,.study-sources button,.study-action,.study-options,.study-plate>header,.study .allocation,.study .proof-label{display:flex;align-items:center}
 .study>summary{list-style:none;cursor:pointer;touch-action:manipulation;gap:14px;min-height:75px;padding:11px 0;font-family:var(--sc);line-height:1.36}
 .study>summary::-webkit-details-marker{display:none}
 .study .study-icon{display:grid;place-items:center;flex:0 0 43px;aspect-ratio:1;border:1px solid var(--accent);color:var(--accent);position:relative}
@@ -37,9 +37,9 @@
 .study-plate>header span,.study-plate>header b{font:600 13px/1.4 var(--sans);color:var(--r);text-align:right;flex:none;max-width:43%}
 .study-plate small{display:block;color:var(--d);font:510 13px/1.5 var(--sans)}
 .study-options{gap:6px;flex-wrap:wrap;margin:10px 0}
-.study-options>button,.study-body .price-ticks button,.study-body .allocation button{flex:1 1 0%;padding:7px 8px;border:1px solid var(--paper-rule);color:var(--text)}
-.study-plate .study-options>button,.study-body .price-ticks button,.study-body .allocation button{background:#fff2d275;color:var(--k);border-color:#94774c}
-#reader .study .study-options>button[aria-pressed=true],#reader .study .price-ticks button[aria-pressed=true]{background:#8d331f;color:var(--p);border-color:#8d331f}
+.study-options>button,.study-body .allocation button{flex:1 1 0%;padding:7px 8px;border:1px solid var(--paper-rule);color:var(--text)}
+.study-plate .study-options>button,.study-body .allocation button{background:#fff2d275;color:var(--k);border-color:#94774c}
+#reader .study .study-options>button[aria-pressed=true]{background:#8d331f;color:var(--p);border-color:#8d331f}
 #reader .study-plate button:hover:not([aria-pressed=true]):not(:disabled){color:var(--r);background:#ffefc451}
 .study-body .study-action{color:var(--accent);border:1px solid var(--paper-rule);padding:8px 14px;justify-content:center;gap:10px;width:100%;margin:14px auto 0}
 .study-body .study-plate .study-action{border:1px solid #6b4e2b77;color:var(--r);font-size:14px}
@@ -96,15 +96,6 @@
 #reader .study .signal-box .train-switch:active{background:#1d2a18}
 .train-switch i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#dc5d37;box-shadow:0 0 0 2px #f8e9c387,inset 2px 3px #ffffff54}
 .train-switch[aria-pressed=true] i{background:#b3da8b}
-.sacks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(100%,489px);margin:10px auto}
-.sacks svg{display:block;width:100%}
-.sack-outline{fill:#d4ad63;stroke:#4a371e;stroke-width:2.6px}
-.sacks svg[data-full=false] .sack-outline{stroke-dasharray:3 4;fill:none;opacity:.52}
-.sacks svg[data-full=true] .sack-outline{filter:drop-shadow(1px 2px #694c2444)}
-.study .counter-label{font-size:15px;justify-content:space-between;color:#483117}
-.study .counter-label strong{color:var(--r)}
-.study .price-ticks{gap:5px}
-.study .price-ticks button{padding:4px 2px;font-size:14px}
 .proof-leaves{display:flex;align-items:center;justify-content:space-between;gap:clamp(3px,1.5cqw,16px);margin:15px 0}
 .proof-leaves i{flex:1;max-width:95px;aspect-ratio:.91;font:600 clamp(16px,4.2cqw,29px)/1 var(--sc);display:grid;place-items:center;color:#342c1d;background:linear-gradient(#f8edc9 0 64%,transparent 64% 90%,#f8edc9 90%),repeating-linear-gradient(0deg,#5b412c56 0 1px,#f8edc9 1px 7px);border:1px solid #a78758;box-shadow:2px 2px 1px #bda279b3}
 .proof-leaves .void{background:none;border-style:dashed;box-shadow:none}
@@ -142,7 +133,6 @@
  .field-grid>div span{font-size:13px}
  .document-stamp:lang(en){font-family:var(--sans);max-width:6.85em;word-break:normal;overflow-wrap:normal}
  .document-stamp{max-width:6.4em;padding:6px}
- .study .price-ticks button{font-size:13px}
  .lineup-row{gap:9px;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
  .lineup-row [data-actor]{padding-inline:6px}
  .study-plate .file-body{gap:6px 10px}

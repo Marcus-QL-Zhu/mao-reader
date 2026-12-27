@@ -199,15 +199,21 @@ def test_touch(browser,lang,w,h):
         mark('rotated-book')
         resize(1024,740)
         tap(p,'[data-tool=map]')
+        p.wait_for_selector('#desk .map-sheet')
         resize(w,h)
-        assert p.evaluate("history.state.woodcut")=='map'
+        p.wait_for_function("()=>history.state?.woodcut==='map'",timeout=2600)
+        assert p.is_visible('#desk .map-sheet')
         p.go_back()
         p.wait_for_selector('#desk',state='detached')
         assert p.input_value('.book-foot input')=='41'
         tap(p,'[data-tool=map]')
+        p.wait_for_selector('#desk .map-sheet')
+        p.wait_for_function("()=>history.state?.woodcut==='map'",timeout=2600)
         resize(1024,740)
         assert p.is_visible('#desk') and p.is_visible('#pages')
-        assert not p.evaluate('Boolean(history.state?.woodcut)')
+        # The browser removes the phone-only history entry asynchronously after rotation.
+        p.wait_for_function('()=>!history.state?.woodcut',timeout=2600)
+        assert p.is_visible('#desk') and p.is_visible('#pages')
         p.locator('#pages').evaluate("e=>e.scrollBy(0,1250)")
         p.wait_for_timeout(400)
         new=p.input_value('.book-foot input')

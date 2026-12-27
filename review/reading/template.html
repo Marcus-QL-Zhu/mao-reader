@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>从处境读到原文 · 逐篇复核簿</title>
+<style>
+:root{--paper:#faf4e6;--ink:#27231f;--red:#962f20;--sub:#655741;--line:#cabea6;--type:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;--ui:system-ui,"Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:14px;overflow-anchor:none;background:#e9dfc9;color:var(--ink)}
+body{margin:0;font:16px/1.75 var(--ui);overflow-wrap:anywhere}
+#language button{background:transparent;color:inherit;border-color:#f4deae66}#language button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.languages{display:flex;gap:6px;max-width:100%;font:15px/1.3 var(--ui);letter-spacing:0}
+header{background:#22221d;color:var(--paper);border-bottom:4px solid var(--red)}
+main,.mast{max-width:1230px;margin:auto;padding:0 5vw}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px;font:16px var(--type);letter-spacing:.08em}
+.mast b{white-space:nowrap}.mast a{color:#ecd4a2}
+html:lang(ja){--type:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;--ui:system-ui,"Yu Gothic UI",sans-serif}
+html:lang(en){--type:Georgia,"Times New Roman",serif}
+html:lang(en) :is(.stamp,.seal,h1){letter-spacing:0}
+html:lang(en) .tally button{font-size:15px;gap:9px;line-height:1.35}
+.tally button span{min-width:0}
+#grade,#vol{max-width:100%;text-overflow:ellipsis}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--type);line-height:1.38}
+h1{font-size:clamp(30px,4.4vw,60px);letter-spacing:.04em}
+h2{font-size:clamp(22px,2.8vw,34px);margin:.3em 0}
+h3{font-size:20px;margin:.3em 0 .65em}
+a{color:var(--red);text-underline-offset:.24em}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #217185;outline-offset:3px}
+button,input,select{color:inherit;background:var(--paper);border:1px solid #b5a78d;border-radius:2px;padding:7px 12px;min-width:0;font:inherit}
+button,select,summary{cursor:pointer}
+button:hover,a:hover{filter:brightness(.91)}
+button[aria-pressed=true],.open{background:var(--red);color:#fff9e9;border-color:var(--red)}
+.open{padding:7px 14px;text-decoration:none}
+button,input,select,a{min-height:44px}
+a{display:inline-flex;align-items:center}
+.top{padding:clamp(20px,5vw,58px) 0 20px;display:grid;grid-template-columns:1.06fr 1fr;gap:30px;align-items:end}
+.seal,.stamp{color:var(--red);font-size:14px;font-weight:680;letter-spacing:.09em}
+.tally{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0}
+.tally button{display:flex;padding:13px;align-items:baseline;gap:12px;text-align:left}
+.tally strong{font:36px/1 Georgia,serif}
+.tool{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:8px}
+.n{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:var(--sub);font-size:14px}
+article{background:var(--paper);border-top:1px solid var(--line)}
+article:first-child{border-top:2px solid var(--ink)}
+summary{list-style:none;display:grid;grid-template-columns:94px 1fr minmax(100px,16%) 32px;align-items:center;gap:12px;padding:16px 20px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f4e9d4}
+summary b{font:600 18px/1.55 var(--type)}
+summary small{font-variant-numeric:tabular-nums;font-size:14px;color:var(--sub)}
+summary i{font:26px/1 var(--ui);color:var(--red);justify-self:end}
+summary i:after{content:"＋"}
+details[open] summary i:after{content:"−"}
+details[open] summary{border-left:4px solid var(--red);padding-left:16px;background:#f4ead7}
+article:target{box-shadow:inset 0 0 0 2px var(--red)}
+.sheet{padding:20px 26px 29px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.caps{font-size:14px;font-weight:700;color:var(--sub);margin:10px 0 6px}
+.caps:first-child{margin-top:0}
+.previous{font:17px/1.72 var(--type);color:#604f39;margin:0 0 15px;padding:0 0 14px;border-bottom:1px dashed var(--line)}
+.previous:lang(ja){font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+.previous:lang(en){font:18px/1.55 Georgia,serif}
+.change-count{font:14px/1.6 var(--ui);color:var(--sub);padding:10px 0 0;margin:14px 0 0;border-top:1px dashed var(--line)}
+.verdict{padding:12px 16px;background:#eee5d3;margin:10px 0 16px;border-left:3px solid #927d53}
+.verdict span{font-size:13px;display:block;color:#6a5531;margin:0 0 4px}
+.deck,.actions,.refs{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.deck{padding:0 0 12px;justify-content:space-between;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.deck button{color:var(--ink)}.deck button[aria-pressed=true]{color:var(--paper)}
+.meta{font-size:14px;color:var(--sub)}
+.reading{font:18px/1.85 var(--type)}
+.reading:lang(ja){font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+.reading:lang(en){font:19px/1.6 Georgia,serif}
+.actions{margin:15px 0 0}
+.refs{gap:3px 10px;font-size:14px;color:var(--sub)}
+.refs a{padding:0 5px;min-width:38px;justify-content:center}
+#rows{box-shadow:0 4px 32px #362b1b0b}
+footer{padding:28px 2px 46px;color:var(--sub);font-size:14px}
+footer a{margin-right:14px}
+noscript{display:block;padding:15px}
+@media(max-width:1060px){.tally button{flex-direction:column;gap:8px}}
+@media(max-width:910px){
+ .top{grid-template-columns:1fr;gap:12px}.tally button{flex-direction:column;gap:8px}
+ .columns{gap:18px}.sheet{padding:15px}.tool{grid-template-columns:1.6fr 1fr}
+ .reading{font-size:17px}
+}
+@media(max-width:720px){
+ main,.mast{padding:0 14px}
+ .mast{font-size:14px;letter-spacing:0;flex-wrap:wrap;gap:0 8px;padding-block:3px 12px}
+ #language{order:3;width:100%}
+ .languages{font-size:14px}
+ .languages button{padding-inline:10px}
+ #language button{flex:1}
+ #vol,#grade,.tool input{font-size:16px}
+ .mast a{text-align:right}
+ .mast a:lang(en){font-size:13px}.top{font-size:15px}
+ .tally{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tally button{grid-column:span 2;font-size:14px;padding:10px}
+ .tally button:first-child,.tally button:nth-child(2){grid-column:span 3}
+ .tally strong{font-size:27px}
+ .tool{grid-template-columns:1fr 1.35fr}
+ .tool input{grid-column:1/3}.tool button{grid-column:1/3}
+ .tool>*{width:100%;padding:7px 3px}
+ .tool input{padding:9px}
+ .deck{gap:8px}.columns{grid-template-columns:1fr}.meta{font-size:13px}
+ .sheet{padding:13px 14px 24px}
+ .n{gap:4px;flex-wrap:wrap}
+ summary{grid-template-columns:1fr auto 24px;gap:4px 10px;padding:14px}
+ details[open] summary{padding-left:10px}
+ summary small,.stamp{font-size:13px;letter-spacing:.02em}
+ summary b{grid-row:2;grid-column:1/4}
+ summary i{font-size:20px}
+ .verdict{padding:9px 11px}.actions{margin-top:10px}
+ .columns section+section{border-top:1px dashed var(--line);padding-top:18px}
+}
+@media(max-width:430px){.tool{grid-template-columns:1fr}.tool input,.tool button{grid-column:1}}
+@media print{#language,.tool,.deck div,.tally,.mast a,.n a{display:none}.columns{display:block}article:not(:has(details[open])){display:none}}
+</style>
+<header><div class="mast"><b>落笔之前　／　木刻版</b><div id="language"></div><a href="../history/index.html">读书目录 ↗</a></div></header>
+<main>
+<div class="top">
+ <div><div class="seal"></div><h1></h1></div>
+ <p></p>
+</div>
+<nav class="tally" aria-label="按本轮处理方式筛选" id="modes"></nav>
+<div class="tool">
+ <input id="q" type="search" aria-label="查找" placeholder="搜篇名、年份、人物或篇号">
+ <select id="vol" aria-label="卷"><option value="">全部四卷</option><option value="1">第一卷</option><option value="2">第二卷</option><option value="3">第三卷</option><option value="4">第四卷</option></select>
+ <select id="grade" aria-label="旧版初读意见"><option value="">全部初读意见</option><option value="risk">有误读风险</option><option value="replace">建议撤换</option><option value="three">三组都建议撤换</option><option value="bridge">需补背景</option><option value="keep">认可原有做法</option></select>
+ <button id="clear">清除筛选</button>
+</div>
+<div class="n"><span id="status" role="status"></span><a href="#how">审查范围与局限 ↓</a></div>
+<noscript>这份复核簿需启用本机 JavaScript。 Enable JavaScript. JavaScript を有効にしてください。<a href="findings.json">逐篇记录 / Reviews / 記録</a>。</noscript>
+<div id="rows"></div>
+<footer id="how">
+<h3></h3>
+<p></p><p></p><p></p>
+<a href="README.md">复核方法与手机试读</a><a href="../translation.md">校译记</a><a href="findings.json">逐篇资料</a><a href="linked.json">已对照段落</a><a href="changes.json">旧稿和校译段号</a><a href="#modes">回到筛选 ↑</a>
+</footer>
+</main>
+<script type="application/json" id="evidence"><!--EVIDENCE--></script>
+<script>
+'use strict'
+const $=q=>document.getElementById(q)
+const {data,counts}=JSON.parse($('evidence').textContent)
+const text={
+zh:{
+ doc:'从处境读到原文 · 逐篇复核簿',brand:'落笔之前　／　木刻版',contents:'读书目录',guide:'index',
+ kicker:'四卷 · 一五九篇　　逐篇复核簿',headline:'这篇文章写给谁',
+ lead:'当时出了什么事，谁和谁的意见相左，为什么偏在此时写下这些话？把旧稿和改稿放在一起，看看三位 AI 分别以中英日初读者的视角发现了什么。可从这里直接进书，也可跳到原段核对。',
+ language:'选择复核簿和阅读器的语言',filter:'按本轮处理方式筛选',search:'查找',hint:'搜篇名、年份、人物或篇号',
+ volume:'卷',volumes:['全部四卷','第一卷','第二卷','第三卷','第四卷'],assess:'旧版初读意见',
+ grades:{all:'全部初读意见',risk:'有误读风险',replace:'建议撤换',three:'三组都建议撤换',bridge:'需补背景',keep:'认可原有做法'},
+ modes:['撤去操作，改为对读','重做操作','保留操作','篇内图解','场景走读'],clear:'清除筛选',
+ status:(n,p)=>'显示 '+n+' 篇　·　'+(n*3)+' 份初读意见　·　已对照 '+p+' 段',none:'没有相符的篇目。可清除筛选再查。',
+ stat:n=>'已对照 '+n+' 段',before:'封面版导读',first:'旧版初读',proposed:'当时的建议',problem:'复读所见',edit:'本次处理',refs:'核对原段',
+ now:'改稿',why:'读到这里，再看作者为何动笔',enter:'进入中文版',
+ revision:(n,names)=>(n?'英日译文校译 '+n+' 段':'英日译文沿用旧稿')+(names.length?'，'+names.map(x=>x==='en'?'英':'日').join('、')+'文篇名有改动':'')+'。',
+ scope:'审查范围和局限',
+ notes:['三位 AI 分别按中文、英文、日文初读者的视角，从封面版 60980b5 逐篇查读。每条初读意见只针对修改前的版本。意见筛选默认包含至少有一组给出该意见的篇目，几项之间可能重合。改稿决定由主审另作判断。',
+ '入口按每篇最先遇到的读法分为五类。一些场景另有可选操作。每篇显示的“已对照”计入三语一起查过的正文、标题和编注段落，同一段只计一次。版本差异、设例、作者的判断和后出的材料要分别看。译文供阅读参考。',
+ '“校译”按本轮和封面版两种译稿有差异的段号计数。中文页按段去重，英、日页各计一种译文。篇名单列。术语和重出编注的修订也计在内，范围与“已对照”有交集。手机检查使用浏览器模拟触控。没有组织真人读者测试，也未逐条核验书外材料。'],
+ links:['复核方法与手机试读','校译记','逐篇资料','已对照段落','旧稿和校译段号','回到筛选']
+},
+en:{
+ doc:'Why Mao wrote · Editorial review',brand:'Before the Ink',contents:'Reading guide',guide:'en',
+ kicker:'Four volumes · 159 works · Editorial review',headline:'Who was Mao addressing?',
+ lead:'What had just happened? Who disagreed, and why write now? Compare each introduction with the revision. Three AI reviewers approached the earlier edition as first-time readers of Chinese, English and Japanese. Follow a link to check a passage in the book.',
+ language:'Language of the review and reader',filter:'Filter by editorial decision',search:'Search',hint:'Title, year, name or work number',
+ volume:'Volume',volumes:['All volumes','Volume I','Volume II','Volume III','Volume IV'],assess:'First impressions of the earlier edition',
+ grades:{all:'All assessments',risk:'Risk of confusion',replace:'Replace it',three:'All three said replace',bridge:'Add context',keep:'Keep it'},
+ modes:['Read side by side','Reworked activity','Activity kept','Diagram','Scene'],clear:'Clear filters',
+ status:(n,p)=>n+(n===1?' work':' works')+' · '+(n*3)+' reviews · '+p+(p===1?' passage':' passages')+' checked',none:'No matching works. Clear the filters to start again.',
+ stat:n=>n+(n===1?' passage':' passages')+' checked',before:'Earlier introduction',first:'First reading',proposed:'Suggestion at the time',problem:'On rereading',edit:'What changed',refs:'Check the passages',
+ now:'Revised introduction',why:'Why write at this moment?',enter:'Read in English',
+ revision:(n,names)=>(n?n+(n===1?' passage revised':' passages revised')+' in English.':'English text unchanged.')+(names.includes('en')?' English title revised.':''),
+ scope:'Scope and limits',
+ notes:['Three AI reviewers each read the earlier edition (60980b5) in one language, approaching the material as newcomers. All first impressions concern that edition. The filters include a work if at least one reviewer gave that assessment, so the groups can overlap. Editorial decisions were made separately.',
+ 'The five categories describe the first way into each work. Some scenes have optional activities. The checked count includes text, headings and editorial notes compared across all three languages. Each passage counts once. Distinguish illustrative examples and later accounts from the author’s arguments and differences between editions. The translations are reading aids.',
+ 'Revision counts compare paragraphs with the earlier edition. The English and Japanese pages count changes to the selected translation. The Chinese page counts a passage once if either changed. Title changes are listed separately. Repeated notes and terminology are included. Some revised passages are also among the passages checked. Mobile tests used browser touch emulation. There has been no study with human readers or exhaustive check of external sources.'],
+ links:['Review and phone previews (Chinese)','Translation notes (Chinese)','Reviews','Checked passages','Earlier drafts and revisions','Back to filters']
+},
+ja:{
+ doc:'なぜこの時に書いたのか · 全篇の検討記録',brand:'筆を執る前に',contents:'読書案内',guide:'ja',
+ kicker:'全四巻・一五九篇　検討の記録',headline:'誰に向けて書いたのか',
+ lead:'何が起き、誰と誰の意見が分かれたのか。なぜその時に書いたのか。中国語、英語、日本語の初読者の立場で三つの AI が旧版を読みました。旧稿と改稿を見比べ、本文の該当箇所も確かめられます。',
+ language:'検討記録と本の言語',filter:'改稿の内容から選ぶ',search:'検索',hint:'題名・年・人名・篇番号から探す',
+ volume:'巻',volumes:['全四巻','第一巻','第二巻','第三巻','第四巻'],assess:'旧版を初めて読んだときの意見',
+ grades:{all:'すべての意見',risk:'誤読のおそれ',replace:'入れ替えを提案',three:'三者とも入れ替え',bridge:'背景の補足を希望',keep:'元の方法を支持'},
+ modes:['操作を省き読み比べる','操作を見直す','操作を残す','本文の図解','場面をたどる'],clear:'絞り込みを解除',
+ status:(n,p)=>n+' 篇　·　初読の意見 '+(n*3)+' 件　·　照合した段落 '+p+' 件',none:'該当する篇がありません。絞り込みを解除してお試しください。',
+ stat:n=>'照合した段落 '+n+' 件',before:'旧版の導入',first:'初読の意見',proposed:'当時の提案',problem:'読み返して気づいたこと',edit:'今回の改稿',refs:'該当箇所を読む',
+ now:'改稿後の導入',why:'なぜこの時に書いたのか',enter:'日本語で読む',
+ revision:(n,names)=>(n?'日本語訳を '+n+' 段落改めた。':'日本語訳は旧稿のまま。')+(names.includes('ja')?'日本語の題名も改めた。':''),
+ scope:'検討の範囲と限界',
+ notes:['三つの AI がそれぞれ中国語、英語、日本語の初読者の立場で旧版（60980b5）を全篇読みました。初読の意見はすべて旧版についてのものです。少なくとも一つの意見が当てはまる篇を表示するため、複数の項目に同じ篇が入ることがあります。改稿の判断は別に行いました。',
+ '五つの分類は各篇の最初の読み方によります。場面によっては任意の操作もあります。照合した段落には三言語で比べた本文、見出し、編注を含み、同じ段落は一度だけ数えます。設例、著者の判断、後の資料、版による違いは区別してお読みください。訳文は読解のための試訳です。',
+ '改訳の件数は旧版と異なる段落の数です。英語と日本語の画面では各言語の改訳、中国語ではどちらかを改めた段落を重複なく数えます。題名は別に示します。用語の修正や再掲した編注も含むため、照合した段落と一部重なります。携帯端末での操作はブラウザーで再現しました。実際の読者による試読や外部資料の全件照合は行っていません。'],
+ links:['検討方法と携帯画面（中国語）','翻訳の記録（中国語）','各篇の記録','照合した段落','旧稿と改訳の箇所','絞り込みに戻る']
+}
+}
+const modes=Object.keys(counts)
+const lcs=['zh','en','ja'], labels=['中文','English','日本語'],book='../../落笔之前·木刻版.html?lang='
+const requested=new URLSearchParams(location.search).get('lang')
+let mode='',locale=Math.max(0,lcs.indexOf(history.state?.reviewLang||requested||navigator.language.slice(0,2)))
+let copy=text[lcs[locale]]
+const tag=(name,text,cls)=>{
+ const n=document.createElement(name)
+ if(cls)n.className=cls
+ if(text!==undefined)n.textContent=text
+ return n
+}
+const langText=(k,name,text,cls)=>{
+ const el=tag(name,text,cls)
+ el.lang=lcs[k]
+ return el
+}
+function link(name,url,cls){
+ const a=tag('a',name,cls)
+ a.href=url
+ return a
+}
+function press(el,on){el.setAttribute('aria-pressed',String(on))}
+function languages(sheet){
+ const bar=tag('div',undefined,'languages')
+ bar.setAttribute('role','group')
+ bar.setAttribute('aria-label',copy.language)
+ for(const [n,caption] of labels.entries()){
+  const btn=langText(n,'button',caption)
+  press(btn,n===locale)
+  btn.onclick=()=>{
+    if(n===locale)return
+    // A translated title can span several lines. Keep the current entry under the reader’s finger.
+    const top=btn.getBoundingClientRect().top
+    locale=n
+    const url=new URL(location.href)
+    url.searchParams.set('lang',lcs[n])
+    try{history.replaceState({reviewLang:lcs[n]},'',url.href)}
+    catch{try{history.replaceState({reviewLang:lcs[n]},'')}catch{}}
+    render()
+    const active=(sheet||$('language')).querySelector('.languages [aria-pressed=true]')
+    active.focus({preventScroll:true})
+    if(sheet)window.scrollBy(0,active.getBoundingClientRect().top-top)
+  }
+  bar.append(btn)
+ }
+ return bar
+}
+function write(sheet,item){
+ const {id,date,why,intro,title,reviews,href,problem,edit,refs,paragraph,focus,count}=item
+ const k=locale, lc=lcs[k], url=book+lc,base=url+'#read/'+id+'/'
+ const j=reviews[k]
+ const deck=tag('div',undefined,'deck')
+ deck.append(languages(sheet),tag('span',date+'　·　'+copy.stat(count),'meta'))
+ const cols=tag('div',undefined,'columns')
+ const comments=tag('section'), page=tag('section')
+ comments.append(tag('p',copy.before+' · '+labels[k],'caps'),langText(k,'p',item.previous[k],'previous'))
+ comments.append(tag('p',copy.first+' · '+copy.grades[j.grade],'caps'),langText(k,'p',j.finding,'finding'))
+ const advice=tag('div',undefined,'verdict')
+ advice.append(tag('span',copy.proposed),langText(k,'p',j.fix))
+ comments.append(advice,tag('p',copy.problem,'caps'),langText(k,'p',problem[k],'problem'),tag('p',copy.edit,'caps'),langText(k,'p',edit[k],'edit'))
+ const refBox=tag('div',copy.refs,'refs')
+ for(const n of new Set([...refs,...j.refs]))refBox.append(link('§ '+n,base+(n-1)))
+ comments.append(refBox)
+ page.append(tag('p',copy.now+' · '+labels[k],'caps'),langText(k,'h2',item.titles[k]),langText(k,'h3',title[k]),langText(k,'p',intro[k],'reading'),tag('p',copy.why,'caps'),langText(k,'p',why[k],'reading'))
+ const actions=tag('div',undefined,'actions')
+ actions.append(link(copy.enter+' ↗',url+href,'open'),link('§ '+paragraph+'　'+focus[k]+' ↗',base+(paragraph-1)))
+ page.append(actions,tag('p',copy.revision(item.revised[k],item.retitled),'change-count'))
+ cols.append(comments,page)
+ sheet.replaceChildren(deck,cols)
+}
+const rows=data.map(item=>{
+ const el=tag('article')
+ el.id=item.id
+ const details=tag('details'), summary=tag('summary')
+ const number=['Ⅰ','Ⅱ','Ⅲ','Ⅳ'][item.vol-1]+' · '+String(item.order).padStart(2,'0')
+ const name=tag('b'),stamp=tag('span',undefined,'stamp')
+ summary.append(tag('small',number+'　'+item.date.slice(0,4)),name,stamp,tag('i'))
+ const sheet=tag('div',undefined,'sheet')
+ details.append(summary,sheet)
+ details.ontoggle=()=>{
+  if(!details.open)sheet.replaceChildren()
+  else if(!sheet.childElementCount)write(sheet,item)
+ }
+ el.append(details)
+ $('rows').append(el)
+ return {el,details,sheet,item,name,stamp,terms:JSON.stringify(item).normalize('NFKC').toLowerCase()}
+})
+for(const k of modes){
+ const b=tag('button')
+ b.append(tag('strong',counts[k]),tag('span'))
+ b.dataset.k=k
+ b.onclick=()=>{mode=mode===k?'':k;apply()}
+ $('modes').append(b)
+}
+function apply(){
+ let visible=0,passages=0
+ const token=$('q').value.trim().normalize('NFKC').toLowerCase(),vol=$('vol').value,grade=$('grade').value
+ for(const b of $('modes').children)press(b,b.dataset.k===mode)
+ for(const {el,item,terms} of rows){
+   const hit=grade==='three'?item.reviews.every(x=>x.grade==='replace'):!grade||item.reviews.some(x=>x.grade===grade)
+   const on=(!mode||item.mode===mode)&&(!vol||item.vol===Number(vol))&&hit&&(!token||terms.includes(token))
+   el.hidden=!on
+   if(on){visible++;passages+=item.count}
+ }
+ $('status').textContent=visible?copy.status(visible,passages):copy.none
+}
+function render(){
+ const lc=lcs[locale],c=copy=text[lc]
+ document.documentElement.lang=lc==='zh'?'zh-Hans':lc
+ document.title=c.doc
+ document.querySelector('.mast b').textContent=c.brand
+ $('language').replaceChildren(languages())
+ const guide=document.querySelector('.mast a')
+ guide.textContent=c.contents+' ↗'
+ guide.href='../history/'+c.guide+'.html'
+ document.querySelector('.seal').textContent=c.kicker
+ document.querySelector('h1').textContent=c.headline
+ document.querySelector('.top p').textContent=c.lead
+ for(const [id,desc] of [['modes',c.filter],['q',c.search],['vol',c.volume],['grade',c.assess]])$(id).setAttribute('aria-label',desc)
+ $('q').placeholder=c.hint
+ for(const o of $('vol').options)o.textContent=c.volumes[Number(o.value)]
+ for(const o of $('grade').options)o.textContent=c.grades[o.value||'all']
+ $('clear').textContent=c.clear
+ document.querySelector('.n a').textContent=c.scope+' ↓'
+ document.querySelector('#how h3').textContent=c.scope
+ document.querySelectorAll('#how p').forEach((p,i)=>p.textContent=c.notes[i])
+ document.querySelectorAll('#how a').forEach((a,i)=>a.textContent=c.links[i]+(a.hash==='#modes'?' ↑':''))
+ document.querySelectorAll('#modes button span').forEach((label,i)=>label.textContent=c.modes[i])
+ for(const {item,name,stamp,sheet,details} of rows){
+   name.textContent=item.titles[locale]
+   stamp.textContent=c.modes[modes.indexOf(item.mode)]
+   if(details.open)write(sheet,item)
+ }
+ apply()
+}
+function clearAll(){
+ mode=$('vol').value=$('grade').value=$('q').value=''
+ apply()
+}
+$('clear').onclick=clearAll
+$('vol').onchange=$('grade').onchange=$('q').oninput=apply
+function locate(){
+ const row=rows.find(r=>'#'+r.item.id===location.hash)
+ if(row){
+   if(row.el.hidden)clearAll()
+   row.details.open=true
+   requestAnimationFrame(()=>row.el.scrollIntoView({block:'start'}))
+ }
+}
+// Keep reading history local to this browser entry. The search terms never go into a URL.
+$('rows').addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ const a=event.target.closest('a')
+ const article=a?.closest('article')
+ if(!article)return
+ const pin={id:article.id,href:a.getAttribute('href'),link:[...article.querySelectorAll('a')].indexOf(a),
+   y:a.getBoundingClientRect().top,mode,volume:$('vol').value,grade:$('grade').value,q:$('q').value,
+   open:rows.filter(r=>r.details.open).map(r=>r.item.id)}
+ try{history.replaceState({reviewLang:lcs[locale],reviewPin:pin},'')}catch{}
+})
+function reopen(pin){
+ mode=modes.includes(pin.mode)?pin.mode:''
+ $('vol').value=pin.volume
+ $('grade').value=pin.grade
+ $('q').value=pin.q
+ for(const row of rows)row.details.open=pin.open.includes(row.item.id)
+}
+function returnToEntry(pin){
+ const article=$(pin.id)
+ if(!article)return
+ // Forms and scroll position may be restored after pageshow. Reapply filters before measuring.
+ reopen(pin)
+ apply()
+ if(article.hidden)clearAll()
+ const anchors=[...article.querySelectorAll('a')]
+ let link=anchors[pin.link]
+ if(link?.getAttribute('href')!==pin.href)link=anchors.find(a=>a.getAttribute('href')===pin.href)
+ if(!link)link=article.querySelector('summary')
+ link.focus({preventScroll:true})
+ const box=link.getBoundingClientRect()
+ const y=Math.max(8,Math.min(pin.y,innerHeight-box.height-8))
+ window.scrollBy(0,box.top-y)
+ try{history.replaceState({reviewLang:lcs[locale]},'')}catch{}
+}
+addEventListener('pageshow',()=>{
+ const pin=history.state?.reviewPin
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(pin)returnToEntry(pin)
+  else apply()
+ }))
+})
+addEventListener('hashchange',locate)
+const pending=history.state?.reviewPin
+if(pending)reopen(pending)
+render()
+if(!pending){
+ if(location.hash)locate()
+ else rows[0].details.open=true
+}
+</script>
+</html>

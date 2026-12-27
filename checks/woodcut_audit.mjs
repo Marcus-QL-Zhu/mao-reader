@@ -9,7 +9,7 @@ process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const api=await guideData([
   "export {Reader} from './folio/Reader'",
   "export {references,previewLines,citedExcerpt} from './folio/SeeAlso'",
-  "export {outlineStarts,entryText} from './folio/contents'",
+  "export {outlineStarts,entryText,bookIntroduction,firstText} from './folio/contents'",
   "export {articles,january,pactLines,pactTitle} from './folio/Agreement'",
   "export {Theatre} from './folio/Theatre'",
   "export {Top,Companion} from './folio/Cabinet'",
@@ -28,7 +28,14 @@ const read=k=>readFileSync(k,'utf8'),json=k=>JSON.parse(read(k))
 const equalFiles=(a,b)=>assert(readFileSync(a).equals(readFileSync(b)),a+' diverges from '+b)
 const old='public/texts/',web='folio/web/',out=web+'texts/'
 const rows=tables.meta=json(old+'index.json'),revisions=json('folio/revisions.json')
-equalFiles(old+'index.json',out+'index.json')
+const revisedTitles=json('folio/titles.json')
+for(const [id,titles] of Object.entries(revisedTitles)){
+ const row=rows.find(r=>r.id===id)
+ assert.equal(titles[0],row.titles[0],id+' original title')
+ assert.notDeepEqual(titles,row.titles,id+' empty revision')
+ row.titles=titles
+}
+assert.deepEqual(rows,json(out+'index.json'),'only the reviewed English and Japanese titles may change')
 const ids=rows.map(a=>a.id)
 const contains=(s,label)=>assert(typeof s==='string'&&s.trim()&&!s.includes('\ufffd'),label)
 function three(x,label){
@@ -135,7 +142,8 @@ for(const id of ids)for(const [n,[,source]] of tables.cn[id].entries()){
    const title=titles[0].split('——')[0].replace(/？$/u,'')
    assert(source.includes(title)||dest==='v3-18'&&source.includes('关于若干历史问题的决议'),id+' '+n+' target title')
    for(const [i,l] of ['en','ja'].entries()){
-     assert(titleKey(tables[l][id][n]).includes(titleKey(titles[i+1])),id+' '+n+' '+l+' title for '+dest)
+     const full=titles[i+1],name=dest==='v4-65'&&!source.includes('纪念中国共产党二十八周年')?full.split(/ — |――/)[0]:full
+     assert(titleKey(tables[l][id][n]).includes(titleKey(name)),id+' '+n+' '+l+' title for '+dest)
    }
    if(kind==='note'){
      assert.equal(type,'note')
@@ -214,22 +222,64 @@ assert.equal(notes,1225)
 assert.deepEqual(uncertain,['v1-15#6[5]','v1-15#6[8]','v1-15#6[9]','v2-23#90[35]','v2-23#95[36]'])
 const rules={council:/三分之一/,counts:/户数百分之八，人口百分之十/,grain:/九万担.*二十万担.*十六万担/,years:/五年左右/}
 for(const [id,{title,at,kind}] of Object.entries(sketches)){
- three(title,id);point([id,at]);assert.match(tables.cn[id][at][1],id==='v3-05'?/党外人士实行民主合作/:id==='v4-45'?/五年左右.*一年左右/:rules[kind],id)
+ three(title,id);point([id,at]);assert.match(tables.cn[id][at][1],id==='v4-45'?/五年左右.*一年左右/:rules[kind],id)
 }
-assert.equal(Object.keys(sketches).length,6)
-// The remaining seven excerpts were read against the supplied translations
-// and retained. A new pairing must be reviewed before it can enter this list.
-const kept=new Set(['v1-17:6','v1-17:7','v2-05:24','v2-09:4','v2-09:62','v2-25:1','v2-25:2','v2-25:3'])
-assert.equal(openingLines.size,299)
+assert.deepEqual(Object.keys(sketches).sort(),['v2-33','v3-12','v4-30','v4-45'])
+const kept=new Set()
+// New translations and deliberately retained passages carry the same evidence.
+const audited=json('review/reading/linked.json')
+assert.equal(Object.keys(audited).length,904)
+for(const [key,hash] of Object.entries(audited)){
+ const [id,number]=key.split(':'),n=Number(number)-1
+ point([id,n])
+ assert.equal(digest(JSON.stringify([tables.cn[id][n][1],tables.en[id][n],tables.ja[id][n]])),hash,'Check the revised passage in both languages at '+key)
+ kept.add(id+':'+n)
+}
+let editorCount=0
+const editorLinks=new Set()
+for(const [id,entry] of Object.entries(annotations)){
+ const contents=outlineStarts(id)
+ assert(contents.includes(api.firstText(id)),id+' text start missing from outline')
+ const blocks=tables.cn[id]
+ // Include the opening after short salutations, an editor's introduction,
+ // headings and datelines. Indices in the evidence file are one-based.
+ let opening=true
+ for(const [i,[kind,s]] of blocks.entries()){
+   const editors=api.bookIntroduction(id,i)
+   if(editors){
+     editorCount++
+     assert(contents.includes(i),id+' introduction missing from outline')
+     const sources=[entry.focus,...(entry.contextNote?[entry.contextNote]:[]),...api.studies[id]?.sources||[]]
+     const link=sources.find(([n])=>n===i)
+     assert(link,id+' no route from the opening to the editors’ introduction')
+     three(link[1],id+' introduction link')
+     assert.match(link[1],/^题解 · .+\|Editors’ note · .+\|解題・.+$/,id+' missing note topic')
+     editorLinks.add(link[1])
+   }
+   if(opening||editors)assert(kept.has(id+':'+i),id+' review opening or introduction at § '+(i+1))
+   if(kind==='p'&&s.length>=35&&!editors)opening=false
+ }
+ if(entry.contextNote)assert(api.bookIntroduction(id,entry.contextNote[0])&&!api.studies[id]&&!sketches[id])
+ assert(!opening,id+' no substantive opening')
+ for(const name of ['lead','why'])three(entry[name],id+' '+name)
+ const [n,title]=entry.focus
+ three(title,id+' source label');point([id,n])
+ assert(audited[id+':'+(n+1)],id+' focus has not been reviewed')
+}
+assert.equal(editorCount,123)
+console.log('Book introductions:',editorCount,'identified and linked,',editorLinks.size,'distinct labels')
+assert.equal(openingLines.size,300)
 for(const key of openingLines){
- const [id,n]=key.split(':')
- assert(revisions[id]?.[n]||kept.has(key),'Review both translations for the new excerpt at '+key)
+ assert(kept.has(key),'Review both translations for the new excerpt at '+key)
 }
 const unreviewedLinks=new Set()
 for(const [id,study] of Object.entries(api.studies)){
- for(const [w,n] of [...study.related?[study.related]:[],...study.setup?.externals||[]])
-   if(!revisions[w]?.[n]&&!kept.has(w+':'+n))unreviewedLinks.add(w+':'+n)
- for(const [n] of study.sources)assert(revisions[id]?.[n]||kept.has(id+':'+n),'Review the new study source at '+id+':'+n)
+ for(const [w,n] of [...study.related?[study.related]:[],...(study.setup||study.print)?.externals||[]])
+   if(!kept.has(w+':'+n))unreviewedLinks.add(w+':'+n)
+ for(const [n] of study.sources)assert(kept.has(id+':'+n),'Review the new study source at '+id+':'+n)
+}
+for(const [id,item] of Object.entries(json('review/reading/findings.json'))){
+ for(const p of item.refs)assert(audited[id+':'+p],id+' reading reference '+p)
 }
 console.log('Translation coverage:',openingLines.size,'distinct opening passages, all study sources')
 console.log('Openings',ids.length,'passage pairs ·',cross,'across works ·',Object.keys(rules).length,'interactive diagrams on',Object.keys(sketches).length,'works')
@@ -344,6 +394,8 @@ if(process.argv.includes('--render')){
 const {makeHistory}=await import('../folio/make-history.mjs')
 makeHistory(api,process.argv.includes('--index'))
 makeHistory(api,false,true)
+const {makeReview}=await import('../folio/make-review.mjs')
+makeReview(api,process.argv.includes('--index'))
 if(process.argv.includes('--index')){
  const {makeIndex}=await import('../folio/make-index.mjs')
  makeIndex({rows,chapters,trail,eras,annotations,sketches,studies:api.studies,sourceBook,further,extraReading,tables,towns,includedNote})

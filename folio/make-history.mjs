@@ -7,7 +7,7 @@ const languages=['zh','en','ja'],file=['index.html','en.html','ja.html']
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const path=(id,n=0)=>'read/'+id+'/'+n
 const href=(hash,lang,study='')=>'../../落笔之前·木刻版.html?lang='+lang+(study?'&amp;study='+study:'')+'#'+hash
-const label={study:'篇首互动|Activities|冒頭の体験',sketch:'篇内图解|Diagrams|本文の図解',scene:'走读现场|Scenes|場面'}
+const label={print:'史料对读|Comparisons|史料の対照',study:'篇首互动|Activities|冒頭の体験',sketch:'篇内图解|Diagrams|本文の図解',scene:'走读现场|Scenes|場面'}
 const volume=['第一卷|Vol. I|第一巻','第二卷|Vol. II|第二巻','第三卷|Vol. III|第三巻','第四卷|Vol. IV|第四巻']
 export function makeHistory(api,update,web=false){
  const output=web?'folio/web/guide/':dir
@@ -24,23 +24,24 @@ export function makeHistory(api,update,web=false){
    const anchor=(name,hash,style='',activity='',lc=lang)=>'<a class="'+style+'" href="'+href(hash,lc,activity)+'">'+esc(name)+'</a>'
    const entries=books.map(a=>{
      const {id}=a,activity=studies[id]||sketches[id],pair=annotations[id]
-     const state=studies[id]?'study':sketches[id]?'sketch':'scene'
+     const state=studies[id]?.print?'print':studies[id]?'study':sketches[id]?'sketch':'scene'
      const [v,s]=pair.scene.split('.'),scene=trail.find(x=>x.id===v)
      const cue=scene.cues[+s]
      if(!activity)assert.equal(cue.at[0],id,id+' missing scene')
      const title=activity?t(activity.title):t(scene.name)+' · '+t(cue.name)
      const subject=themes.find(group=>group.id===topicOf[id])
-     const action=studies[id]?studies[id].prompt:pair.lead
+     const action=pair.lead
      const first=activity?path(id):'walk/'+v+'/'+s
      const go=(name,l,primary=false)=>anchor(name+(primary?' ↗':''),first,primary?'enter':'idiom',activity?id:'',l)
      const spot=(bid,n,text)=>anchor((bid===id?'':t(byId.get(bid).titles)+' · ')+t(text)+' §'+(n+1),path(bid,n),'source')
      const spec=studies[id]
      const refs=spec?spec.sources.map(([n,q])=>spot(id,n,q)):[spot(id,pair.from,pair.a),spot(...pair.other,pair.b)]
+     if(!(spec?.sources||[[pair.from],[pair.other[0]===id?pair.other[1]:-1]]).some(([at])=>at===pair.focus[0]))refs.unshift(spot(id,...pair.focus))
      if(spec?.related)refs.push(spot(...spec.related))
-     for(const link of spec?.setup?.externals||[])refs.push(spot(...link))
+     for(const link of (spec?.setup||spec?.print)?.externals||[])refs.push(spot(...link))
      const notes=spec?.model?t('设例|Illustrative case|仮の例'):spec?t('据文对读|Based on the text|本文に沿って'):''
      const alt=['中文','English','日本語'].map((l,i)=>i===k?'':go(l,languages[i])).join(' ')
-     const method=t(state==='study'?'进入互动|Open activity|体験を開く':state==='sketch'?'看图解|Open diagram|図解を見る':'进现场|Enter scene|場面を開く')
+     const method=t(state==='print'?'展开对读|Compare accounts|読み比べる':state==='study'?'进入互动|Open activity|体験を開く':state==='sketch'?'看图解|Open diagram|図解を見る':'进现场|Enter scene|場面を開く')
      const names=[...a.titles,activity?.title??[...scene.name,...cue.name].join(' '),action,subject.title].join(' ')
      const place='<span>'+'ⅠⅡⅢⅣ'[a.vol-1]+' · '+String(a.order).padStart(2,'0')+'</span><time>'+esc(a.date)+'</time><span class="badge">'+t(label[state])+'</span>'
      const view='<article id="'+id+'" data-vol="'+a.vol+'" data-type="'+subject.id+'" data-state="'+state+'" data-names="'+esc(names)+'">'+
@@ -52,7 +53,7 @@ export function makeHistory(api,update,web=false){
    })
    const count=s=>entries.filter(e=>e.state===s).length
    const states=Object.keys(label)
-   assert.deepEqual(states.map(count),[137,6,16])
+   assert.deepEqual(states.map(count),[48,92,4,15])
    const summary=states.map(s=>'<button data-state="'+s+'" aria-pressed="false"><i></i>'+t(label[s])+' <b>'+count(s)+'</b></button>').join('')
    const measures=volume.map((name,i)=>{
      const rows=entries.filter(e=>e.vol===i+1)
@@ -81,5 +82,5 @@ export function makeHistory(api,update,web=false){
    if(update)writeFileSync(dest,result,'utf8')
    else assert.equal(readFileSync(dest,'utf8')===result,true,web?'Rebuild the web guide with npm run build:woodcut':'Historical index out of date. Run npm run check:woodcut -- --index')
  }
- console.log(web?'Web guide':'Historical register',books.length,'works ×',languages.length,'languages ·',themes.length,'themes · 137 activities, 6 diagrams, 16 scenes')
+ console.log(web?'Web guide':'Historical register',books.length,'works ×',languages.length,'languages ·',themes.length,'themes · 48 comparisons, 92 activities, 4 diagrams, 15 scenes')
 }

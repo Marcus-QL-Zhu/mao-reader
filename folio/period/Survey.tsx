@@ -61,7 +61,7 @@ export function Village({b}:{b:Part<'village'>}){
  const [gone,leave]=useDial(0),[record]=useDial(1),[check,look]=useDial(2)
  const stripe='hatch'+useId().replace(/[^a-z0-9]/gi,'')
  const fills=['transparent','url(#'+stripe+')',color.eighth,color.japan]
- const entries:Line[]=['没有续报|No further report|続報なし','两处来收款|Two rival levies|二方から集金','抗日政权一直办事|Resistance administration|抗日政権が引き続き執務','日军和伪政权掌握|Japanese and puppet rule|日本軍と傀儡政権の支配']
+ const entries:Line[]=['没有续报|No further report|続報なし','两处来收款|Two rival levies|双方が交互に徴収','抗日政权一直办事|Resistance administration|抗日政権が引き続き執務','日军和伪政权掌握|Japanese and puppet rule|日本軍と傀儡政権の支配']
  const report:Line[]=[
    '河西只送来一张过宿单。|West bank · lodging for one night is all we have.|西岸から届いたのは一泊の宿帳だけだ。',
    '两头的人轮流来收款，谁也立不长久。|Both sides turn up to collect. Neither can stay for long.|両方が交替で徴収に来る。どちらも定着できない。',
@@ -70,7 +70,7 @@ export function Village({b}:{b:Part<'village'>}){
  const title:Line[]=['证据不足，暂不归类|Too little evidence to classify|証拠不足で分類を保留','争夺中的游击区|Contested guerrilla zone|争奪中の遊撃区','有据可标的根据地|Evidence of a base|根拠地と記せる','日军占领地|Japanese occupation|日本軍占領地']
  const result:Line[]=['一夜的过宿单证明队伍来过。拿不出第二件凭据，便连是否两方争夺也定不下来。|An overnight bill puts a unit here. It cannot even establish that control is contested.|宿帳は部隊が来た証拠だ。これだけでは両方が争っているかさえ定まらない。',
  '两边都能来，哪边也坐不稳。把这块照一边的颜色涂满，第二张收款单就无处可放了。|Both sides can come and neither stays. A solid wash of one colour leaves no room for the second receipt.|両方とも来られるが定着できない。片方の色で塗りつぶせばもう一枚の領収書の置き場がない。',
- gone?'队伍开走一支，地方组织、政权和在这一带的掌握还在。过宿单撤去，着色的根据仍在。|One detachment has moved on while local organization, government and wider control persist. The lodging bill is no longer needed to justify the colour.|一隊が去っても地域の組織と政権、一帯の支配は残る。宿帳を抜いても色をつける根拠がある。':
+ gone?'一支队伍走了，村里还有人办事，收据照旧开。根据地要在敌后经年维持，靠的正有这一层。|The unit has left, yet local officials still issue receipts. That continuing administration helps explain how a base could endure behind the lines.|一隊が去っても村では引き続き行政の仕事が行われ、領収書が出る。敵の後方で根拠地が長く続く支えがここにある。':
  '队伍还在。此处着红的根据另有几个月的记录。等队伍走后再看。|The unit is here. Several months of other records support this colour. Try moving the unit on.|部隊はまだ村にいる。赤く塗る根拠は数か月の別の記録だ。部隊が去った後を見よう。',
  '村里偶尔有抗日部队住过。控制这里的仍是日军和伪政权。|Occasional visits by a resistance unit are consistent with continued Japanese and puppet control.|抗日部隊の一時の宿泊があっても、支配を続けるのは日本軍と傀儡政権だ。']
  return <>
@@ -93,7 +93,7 @@ export function Village({b}:{b:Part<'village'>}){
     <path d={pin.foreign} transform="translate(287 67) scale(1.6)" fill={color.japan} stroke="#ffedce" paintOrder="stroke" strokeWidth="2"/>
     {!gone&&<path d={pin.resistance} transform="translate(102 90) scale(1.8)" stroke="#fff4dd" strokeWidth="1.4" paintOrder="stroke" fill={color.eighth}/>}
    </svg>
-   <small>{t('蓝菱形为日军据点，红三角为抗日部队。地名从略，村庄为设例。|Blue diamond · Japanese post. Red triangle · resistance unit. Imagined village.|青い菱は日本軍の拠点、赤い三角は抗日部隊。村は仮例。')}</small>
+   <small>{t('蓝菱形为日军据点，红三角为抗日部队。地名从略，村庄为设例。|Blue diamond · Japanese post. Red triangle · resistance unit. Imagined village.|青いひし形は日本軍の拠点、赤い三角は抗日部隊。村は仮例。')}</small>
    <button className="ticket" data-reveal="0" aria-pressed={!!gone} onClick={()=>leave(1-gone)}><ChevronsRight/>{t(gone?'回到驻村当夜|Back to that night|宿泊の晩に戻す':'让部队离村|Move the unit on|部隊が村を出る')}</button>
    <Pick group={1} options={entries} label="续报|Further evidence|続報"/>
    <div>{t(report[record])}</div>

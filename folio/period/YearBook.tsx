@@ -1,80 +1,52 @@
 import './YearBook.css'
-import {Check, Plus} from 'lucide-react'
 import {useInk} from '../model'
 import {Pick,useDial,Notice,type Part} from './Dials'
-import {countBits,type Line} from './format'
-export function Shifts({b}:{b:Part<'shifts'>}){
- const {t}=useInk(),[meet]=useDial(0),[field]=useDial(1),[assembly]=useDial(2)
- const dayLabels:Line[]=['第一天|Day 1|一日目','第二天|Day 2|二日目','第三天|Day 3|三日目']
- const hands:Line[]=['佃农 · 借牛耕田|Tenant · borrowed ox|小作人・借りた牛で耕す','帮工 · 说好来帮一天|Neighbour · one day’s help|隣人・一日の手伝い']
- const clash=field===meet
- const lost=assembly?2:1
- return <>
-  <div className="study-plate new-year-ledger" data-case={b.kind}>
-   <header>{t('一九四六年 · 借牛三日内用|1946 · An ox on loan|一九四六年・牛を借りる')}<span>{t('设例|Example|設例')}</span></header>
-   <b>{t('核减租，佃农带收条到会|Rent review · Tenant brings receipts|小作料の点検に帳面を持参')}</b>
-   <Pick group={0} options={dayLabels} label="会期|Meeting|会合"/>
-   <b>{t('约好帮工与牛下田，只能用一天|Book the ox and a helper for one day|一日だけ使う牛と手伝いの人を頼む')}</b>
-   <Pick group={1} options={dayLabels} label="农事|Field day|農作業"/>
-   <Pick group={2} options={['只请当事户|Households concerned|当事者だけ','全村到会|Everyone attends|全村で出席']} label="到会者|Attendance|出席者"/>
-   {hands.map((name,i)=>
-   <div className="worker-calendar" key={i}><b>{t(name)}</b><div>{dayLabels.map((date,k)=>{
-     const m=k===meet&&(!i||assembly),f=k===field
-     return <div key={k} data-busy={m&&f?'conflict':m?'meeting':f?'field':'rest'}>
-       <small>{t(date)}</small>
-       {t(m&&f?'撞期|Clash|重複':m?'开会|Meet|会合':f?'下田|Farm|耕作':'留空|Free|空き')}
-     </div>
-   })}</div></div>)}
-  </div>
-  <Notice><b>{t('同一天有两桩差事的人|Double bookings|予定が重なる人')}　{clash?lost:0}</b>
-   {t(!clash?'牛到的那一天，两个人都在田里。留空的日子还可歇息、办家里的事。|Both can work on the day the ox comes. Free days can go to rest or household affairs.|牛の来る日は二人とも田に出られる。空いた日は休息や家の用事に回せる。':assembly?'一张会单勾了两个人，那天的牛就白借了。|Both names are on the meeting list. The loan of the ox is wasted that day.|二人とも会合に出れば、その日の牛は借り損だ。':'帮工能来。佃农却要带收条到会。你虽有两本簿子，只有这一个佃农。|The helper can come. The tenant has to take the receipts to the meeting. Two ledgers, one tenant.|手伝いの人は来られる。小作人は帳面を持って会合に行く。帳簿は二冊あっても小作人は一人だ。')}
-   <div>{t('原文另分新、老解放区。一边要发动减租，一边要复查。三日工期是这里排的。|The text calls for initiating rent cuts in new areas and reviewing them in older ones. The three-day schedule is illustrative.|本文では新解放区で減租を進め、旧解放区で実施状況を再点検する。三日の日程は設例だ。')}</div>
-  </Notice>
- </>
-}
+import {type Line} from './format'
 export function Mouths({b}:{b:Part<'mouths'>}){
- const {t,lang}=useInk(),[head]=useDial(0),[ration]=useDial(1),[share]=useDial(2)
- const people=[400000,450000,500000][head],per=[400,500,600][ration],fraction=[0,25,50][share]
- const amount=people*per*30/1000000
+ const {t,lang}=useInk(),[share]=useDial(2)
+ const fraction=[0,25,50][share]
  const f=(x:number)=>x.toLocaleString(lang==='zh'?'zh-CN':lang)
+ const own=400000*fraction/100
  return <>
   <div className="study-plate new-year-ledger" data-case={b.kind}>
-    <header>{t('东北、热河 · 一个月|Northeast and Rehe · A month|東北と熱河・一か月')}<span>30 {t('日|days|日')}</span></header>
-    <div className="dispatch-strip">{t('来十余万，又扩大二十余万，加上党政人员，文中估计一年内脱产者将达四十万以上。|Over 100,000 arrivals, over 200,000 additional recruits, plus civilian cadres. The paper estimates 400,000 or more outside production within a year.|十万余りが到着し、さらに二十万余り増員。党と政府の職員を含め一年内に生産を離れる人が四十万以上になるとみた。')}</div>
-    <b>{t('试算人数|Assumed number|仮の人数')}</b>
-    <Pick group={0} label="人数|People|人数" options={['40 万|400,000|40万','45 万|450,000|45万','50 万|500,000|50万']}/>
-    <b>{t('每人每天用粮 · 假定|Daily grain per person · Assumed|一日一人の穀物量・仮定')}</b>
-    <Pick group={1} label="用粮|Grain|穀物" options={['400 克|400 g|400 g','500 克|500 g|500 g','600 克|600 g|600 g']}/>
-    <b>{t('其中能自给几成|Share supplied by own production|うち自給できる割合')}</b>
-    <small>{t('文件要部队和机关得空就生产，担负重大作战任务的野战兵团除外。这里算全体平均。|Units and offices are to produce in their spare time, except field formations on major combat assignments. Use an average across all personnel.|重大な戦闘任務のある野戦兵団を除き、部隊や機関は合間に生産するとした。ここでは全員の平均を使う。')}</small>
+    <header>{t('东北、热河 · 脱产人数|Northeast and Rehe · Personnel|東北と熱河　生産を離れる人')}</header>
+    <div className="dispatch-strip">{t('来了十余万，又扩大二十余万，加上党政人员，文中估计一年内脱产者将达四十万以上。|Over 100,000 arrived and over 200,000 more were recruited. Counting Party and government personnel, the directive anticipated at least 400,000 people outside regular production within a year.|十万余りが到着し、さらに二十万余りを増員。党・政府職員を含め一年以内に生産を離れる人は四十万以上になると見込んだ。')}</div>
+    <b>{t('只按四十万人算 · 假定平均自给比例|Assume 400,000 people · Share of food they produce|四十万人で仮に計算　食糧の平均自給率')}</b>
     <Pick group={2} label="自给|Self-supply|自給" options={['0%|0%|0%','25%|25%|25%','50%|50%|50%']}/>
-    <div className="monthly-grain">{f(people)} × {per} g × 30 <b>= {f(amount)} t</b></div>
     <div className="own-grain" aria-hidden="true"><i style={{width:fraction+'%'}}/></div>
     <div className="two-shares">
-      <span>{t('自给|Own|自給')}　{f(amount*fraction/100)} t</span>
-      <span>{t('另筹|From outside|別途調達')}　{f(amount*(100-fraction)/100)} t</span>
+      <span>{t('自给|Own production|自給')}　{f(own)} {t('人份|rations|人分')}</span>
+      <span>{t('另筹|Still needed|別途調達')}　{f(400000-own)} {t('人份|rations|人分')}</span>
     </div>
   </div>
-  <Notice>{t('第一档拿四十万作起算数。人均口粮和自给比例都没有写在原文里。另筹的数，也不能径说全由本地百姓缴纳。|The first calculation starts at 400,000. The text specifies neither rations nor a self-supply rate. The remainder need not all come from local households.|四十万を計算の起点とした。配給量と自給率は本文にない。残りをすべて現地住民の負担と決めることもできない。')}</Notice>
+  <Notice>{t(fraction===0?
+    '机关部队一点不种，四十万人的粮都得另筹。原文担心负担太重，影响当地人的生活和支持。|If offices and units produce nothing, all the food must come from elsewhere. Mao feared the burden on local people would cost the Party their support.|部隊と機関が全く作らなければ四十万人分すべてを別に調達することになる。負担が重くなると地域の支持を失いかねないと毛は心配した。':
+    '余数是还要筹办的口粮，未必全由当地百姓缴纳。文件让机关部队抽空生产，又把担负重大作战任务的野战兵团除外。比例为设例。|The remainder need not all come from local households. The directive called on offices and troops to produce what they could, exempting field forces on major combat assignments. The percentages are illustrative.|残りをすべて地元の人が負うとは限らない。指示は部隊や機関に合間の生産を求め、大きな作戦を担う野戦部隊を除外した。割合は仮の例である。')}</Notice>
  </>
 }
 export function Loom({b}:{b:Part<'loom'>}){
- const {t}=useInk(),[date]=useDial(0),[stock,choose]=useDial(1)
- const jobs:Line[]=['收粮|Harvest grain|穀物を収穫','种棉|Grow cotton|綿を作る','纺纱|Spin yarn|糸を紡ぐ','织布|Weave cloth|布を織る']
- const names:Line[]=['粮|Grain|穀物','棉|Cotton|綿','纱|Yarn|糸','布|Cloth|布']
- const ready=(n:number)=>[1,2,6,14].map(v=>(stock&v)===v)[n]
+ const {t}=useInk(),[source]=useDial(2)
+ const winter:Line[]=[
+  '赶集买现布。家里省下纺纱、织布的工夫。|A trip to market saves the family hours of spinning and weaving.|町の市で布を買えば、家で糸を紡ぎ、機を織る手間が省ける。',
+  '城里买纱，村里上机。棉花不必自己种，家里得留人织布。|Buy yarn in town. There is no need to grow cotton, but someone at home must work the loom.|町で糸を買う。綿は作らずにすむが、家には機を織る人が要る。',
+  '留地种棉，还要有人纺，有人织。这些地和工夫，原来也可以用在粮食上。|Set aside land for cotton and time for spinning and weaving. Both land and labour could have gone into food crops.|畑を綿作に回し、糸紡ぎと機織りに人をあてる。その畑も人手も、もとは食糧作りに使えた。'
+ ]
+ const summer:Line[]=[
+  '家里钱还在，进城的路却断了。到了换季，拿什么给孩子裁衣？|The family still has the money. With the road closed, it has no cloth to make the children’s clothes for the next season.|お金は手元にある。けれども町へ通えず、衣替えの時期に子どもの服を縫う布が手に入らない。',
+  '织机留在家里。原有的纱一用完，织布的人就得停工。|The loom is still in the house. Once the last of the yarn runs out, the weaver has to stop.|機は家にある。手持ちの糸を使い切れば、織り手も手を止めるしかない。',
+  '进城一趟可以免了。眼下要锄粮田，也要管棉田，一家人得把工夫分开用。|The trip to town can wait. The family must now divide its time between tending the cotton and hoeing the grain fields.|町へは行かずにすむ。今度は穀物畑の草取りと綿畑の手入れに、家族の手をどう分けるかが問題になる。'
+ ]
  return <>
-  <div className="study-plate new-year-ledger" data-case={b.kind}>
-   <header>{t('一九四六年 · 半年历|Six months · 1946|一九四六年の半年間')}<span>{date?'7 · 20':'1 · 10'}</span></header>
-   <Pick group={0} options={['一月停战协定|January truce|一月の停戦協定','七月指示|July directive|七月の指示']} label="月份|Month|月"/>
-   <div className="dispatch-strip">{t(date?'据篇末注一，六月下旬国民党军向解放区全面进攻。七月二十日，中共中央把粮、布自给列为持久之计。|Note 1 dates a general Kuomintang offensive against the liberated areas to late June. On 20 July the Central Committee puts local grain and cloth production first in planning for a long war.|注一によれば六月下旬に国民党軍が解放区に全面攻撃をかけた。七月二十日、中共中央は長期を見越してまず穀物と布の自給を求めた。':'一月十日公布停战协定，订明十三日午夜各在原地停止军事行动。|The ceasefire agreement published on 10 January calls for both sides to halt military operations in place at midnight on the 13th.|一月十日公表の協定は、十三日深夜に双方がその場で軍事行動を停止すると定めた。')}</div>
-   <small>{t('设村里没有外货。排出各项活计，查看到七月的打算能否接续。|Assume no outside supplies. Line up village tasks, then see what the July plan still needs.|外の品が届かないとする。村の仕事を選び、七月の計画に足りないものを見る。')}</small>
-   {jobs.map((job,n)=><button className="ticket" aria-pressed={!!(stock&1<<n)} data-toggle={n} key={n} onClick={()=>choose(stock^1<<n)}>{stock&1<<n?<Check/>:<Plus/>}{t(job)}</button>)}
-   <div className="loom-chain">{names.map((name,n)=><div key={n} data-in={ready(n)}>{n>=2?'→ ':''}{t(name)} {ready(n)?'✓':'—'}</div>)}</div>
+  <div className="study-plate cloth-book" data-case={b.kind}>
+   <header>{t('一家人的布从哪里来|Cloth for one household|一家の布をどう調達するか')}<span>1946</span></header>
+   <Pick group={2} options={['买现布|Buy cloth|布を買う','买纱织布|Buy yarn|糸を買う','种棉纺织|Grow cotton|綿を作る']} label="购布与家里的农活|Buying cloth and tending the fields|布の調達と農作業"/>
+   <div className="cloth-entries" aria-live="polite">
+    <div><b>{t('一月 · 停战的消息到了|January · News of the truce|一月　停戦の知らせ')}</b><span>{t(winter[source])}</span></div>
+    <div><b>{t('七月 · 假如城里去不得了|July · Suppose the road to town closes|七月　町へ通えなくなったら')}</b><span>{t(summer[source])}</span></div>
+   </div>
   </div>
-  <Notice><b>{t('已安排的活计|Tasks arranged|手配した仕事')}　{countBits(stock)} / 4</b>
-   {t(!date?'协定规定何时停战。村里的粮和布要不要作长久预备，单凭这纸协定还定不了。|The truce sets a date. It cannot settle how long a village must provision itself.|協定で決めたのは停戦の期日だ。村でいつまで穀物と布を備えるかは決まらない。':
-    !ready(1)?'没有棉花，织机旁边的人也只能等。|Without cotton, even a weaver at the loom must wait.|綿がなければ織り手も待つしかない。':!ready(2)?'棉已种下，还少纺纱的人。|Cotton is planted. The spinner is missing.|綿は植えた。紡ぐ人が足りない。':!ready(3)?'纱有了，少一道织布的工序。|There is yarn. Weaving is missing.|糸はある。機織りが残っている。':!ready(0)?'布这一头接上了，粮食还没有着落。|The cloth chain works. Food is still missing.|布の手配はついた。食糧はまだだ。':'粮和布两头都安排了。还须省人力物力，减轻负担。原文没有许下这半年就能办成。|Both needs have a plan. Labour and supplies still have to be saved and burdens reduced. No promise of results within six months was made.|二つとも手配はした。なお人手と物を節約し、負担を軽くする必要がある。半年で実現するとの約束はない。')}
+  <Notice><b>{t('七月二十日的指示|The directive of 20 July|七月二十日の指示')}</b>
+   {t('第三条要事先告诉群众，有些城市得暂时放弃。到第五条，种棉纺织和生产粮食都要抓紧，末了还有一句，百姓的负担得比从前轻。|Point 3 asks cadres to warn people that some cities may have to be given up for a time. Point 5 calls for local supplies of both cloth and grain and insists that families should shoulder a lighter burden than before.|第三項は、一部の都市を一時手放すことになると前もって住民に伝えるよう求めた。第五項は綿作、糸紡ぎ、機織りに加えて食糧も自給し、しかも住民の負担を以前より軽くせよという。')}
   </Notice>
  </>
 }

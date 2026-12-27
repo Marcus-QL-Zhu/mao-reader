@@ -1,11 +1,16 @@
 import {type ReactNode,useRef,useState,useLayoutEffect} from 'react'
 import {ArrowRight,ArrowUpRight,BookOpen,Map as MapIcon,PanelTopClose,PanelTopOpen,ScrollText} from 'lucide-react'
 import {num,find,tables} from '../src/book'
+import {bookIntroduction} from './contents'
 import {includedNote} from '../src/references'
 import {sourceBook,type Ref} from '../src/edition'
 import {type Visit,type Words,type Point,report} from './catalog'
 import {useInk,plate,zh,atText} from './model'
 import {further,extraReading} from './atlas'
+import {Occasion,OccasionEnd} from './readings/Leaves'
+import {annotations} from './annotations'
+import {studies} from './studies'
+import {sketches} from './Sketches'
 
 // The visit index gives a span. In the scene show the time and place of the particular evidence in hand.
 function dateline({id,when,where}:Visit,i:number,pick:(key:string,initial?:number)=>number):[string,Words]{
@@ -21,10 +26,11 @@ function dateline({id,when,where}:Visit,i:number,pick:(key:string,initial?:numbe
   case 'mill':return at(['1925.05.15','1925.05.30','1925.05–06'][i],
    ['上海 · 日资纱厂|Japanese-owned mill, Shanghai|上海・日系紡績工場','上海 · 公共租界|International Settlement, Shanghai|上海・共同租界','上海 · 纱厂|Mill, Shanghai|上海・紡績工場'][i])
   case 'border':return at(i===2?'1928.11':'1928.10')
-  case 'practice':return i<2?at(['1925','1927'][i],'湖南 · 乡村|Rural Hunan|湖南・農村'):at('1927–37')
+  case 'practice':return i<2?at(['1925','1927 / 1930'][i],'湖南 · 乡村|Rural Hunan|湖南・農村'):at('1927 / 1937')
   case 'interview':return at('1937.10.25')
   case 'war':return i===0?at('1938.04.11','上海来电|Cable from Shanghai|上海発'):i===1?
     at('1938.05.21','东京来电|Cable from Tokyo|東京発'):at('1938.05–06','延安 · 讲演|Lecture, Yan’an|延安・講演')
+  case 'stage':return at(i===2?'1942.05.23':'1942.05.02')
   case 'observer':return at(i===0?'1944':i===1?'1944.07.28':['1944.07.28','1944.09.04','1944.09.08'][pick('observed')])
   case 'talks':return at(['1945.10.10–12','1945.10.12','1945.10'][i])
   case 'land':return at('1948.02')
@@ -40,6 +46,11 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
  const {visit,route,cue,t,read,open,sources,lang,choice}=useInk()
  const [date,place]=dateline(visit,route.cue,choice)
  const aid=at||cue.at,article=find(aid[0])!
+ // Keep the historical question attached to the essay, even if a choice changes the excerpt.
+ const work=cue.at[0],note=annotations[work]
+ const primary=note&&!studies[work]&&!sketches[work]&&note.scene.startsWith(visit.id+'.')
+ const first=primary&&note.scene===visit.id+'.'+route.cue
+ const last=primary&&!visit.cues.slice(route.cue+1).some(q=>q.at[0]===work)
  const ref=useRef<HTMLDivElement>(null)
  const [wideText,expand]=useState(false)
  const viewLabel=t(wideText?'还原图文|Show picture|絵を表示':'展开文字|Expand text|文章を広げる')
@@ -48,26 +59,41 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
    expand(false)
    roll.scrollTop=scrolls.get(key)||0
    let anchor:HTMLButtonElement|null=null, width=roll.clientWidth, height=roll.clientHeight
+   // Opening the side map reflows the script. Remember the full-width position,
+   // unless the reader scrolls or makes a different choice alongside the map.
+   let settled=roll.scrollTop
+   let beforeMap:{width:number;height:number;y:number}|undefined
    const save=()=>{
      if(!roll.clientWidth||roll.clientWidth!==width||roll.clientHeight!==height)return
-     scrolls.set(key,roll.scrollTop)
+     if(settled!==roll.scrollTop)beforeMap=undefined
+     settled=roll.scrollTop
+     scrolls.set(key,settled)
      if(anchor){
        const {top,bottom}=anchor.getBoundingClientRect(),pane=roll.getBoundingClientRect()
        if(top>=pane.bottom||bottom<=pane.top)anchor=null
      }
    }
    const remember=(event:MouseEvent)=>{
+     beforeMap=undefined
      anchor=event.target instanceof Element?event.target.closest<HTMLButtonElement>('[data-pick] button'):null
    }
    // Keep the last choice under the reader's eyes through a rotation, including while the map is open.
    const resize=new ResizeObserver(()=>{
      if(!roll.clientWidth||!roll.clientHeight)return
      if(width===roll.clientWidth&&height===roll.clientHeight)return
+     const side=roll.closest('#folio')?.hasAttribute('data-desk')
+     if(side&&!beforeMap)beforeMap={width,height,y:settled}
      width=roll.clientWidth;height=roll.clientHeight
-     if(!anchor?.isConnected)return
-     const {top,bottom}=anchor.getBoundingClientRect(),pane=roll.getBoundingClientRect()
-     if(bottom>pane.bottom-8)roll.scrollBy({top:bottom-pane.bottom+8,behavior:'instant'})
-     else if(top<pane.top+8)roll.scrollBy({top:top-pane.top-8,behavior:'instant'})
+     if(!side&&beforeMap&&width===beforeMap.width&&height===beforeMap.height){
+       roll.scrollTop=beforeMap.y
+     }else if(anchor?.isConnected){
+       const {top,bottom}=anchor.getBoundingClientRect(),pane=roll.getBoundingClientRect()
+       if(bottom>pane.bottom-8)roll.scrollBy({top:bottom-pane.bottom+8,behavior:'instant'})
+       else if(top<pane.top+8)roll.scrollBy({top:top-pane.top-8,behavior:'instant'})
+     }
+     if(!side)beforeMap=undefined
+     settled=roll.scrollTop
+     scrolls.set(key,settled)
    })
    resize.observe(roll)
    roll.addEventListener('click',remember,true)
@@ -96,13 +122,17 @@ export function Frame({title,art,scene,children,kind='read',position='50%',decor
      {top}
      <h1>{t(title)}</h1>
      <div className="subline"><i/>{t(tags[kind])}<span> / </span>{num(route.cue+1)}　{t(cue.name)}</div>
+     {first&&<Occasion id={work}/>}
      {children}
+     {last&&<><OccasionEnd id={work}/>
+      <Passage id={work} n={note.focus[0]}>{t(note.focus[1])}</Passage>
+      {note.contextNote&&<Passage id={work} n={note.contextNote[0]}>{t(note.contextNote[1])}</Passage>}</>}
     </div>
    </div>
 
    <div className="frame-print">
     <button className="read-this" onClick={()=>read(...aid,true)} title={t(article.titles)}>
-     <BookOpen/><span><small>{t(foot(aid)?'读编注|Edition note|編者注':'读原段|In the text|本文へ')}　·　§ {aid[1]+1}{lang!=='zh'?'　'+t('译稿|Draft|試訳'):''}</small><b>{t(article.titles)}</b></span><ArrowRight/>
+     <BookOpen/><span><small>{t(bookIntroduction(...aid)?'读题解|Editors’ note|解題へ':foot(aid)?'读编注|Edition note|編者注':'读原段|In the text|本文へ')}　·　§ {aid[1]+1}{lang!=='zh'?'　'+t('译稿|Draft|試訳'):''}</small><b>{t(article.titles)}</b></span><ArrowRight/>
     </button>
     <div className="roll-more"><button type="button" onClick={()=>ref.current?.scrollBy({top:ref.current.clientHeight*.72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})} aria-label={t('向下读本幕|Read further in this scene|この場面の続きを読む')}>↓</button></div>
     <button className="icon expand-text" title={viewLabel} aria-label={viewLabel} aria-expanded={wideText} onClick={()=>expand(!wideText)}>{wideText?<PanelTopOpen/>:<PanelTopClose/>}</button>
@@ -124,15 +154,15 @@ export function Cite({k}:{k:Ref}){
  return <a className="cite" href={url} target="_blank" rel="noreferrer">{t(name)} <ArrowUpRight size={14}/></a>
 }
 export function Passage({n,id=report,children}:{n:number;id?:string;children:ReactNode}){
- const {read}=useInk()
- return <button className="inline-ref" onClick={()=>read(id,n,true)}>{children}<span>§ {n+1}</span><ArrowUpRight/></button>
+ const {read,cue}=useInk()
+ return <button className="inline-ref" data-book-intro={bookIntroduction(id,n)?n:undefined} onClick={()=>read(id,n,true)}>{children}<span>{id!==cue.at[0]&&('ⅠⅡⅢⅣ'[Number(id[1])-1]+' · '+id.slice(3)+' ')}§ {n+1}</span><ArrowUpRight/></button>
 }
 export function Quote({words,at}:{words:string;at?:Point}){
  const {t,cue,read,lang}=useInk()
  const aid=at||cue.at
  if(!zh(...aid).includes(words.split('|')[0]))throw new Error('Check excerpt: '+aid.join('/')+words)
  return <button className="pullquote" onClick={()=>read(...aid,true)}>
-  <span>{t(words)}</span><small>{t(foot(aid)?'编者注|Edition note · Draft|編者注・試訳':'原文|Working translation|試訳')}　§ {aid[1]+1} <ArrowUpRight/></small>
+  <span>{t(words)}</span><small>{t(bookIntroduction(...aid)?'原书题解|Editors’ note · Draft|原書の解題・試訳':foot(aid)?'编者注|Edition note · Draft|編者注・試訳':'原文|Working translation|試訳')}　§ {aid[1]+1} <ArrowUpRight/></small>
  </button>
 }
 export function Choice({id,labels,initial=0,then,vertical=false}:{

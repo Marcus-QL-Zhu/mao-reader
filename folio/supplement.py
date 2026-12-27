@@ -34,7 +34,7 @@ def editorial_text():
             for rows in article.values():
                 for block in rows:
                     body[tag].update(points(block[1] if lc == 'zh' else block))
-    ui = points(read(root / 'public' / 'texts' / 'index.json'))
+    ui = points(read(folder / 'web' / 'texts' / 'index.json'))
     # Only follow modules imported by this edition. The older UI contains its own pictograms.
     pending = [folder / 'main.tsx']
     seen = set()

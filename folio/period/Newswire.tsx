@@ -1,35 +1,26 @@
 import './Newswire.css'
 import {Check,CornerDownLeft,Eye,PenLine,Minus,ArrowRight} from 'lucide-react'
 import {atText,useInk} from '../model'
-import {Pick,useDial,useTurnLeaf,Notice,type Part} from './Dials'
+import {Pick,useDial,Notice,type Part} from './Dials'
 import type {Line} from './format'
 
 export function Register({b}:{b:Part<'register'>}){
  const {t}=useInk()
- const [n]=useDial(0),[office]=useDial(1),[show,flip]=useDial(2)
- const turn=useTurnLeaf(n)
- const [item,at,claim,act,more]=b.lists[n]
- const desks:Line[]=['待分|Unassigned|未配分',...b.desks]
+ const [n]=useDial(0)
+ const [item,claim,act,more]=b.lists[n]
  return <>
   <div className="study-plate bureau">
-   <header>{t(b.heading)}<span>{n+1} / {b.lists.length}</span></header>
-   <Pick group={0} label={b.heading} onChange={turn} options={b.lists.map((r,i)=>(i+1+' · '+r[0].split('|').join('|'+(i+1)+' · ')) as Line)}/>
+   <header>{t(b.heading)}</header>
+   <Pick group={0} label={b.heading} options={b.lists.map((r,i)=>(i+1+' · '+r[0].split('|').join('|'+(i+1)+' · ')) as Line)}/>
    <div className="dispatch-strip">
      <b>{t(item)}</b>
-     <small>{t('来文所述|As reported|来電の記述')}</small>{t(claim)}
+     <small>{t('来文所述|As reported|届いた電報の内容')}</small>{t(claim)}
      <small>{t('请求办理|Requested action|求める措置')}</small>{t(act)}
    </div>
-   <small>{t('试交哪一桌办理（按事项拟分）|Choose a desk by subject (illustrative)|事項別に窓口を選ぶ（仮の分担）')}</small>
-   <Pick group={1} label={item} options={desks} onChange={()=>flip(0)}/>
-   {office>0&&<div className="desk-entry" role="status">
-     {at===office?<Check/>:<ArrowRight/>}<b>{t(office===at?'可先由此处受理|A place to begin|ここで受け付ける': '还得转交|Refer also to|こちらにも回す')} · {t(desks[at])}</b>
-   </div>}
-   <button data-reveal="2" className="case-primary" aria-expanded={!!show} onClick={()=>flip(1-show)}>{show?<Minus/>:<Eye/>}{t(show?'收起待查页|Close inquiry|照会欄を閉じる':'查还缺什么|What else is needed?|不足する資料を見る')}</button>
   </div>
-  {!!show&&<Notice>{t(more)}</Notice>}
+  <Notice><b>{t('还缺的凭据|What is still unknown|まだ確かめたい点')}</b>{t(more)}</Notice>
  </>
 }
-
 export function Edit({b}:{b:Part<'edit'>}){
  const {lang,t,mem,article,draft}=useInk()
  const [i]=useDial(0),[printed,send]=useDial(1),[hand,take]=useDial(2)

@@ -25,9 +25,6 @@
 .pigeonholes>div,.paired-entries>div{background:#fbedc8;border:1px solid var(--thin);border-top:3px solid var(--olive)}
 .pigeonholes>div{padding:8px;min-height:4em}
 .pigeonholes>div[data-selected=true]{border-color:var(--claret);background:#fff6d7}
-.period .pigeonholes button,.period .paired-entries button{width:100%;justify-content:space-between;gap:6px}
-.period .pigeonholes button{border-top:1px dashed #81541e77;padding:5px;margin-top:5px}
-.period .paired-entries button{justify-content:flex-start;font-weight:700}
-.paired-entries>div[data-active=true] button{color:#fff4d2;background:var(--olive)}
-.paired-entries>div>div{padding:12px;border-top:1px dashed var(--thin)}
-.diptych small{display:block;margin-top:14px}
+.period .pigeonholes button{width:100%;justify-content:space-between;gap:6px;border-top:1px dashed #81541e77;padding:5px;margin-top:5px}
+.period .paired-entries strong{display:block;background:var(--olive);color:#fff4d2;padding:7px 12px;font:650 14px/1.45 var(--sans)}
+.paired-entries>div>div{padding:12px}

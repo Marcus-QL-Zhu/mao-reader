@@ -31,14 +31,25 @@ const numbered=/^(?:（[一二三四五六七八九十甲乙丙丁]+）|[一二�
 const question=/^(?:记者|斯特朗|斯蒂尔)?问[：:]/
 const bare=/^(?:（[一二三四五六七八九十]+）|[一二三四五六七八九十]+|第[一二三四五六七八九十]+条)$/
 
+// Two introductions precede the author's text. The notice of 15 May
+// carries a starred introduction between its text and its numbered notes.
+export function firstText(id:string){
+ return id==='v4-25'||id==='v4-58'?1:0
+}
+export function bookIntroduction(id:string,n:number){
+ if((n===0&&firstText(id)===1)||(id==='v2-07'&&n===6))return true
+ const blocks=tables.cn[id]
+ if(n!==blocks.length-1)return false
+ const text=blocks[n][1]
+ return text.startsWith('（')&&text.trimEnd().endsWith('）')
+}
 export function outlineStarts(id:string){
  const rows=tables.cn[id]
  const index=new Set([0,...passages[id]||[]])
  const headed=rows.some(([k,s],i)=>k==='h'&&!noteTitle(s)&&includedNote(id,i)<0)
- const last=rows.length-1
  for(const [n,[kind,s]] of rows.entries()){
    if(id==='v1-03'&&n===10)continue // one title split across two blocks
-   if(kind==='h'||(n===last&&s.startsWith('（')&&s.trimEnd().endsWith('）'))){
+   if(kind==='h'||bookIntroduction(id,n)){
      index.add(n)
      continue
    }
@@ -53,6 +64,7 @@ export function outlineStarts(id:string){
    const step=count>22?4:count>10?3:count>6?2:1
    for(let n=0;n<count;n+=step)index.add(n)
  }
+ index.add(firstText(id))
  return Array.from(index).sort((a,b)=>a-b)
 }
 

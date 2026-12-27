@@ -94,15 +94,18 @@ def exercise(browser, lang, w, h):
         hit('[data-cover="resume"]')
         p.wait_for_selector(diagram)
         p.wait_for_timeout(180)
-        for i, work in enumerate(('v3-09', 'v3-12')):
-            hit(f'.sketch-to:nth-of-type({i+1})')
+        expected = [('v3-12', 0), ('v3-09', 2), ('v3-12', 4), ('v3-12', 13)]
+        assert p.locator('.sketch-to').count() == len(expected)
+        for i, (work, at) in enumerate(expected):
+            hit(f'.sketch-to >> nth={i}')
             p.wait_for_selector(f'#reader[data-article="{work}"] [data-cross-return]')
+            p.wait_for_selector(f'.text-block[data-block="{at}"]'+('.located' if at else ''))
             hit('[data-cross-return]')
             p.wait_for_selector(diagram)
             p.wait_for_timeout(210)
             assert p.locator('.sketch-to').nth(i).evaluate("""e=>{
                 const r=e.getBoundingClientRect(), box=e.closest('#pages').getBoundingClientRect()
-                return r.bottom>box.top && r.top<box.bottom
+                return document.activeElement===e && r.bottom>box.top && r.top<box.bottom
             }""")
         hit('[data-tool="library"]')
         assert p.locator('.only-activities').get_attribute('aria-pressed') == 'true'
@@ -115,6 +118,14 @@ def exercise(browser, lang, w, h):
         assert p.locator('.cover-resume small').inner_text() in ('互动', 'Activity', '体験')
         hit('[data-cover="resume"]')
         p.wait_for_selector('#reader[data-article="v4-63"] .study[open]')
+        hit('[data-tool="library"]')
+        hit('[data-activity="v3-19"]')
+        p.wait_for_selector('#reader[data-article="v3-19"] .study[open] .print-entry')
+        hit('.brand')
+        p.wait_for_selector('[data-cover="resume"]')
+        assert p.locator('.cover-resume small').inner_text() in ('对读', 'Compare', '読み比べ')
+        hit('[data-cover="resume"]')
+        p.wait_for_selector('#reader[data-article="v3-19"] .study[open] .print-entry')
         hit('[data-tool="library"]')
         # The White Paper is named in both the work and the activity.
         p.fill('.library input', {'zh':'白皮书', 'en':'White Paper', 'ja':'白書'}[lang])

@@ -21,9 +21,9 @@ const readings=[
  '地方的印信由谁接去，还在商谈。原有的民选政府能否照旧办事，双方写下的是两个主张。|They were still discussing who would govern locally. The minutes record two positions on whether the existing elected governments could carry on.|地方行政を誰が担うかは交渉中だった。既存の民選政府が存続できるかについて、双方の意見が記されている。'
 ]
 const clauses=[
- '坚决避免内战|Resolutely avoid civil war|内戦を断固避ける',
- '则中共所领导的抗日军队缩编至二十个师的数目，可以考虑。|Then a reduction of the Communist-led forces to twenty divisions could be considered.|その場合、共産党の率いる抗日軍を二十個師団に縮小する案は考慮できる。',
- '在全国军令政令统一以后，中央可考虑中共所荐之行政人选。|Once the country’s military and civil commands have been unified, the centre may consider the Communist nominees for administrative posts.|全国の軍令、政令を統一した後、中央は共産党が推薦した行政人事を考慮しうる。'
+ '坚决避免内战|resolutely avert civil war|長期にわたり協力し、内戦を断固回避し、独立し、自由で富強な新中国を建設する',
+ '则中共所领导的抗日军队缩编至二十个师的数目，可以考虑。|if all the questions raised in the present talks could be settled together, a reduction of the Communist-led anti-Japanese forces to twenty divisions could be considered.|今回の協議で提起された諸問題が全面的に解決できれば、中共指導下の抗日軍を二十個師団に縮小する案を考慮できると述べた。',
+ '在全国军令政令统一以后，中央可考虑中共所荐之行政人选。|once military command and administrative authority were unified throughout the country, the central government could consider candidates for administrative posts recommended by the Communist Party.|全国の軍令、政令が統一されたのち、中央は共産党の推薦する行政要員の人選を考慮できる。'
 ]
 const seals=['方针商定|Aim agreed|方針合意','尚在考虑|Conditional|検討中','还在商谈|In dispute|協議中']
 function Minutes({pick}:{pick:number}){
@@ -42,10 +42,16 @@ function Minutes({pick}:{pick:number}){
 export function Talks(){
  const {t,choice,setChoice,route:{cue:n},mem}=useInk()
  const k=safe(choice('record'),0,2),mark=choice('clause'+k)
- const preview=agenda.flatMap(([title,s],i)=>choice('clause'+i)===1?[t(s)]:[]).join(' ')
+ const kept=agenda.flatMap((_,i)=>choice('clause'+i)===1?[i]:[])
+ const held=agenda.some((_,i)=>choice('clause'+i)===2)
+ const safeLines=[
+   '双方签了字，说要避免内战。|The two sides have signed a pledge to avoid civil war.|双方が内戦を避ける方針に署名しました。',
+   '部队缩编多少、驻在哪里，还没有定。|The size and stationing of the forces are still open.|軍の規模も駐屯地も、まだ決まっていません。',
+   '家乡的地方政府由谁来管，还在谈。|They are still discussing who will govern back home.|故郷の行政を誰が担うかは、まだ話し合っています。'
+ ]
  if(!n)return <Frame title="江上等家信|A letter awaited|便りを待つ" position="58%" kind="evidence"
     scene={<CalendarTag time="10.10">{t('重庆　·　签字|Chongqing · Signatures|重慶・調印')}</CalendarTag>}>
-   <p>{t('日本宣布投降。国民党和共产党在重庆坐下来，双方谈了四十三天。十月十日双方代表签了字，十二日会谈纪要见报。|Japan had surrendered after eight years of full-scale war in China. In Chongqing, Nationalists and Communists negotiated for forty-three days. They signed the minutes on 10 October. The press carried them on the twelfth.|八年に及ぶ全面戦争の末、日本は降伏した。重慶で国民党と共産党は四十三日間交渉した。十月十日に代表が調印し、十二日に会談記録が新聞に載った。')}</p>
+   <p>{t('十月十日签了字，十二日《会谈纪要》见了报。|The two sides signed on 10 October. The minutes appeared in the press on the twelfth.|十月十日に調印し、十二日に会談記録が新聞に載った。')}</p>
    <p>{t('在外多年，家里来信催你回去。报纸上印着“和平建国”，你提起笔来，想报一个平安。|After years away you have a letter asking you to come home. With the papers talking of peace, you pick up your pen to reassure your family.|長く故郷を離れたあなたに、帰っておいでと家から手紙が届く。新聞には「平和建国」。家族を安心させようと筆を取る。')}</p>
    <Step to={1}>{t('对着纪要改家书|Check a letter against the minutes|記録と手紙を照らす')}</Step>
    <p className="aside">{t('家信是设例。下引《毛选》编者注〔1〕并录纪要中的文字。|The letter is imagined. Editorial note 1 in the Selected Works reproduces parts of the minutes.|手紙は創作。『選集』編注〔1〕に記録からの引用がある。')}</p>
@@ -56,22 +62,33 @@ export function Talks(){
    <Quote at={['v4-06',9+k]} words={clauses[k]}/>
    <p className="answer">{t(readings[k])}</p>
    <h3>{t('这句草稿的去留|What to do with the draft|下書きの扱い')}</h3>
-   <Choice id={'clause'+k} labels={['待看|Undecided|未定','写入草稿|Keep|書く','暂缓|Hold|保留']}/>
-   {mark===1&&k!==0&&<p className="aside">{t('你留了这句。“考虑”改成“办妥”，话就说过了头。下一步可自己改写。|Your draft keeps this line. It turns a possibility into a settlement. You can revise it on the next page.|この文を残すと検討が決定に変わってしまう。次で書き直せる。')}</p>}
+   <Choice id={'clause'+k} labels={['待看|Undecided|未定','核改后写入|Keep with edits|直して書き入れる','暂缓|Hold|保留']}/>
+   {mark===1&&<p className="aside">{t(k?'把“考虑”写成“办妥”，家里读了会以为事情已经定了。改作下句。|Your draft turns a possibility into a settlement. The following wording preserves the uncertainty.|「検討」を「決定」と書けば、家族はもう決着したと思う。次のように直せる。':'两边签下了方针。家里读信，还须知道前线的情形。|Both sides signed. Your family still needs news from the front.|方針には双方が署名した。家族には前線の様子も伝える必要がある。')}　{t(safeLines[k])}</p>}
+   {mark===2&&<p className="aside">{t(k?'信里暂且不写这一项，等双方有了定论再报。|The letter leaves this matter out until there is a decision.|この件は決着がついてから知らせる。':'这句搁下，家里也就无从知道双方已经签下的承诺了。|Leaving this out means your family will miss the pledge both sides signed.|この一文を省けば、双方が署名した約束も家族には伝わらない。')}</p>}
+   <Step to={2}>{t('看给家里的回信|Read the reply home|家への返事を見る')}</Step>
    <Passage id="v4-06" n={0}>{t('回看毛泽东怎样概括得失|Mao’s assessment|毛沢東による総括')}</Passage>
   </Frame>
- return <Frame title="安好二字|Two words of reassurance|無事の二字" kind="desk"
-  scene={<ProofNote label={mem.drafts.letter?'我的信　/　重庆|My letter · Chongqing|私の手紙・重慶':'待改的草稿　/　重庆|Rough draft · Chongqing|下書き・重慶'} by="1945.10">
-   {mem.drafts.letter||preview||t('母亲大人膝下……|Dear Mother, …|お母さんへ……')}
+ return <Frame title="归期未定|No date for going home|帰れる日はまだ決まらない" kind="evidence"
+  scene={<ProofNote label="据草稿改写 · 设例|Edited letter · Illustration|下書きに基づく架空の手紙" by="1945.10">
+   {t('母亲大人膝下，|Dear Mother, |お母さんへ。')}{kept.map(i=>t(safeLines[i])).join(' ')}
+   {t('前方还在打仗。哪天能回来，我还说不准。| Fighting continues. I cannot yet say when I will be home.|前線の戦闘が続いています。いつ帰れるかはまだわかりません。')}
   </ProofNote>}>
-   <p>{t('十月十七日，毛泽东回到延安后说起谈判期间的战事。家里等的是回程的日子，纪要里没有这个日子。|In Yan’an on 17 October, Mao described fighting during the talks. The family is waiting for a date. The minutes give no date for coming home.|十月十七日、延安に戻った毛沢東は交渉中の戦闘に触れた。家族が待つ帰省の日取りは、記録のどこにもない。')}</p>
-   <Quote words="和平这一条写在协定上面，但是事实上并没有实现。|Peace was written into the agreement, but in fact it had not been achieved.|和平は協定に書かれたが、実際には実現していなかった。"/>
-   {preview&&<p className="aside">{t('选留的句子|Lines you kept|選んだ下書き')}　{preview}</p>}
-   <Write id="letter" label="给家里的信|My letter home|家への手紙" rows={4}/>
+   {kept.length?<div className="letter-proof">
+    {kept.map(i=><div key={i}><small>{t('原稿 · |Draft · |下書き・')}{t(seals[i])}</small>
+     {i?<s>{t(agenda[i][1])}</s>:<span>{t(agenda[i][1])}</span>}
+     <strong>{t(safeLines[i])}</strong>
+     <Passage id="v4-06" n={9+i}>{t('核对纪要|Check the minutes|会談記録で確認')}</Passage></div>)}
+   </div>:<p className="aside">{t(held?'三句话都没收入，信里只报前方的消息。|None of the three lines made it into the letter. Only news from the front remains.|三文とも採用せず、前線の消息だけを知らせる。':'草稿还没选句。先看看只据前线消息能写些什么。|No lines selected. This version draws only on news from the front.|まだ一文も選んでいない。まず前線の消息だけで書ける内容を読む。')}</p>}
+   <Step to={1}>{t('回到草稿|Revisit the draft|下書きに戻る')}</Step>
+   <p>{t('十月十七日，延安。有些听报告的人就要往前方去。他们知道仗还在打，越发想弄明白，何以又能签字。|Yan’an, 17 October. Some in the audience were about to leave for the front. They knew the fighting continued. How had the two sides managed to sign?|十月十七日、延安。報告を聞く人の中には、これから前線に赴く人もいた。戦闘が続く中でなぜ調印ができたのだろう。')}</p>
+   <Quote words="和平这一条写在协定上面，但是事实上并没有实现。|Peace is written into the agreement. In practice it has yet to come.|平和は協定に書きこまれたが、実際にはまだ実現していない。"/>
+   <Passage id="v4-06" n={5}>{t('临行的干部|Cadres bound for the front|前線に向かう幹部')}</Passage>
+   <details className="spare-note"><summary>{t(mem.drafts.letter?'我的家信|My own letter|自分の手紙':'另写一封家信（可选）|Write your own letter (optional)|自分で手紙を書く（任意）')}</summary>
+    <Write id="letter" label="我的家信|My letter home|家への手紙" rows={4}/>
+   </details>
    <MapLink>{t('看重庆、延安与受降地点|Chongqing, Yan’an and the surrender sites|重慶、延安と降伏受理の場所')}</MapLink>
   </Frame>
 }
-
 const fields=[
  '30 28 182 21 208 124 42 130','194 21 352 15 362 87 213 111','216 121 361 95 366 166 233 182','363 14 511 9 516 86 374 86','526 9 680 15 647 103 529 86',
  '43 142 123 134 114 245 40 242','134 133 208 127 238 227 124 244','383 97 518 97 505 171 387 156','529 97 642 113 614 183 518 171',
@@ -125,12 +142,13 @@ export function Land(){
  const {t,choice,setChoice,route:{cue:n},enter}=useInk()
  const key='fields'+n,k=safe(choice(key),0,2)
  const samples=[
-  '这种地区大体上早已分配土地，只须调整一部分土地。|In these districts the land had by and large been distributed long ago. Only some holdings need adjustment.|これらの地域では概してすでに土地を分配しており、一部を調整すればよい。',
-  '并且应当准备一次分不好再分第二次，还要复查一、二次。|Be prepared to do it a second time if the first distribution is unsatisfactory, and to make one or two checks.|一度でうまく分けられなければ、二度目も行う用意をし、さらに一、二度再点検する。',
-  '因此，不应当企图一下实行土地法，而应当分两个阶段实行土地法。|Therefore, do not attempt to implement the land law all at once. Put it into effect in two stages.|したがって一挙に土地法を実施しようとせず、二つの段階に分けて実施すべきである。'
+  '这种地区大体上早已分配土地，只须调整一部分土地。|By and large the land was distributed long ago here. Only some of the allotments need adjusting.|これらの地区はおおむねとうに土地を分配しており、一部の土地を調整するだけでよい。',
+  '并且应当准备一次分不好再分第二次，还要复查一、二次。|We should be prepared to distribute it a second time if the first distribution goes badly and to review the results once or twice as well.|どこでも土地の分配を徹底し、一度でうまくいかなければもう一度分配する用意をしておき、さらに一、二回は結果を点検しなければならない。',
+  '因此，不应当企图一下实行土地法，而应当分两个阶段实行土地法。|Here we should resist the temptation to put the Land Law into effect all at once. We need two stages.|だから一挙に土地法を実施しようとせず、二段階に分けて実施すべきである。'
  ]
  return <Frame title={['只调一部分|Adjust a few plots|一部の調整','再查一遍|Check the division|分けて再点検','先后两段|In two stages|二段階に分ける'][n]} kind="try" art=""
    scene={<Deeds age={n} phase={k} phaseTo={v=>setChoice(key,v)}/>}>
+    {n===0&&<Passage id="v4-28" n={9}>{t('给刘少奇的电报 · 编者说明|Editors’ note on the telegram to Liu Shaoqi|劉少奇宛の電報についての解題')}</Passage>}
     <h3>{t(ages[n])}　·　{t(times[n])}</h3>
     <p>{t(n===0?'湖南报告写交租、减租。过了二十来年，办法换了，种田的人要取得土地。一九四七年公布《中国土地法大纲》，到次年二月，毛泽东把实施的地方分作三类。|The Hunan Report discussed rents. Two decades later ownership itself was at stake. After the Outline Land Law appeared in 1947, Mao distinguished three kinds of area in February 1948.|湖南報告で問題だったのは小作料。二十年を経て、耕す者が土地を所有することが課題となった。一九四七年に中国土地法大綱が公布され、翌二月、毛沢東は実施地域を三つに分けた。':n===1?'抗战胜利后两年间转到共产党手里的地方，作者称为半老区。|Mao called districts that came under Communist control in the two years after Japan’s surrender intermediate areas.|日本降伏後の二年間に共産党が掌握した地域を半旧区と呼んだ。':'这里以一九四七年大反攻后新建立政权的地方为例。|Here the directive addresses areas newly taken after the 1947 counter-offensive.|一九四七年の大反攻後に新たに政権を築いた地域を扱う。')}</p>
     <Choice id={key} labels={phases[n]}/>
@@ -151,7 +169,7 @@ function TwoShifts(){
    <input type="range" value={value} onChange={e=>setChoice('shanghai',+e.currentTarget.value)} aria-label={t('移动竖线，叠看两次换班|Compare shifts in 1925 and 1949|二つの時期を比較する')}/>
    <div className="factory-years">
     <button aria-pressed={value===100} onClick={()=>setChoice('shanghai',100)}><span>1925</span>{t('罢工|Strike|スト')}</button>
-    <button aria-label={t('并看|Both|両方')} onClick={()=>setChoice('shanghai',43)}><ArrowLeftRight/></button>
+    <button aria-pressed={value>0&&value<100} aria-label={t('并看|Both|両方')} onClick={()=>setChoice('shanghai',43)}><ArrowLeftRight/></button>
     <button aria-pressed={value===0} onClick={()=>setChoice('shanghai',0)}><span>1949</span>{t('护厂|Guard plant|工場を守る')}</button>
    </div>
    <small className="made">{t('两处工厂　·　木刻想象图|Two different plants · Imagined|二つの工場・想像図')}</small>
@@ -159,18 +177,22 @@ function TwoShifts(){
 }
 const plantLabels=['私人厂店|Private firm|民営の店','官僚资本企业|Bureaucrat-capital firm|官僚資本企業','医院学校|Hospital or school|病院・学校']
 const plantTexts=[
- '凡属私人经营的工厂、商店、银行、仓库、船舶、码头、农场、牧场等，一律保护，不受侵犯。|All privately run factories, shops, banks, warehouses, ships, wharves, farms, ranches and the like shall be protected from encroachment.|私営の工場、商店、銀行、倉庫、船舶、埠頭、農場、牧場などは一律に保護し、侵害しない。',
- '均须照旧供职，并负责保护资财、机器、图表、账册、档案等，听候清点和接管。|All must stay at their posts and safeguard assets, machinery, charts, account books and files pending inventory and takeover.|そのまま勤務し、資産、機械、図表、帳簿、記録などを守り、点検と接収を待たなければならない。',
- '凡在这些机关供职的人员，均望照常供职，人民解放军一律保护，不受侵犯。|All staff of these institutions are asked to stay at their posts. The People’s Liberation Army will protect them from encroachment.|これらの機関の職員には平常どおりの勤務を望む。人民解放軍は一律に保護し、侵害しない。'
+ '凡属私人经营的工厂、商店、银行、仓库、船舶、码头、农场、牧场等，一律保护，不受侵犯。|All privately run factories, shops, banks, warehouses, ships, wharves, farms, ranches and the like shall be protected against any encroachment.|民間で経営する工場、商店、銀行、倉庫、船舶、埠頭、農場、牧場などはいっさい保護し、これを侵すことを許さない。',
+ '均须照旧供职，并负责保护资财、机器、图表、账册、档案等，听候清点和接管。|Until the people’s government takes over, all employees of enterprises belonging to bureaucrat capital must remain at their posts and safeguard the assets, machinery, plans and charts, account books and records pending inventory and takeover.|官僚資本の企業に勤める者はすべて、人民政府が接収するまで従来どおり勤務し、責任をもって資産、機械、図表、帳簿、記録書類などを保護し、点検と接収を待つこと。',
+ '凡在这些机关供职的人员，均望照常供职，人民解放军一律保护，不受侵犯。|We ask all who work in these institutions to continue at their posts as usual. The People’s Liberation Army will protect them all from harm.|これらの機関で働く人々には、みな平常どおり勤務を続けていただきたい。人民解放軍は一人残らず保護し、侵害を受けないようにする。'
 ]
 const services=['沿街灯火|Street lamps|街の灯','水厂|Waterworks|浄水場','电车|Tram|市電']
 export function Lights(){
  const {t,choice,setChoice,route:{cue:n},enter}=useInk()
+ const split=safe(choice('shanghai',40),0,100)
  const p=safe(choice('firm',1),0,2),city=safe(choice('street',2),0,2)
  if(!n)return <Frame title="上海，又到换班时|Another shift in Shanghai|上海、再び交替の時" art="" scene={<TwoShifts/>}>
-   <p>{t('上回到上海，看的是一九二五年的纱厂。工人合起来，叫机器停转。一九四九年五月，上海又在打仗，杨树浦的电厂里，有一班工人守着机器，倒要使它照旧转动。|In the cotton mills of 1925, Shanghai workers joined to stop the machines. In May 1949, as fighting reached Shanghai, workers at the Yangshupu power plant stayed to keep the machinery running.|一九二五年、上海の紡績工員は力を合わせて機械を止めた。一九四九年五月、上海で戦闘が続く中、楊樹浦の発電所では機械を回し続けるため持ち場を守った。')}</p>
-   <p>{t('三月，解放军还没有进上海。毛泽东已在西柏坡的一次党内会议上，提出工作的重心要搬家。|Before the People’s Liberation Army reached Shanghai, Mao had argued at a Party meeting in Xibaipo in March for a change in the centre of work.|人民解放軍が上海に入る前の三月、西柏坡での党の会議で毛沢東は仕事の重点を移すよう求めた。')}</p>
-   <Quote words="党的工作重心由乡村移到了城市。|The centre of the Party’s work has shifted from the countryside to the cities.|党の仕事の重点は農村から都市へ移った。"/>
+   <p className="answer" aria-live="polite">{t(split===100?
+     '一九二五年，上海纱厂。几百人一齐歇工，厂主的纱就出不来。工人同厂主交涉，手上有这一着。|Shanghai, 1925. A mill owner could lose his whole output when hundreds stopped work together. A strike gave workers leverage in a dispute.|一九二五年の上海の紡績工場。数百人が一斉に仕事を止めれば糸は出ない。工員にはそれだけの交渉力があった。':
+     split===0?'一九四九年五月，上海杨树浦。电厂里的人要是离开机器，厂外用电的人也要跟着受影响。这是三月报告以后的事。|Yangshupu, Shanghai, May 1949. If power workers left their posts, those using electricity across the city would feel it. This episode took place after the March report.|一九四九年五月、上海の楊樹浦。発電所で持ち場を離れれば、町で電気を使う人にも響く。三月の報告より後の出来事である。':
+     '一九二五年纱厂罢工，靠的是工人能把机器一齐停下。后来到一九四九年五月，杨树浦电厂护厂，全城却盼着他们守住机器，照旧供电。|In 1925 mill workers could bring production to a halt. In May 1949, two months after the speech, Shanghai depended on the Yangshupu power workers to keep the machines running.|一九二五年には、紡績工員が機械を一斉に止めてストを打った。報告から二か月後の一九四九年五月には、楊樹浦発電所の人々が機械を守って電気を送り続けた。')}</p>
+   <Quote words="党的工作重心由乡村移到了城市。|The centre of gravity of the Party’s work has shifted from the countryside to the cities.|党の仕事の重心は農村から都市に移った。"/>
+   <Passage id="v4-58" n={8}>{t('三月的警告 · 工厂迟迟不能复工|The March warning about idle factories|三月の警告　工場の再開が遅れたら')}</Passage>
    <button className="inline-ref" onClick={()=>enter(10,2)}>{t('回到一九二五年的纱厂|Back to the mill in 1925|一九二五年の工場へ')}<ArrowUpRight/></button>
    <p className="aside">{t('两组工人、两处工厂。拖动分界线对看。|Two groups at two plants. Drag the line to compare.|別々の工場で働く人々。境の線を動かして比べる。')}</p>
   </Frame>
@@ -180,10 +202,11 @@ export function Lights(){
      <b>{t(plantLabels[p])}</b>
      <span>{t(['私营照旧，保护营业|Continue under private ownership|民営のまま営業を保護','原职保护，听候接管|Staff to safeguard assets for transfer|持ち場を守り、接収を待つ','照常供职，予以保护|Continue work under protection|勤務を継続、保護を受ける'][p])}</span>
     </div>}>
-   <p>{t('一张布告贴出来。三个人站在下面，一个是店员，一个是管厂里账簿的，一个在医院做事。三人明早都要上工。到了月底，账本却未必交给同一个人。|Three people read a proclamation. One works in a shop, one keeps factory accounts, one works at a hospital. All three are expected at work tomorrow. At month’s end their ledgers may go to different hands.|布告を店員、工場の帳簿係、病院の職員が読んでいる。三人とも明朝は出勤する。月末の帳簿を渡す先まで同じとは限らない。')}</p>
+   <p>{t('一张布告贴出来。店员、工厂的账房、医院的职员三人站在下面看。三个人明早都照常上工。布告要谁守着资财账册，听候清点和接管？|A shop assistant, a factory bookkeeper and a hospital worker stop to read the notice. All three are due at work in the morning. Who is told to safeguard assets and books for an inventory and transfer?|店員、工場の帳簿係、病院の職員が布告を見上げている。三人とも明日の朝はいつもどおり出勤する。資産と帳簿を守って、点検と接収を待てと書かれたのは誰か。')}</p>
    <Choice id="firm" labels={plantLabels} initial={1}/>
    <Quote words={plantTexts[p]} at={['v4-62',2+p]}/>
-   <p>{t(['私人经营的厂店，布告要求保护，员工照常生产，商店照常营业。|The proclamation protects private enterprises and asks them to keep trading and producing.|私営の工場と店は保護し、通常の生産、営業を求める。','这里说的是国民党政府和大官僚经营的企业。政府接管，原来供职的人先守着机器账册。查明属实的私人股份，布告也说承认。|This clause covers enterprises run by the Nationalist government and senior officials. Staff must safeguard equipment and books for takeover. Verified private shares are to be recognised.|国民党政府や大官僚の企業を指す。接収まで職員は機械と帳簿を守る。確認された民間の持分も認める。','公立私立的学校、医院，都列在保护的一条里。|The protection clause covers both public and private schools and hospitals.|公立、私立を問わず、学校と病院は保護の対象となる。'][p])}</p>
+   <p>{t(['私人经营的厂店，布告要求保护，员工照常生产，商店照常营业。|The proclamation protects private enterprises and asks them to keep trading and producing.|私営の工場と店は保護し、通常の生産、営業を求める。','这里说的是国民党政府和大官僚经营的企业。接管前，员工“均须照旧供职”。医院一项用的是“均望”。|These firms were run by the Nationalist government or senior officials. Until the transfer, employees must stay at their posts. Hospital staff are asked to stay.|国民党政府や高級官僚の経営する企業では接収まで勤務を続ける義務がある。病院の職員には勤務の継続を望むという書き方だ。','公私医院、学校同在保护之列。这里写“均望照常供职”，上一项对等待接管的企业则说“均须”。|Public and private hospitals and schools are protected alike. Here people are asked to keep working. In the preceding clause, employees awaiting a takeover are required to do so.|公立でも私立でも病院と学校は保護される。ここでは勤務の継続を望むとあり、前項の接収を待つ企業に対する義務とは書き分けている。'][p])}</p>
+   <Passage id="v4-62" n={10}>{t('布告署名 · 毛泽东、朱德|Signed by Mao Zedong and Zhu De|布告の署名　毛沢東と朱徳（次の段）')}</Passage>
    <p className="aside">{t('三个人为设例。布告列的是通则，不能据此给某一座电厂判定产权。|These readers are imagined. A general proclamation cannot settle the ownership of a particular plant.|三人は創作。一般の布告だけで個々の発電所の所有関係は判断できない。')}</p>
   </Frame>
  return <Frame title="电车还在走|The tram still runs|市電は走っている" art="" scene={
@@ -194,7 +217,7 @@ export function Lights(){
    <p>{t('在电厂里听见的，是机器照常响。走到街上，电车照开，电话照通。在杨树浦，电厂和水厂在战斗期间都维持了运转。|Inside the plant the machines kept running. On the street the trams still moved and calls went through. Yangshupu’s water and power plants remained in operation during the fighting.|発電所では機械の音が続き、街では市電が走り、電話も通じた。楊樹浦の発電所と浄水場は戦闘中も運転を続けた。')}</p>
    <Choice id="street" labels={services} initial={2}/>
    <p className="answer">{t(['工厂里一个班，街上多少扇窗。画上哪一家亮灯，是画者的想象。|One shift in the power house, lights in many windows. The particular homes are imagined.|発電所の一勤務がいくつもの窓の灯につながる。個々の家の灯りは創作。','送电和供水都得有人守。水厂在画外，能在杨树浦的地方记载中查到。|Water as well as power required a crew. The waterworks are outside the picture, documented in the local account.|送電にも給水にも人手が要る。浄水場は画面の外にあるが、地元の記録に登場する。','上海工人先前以停工给厂主压力。换了一时一地，保住开工，同样能叫全城人觉出工人的力量。|In 1925, stopping production put pressure on owners. Now keeping services running made workers’ power felt across the city.|一九二五年には仕事を止めることで経営者に圧力をかけた。今度は運転を続けることで町全体が働く人の力を知る。'][city])}</p>
-   <Quote words="从我们接管城市的第一天起，我们的眼睛就要向着这个城市的生产事业的恢复和发展。|From the very first day we take over a city, our eyes must turn to restoring and developing production there.|都市を接収した初日から、その都市の生産の回復と発展に目を向けなければならない。"/>
+   <Quote words="从我们接管城市的第一天起，我们的眼睛就要向着这个城市的生产事业的恢复和发展。|From the very first day we take over a city, our attention must turn to restoring and developing production there.|都市を引き継いだその日から、その都市の生産をどう回復し発展させるかに目を向けなければならない。"/>
    <Cite k="plant49"/>
   </Frame>
 }
@@ -333,12 +356,16 @@ export function Paper(){
    <p className="aside">{t('上面是编者摘意。下引是毛文转引的中译。英、日文从该中译译出，核对艾奇逊英文请开信件。|These are editorial summaries. The passage below quotes a Chinese rendering in Mao’s essay. Our drafts translate that Chinese. Consult the letter for Acheson’s English.|上は編者の要約。本文は毛が引用した中国語訳。英訳と和訳もその中国語からの試訳。原文は書簡を参照。')}</p>
   </Frame>
  if(n===1)return <Frame title="八口人，八碗饭|Eight mouths, eight bowls|八人と八杯" art="" kind="try" scene={<Bowls yieldN={grain} heads={people} rent={rent}/>}>
+   <p className="aside">{t('编者借两家人的饭桌，把收成不够和分到手的不够分开来看。碗里的数目都是假定，不能用来证明一国革命的起因。|An invented example separates a short harvest from an unequal share. These figures cannot establish the causes of a national revolution.|二家族の食卓を借り、収穫の不足と取り分の不足を分けて考える。仮の数字で一国の革命の原因を証明することはできない。')}</p>
    <p>{t('假定佃户六口，东家两口。一季粮食，折合每人一份，恰够八口吃。先不动人和粮，单把交租的数目挪一挪。|Start with six people in a tenant family and two in the owner’s. The harvest provides eight rations, one per person. First change only the rent.|小作人六人、地主二人と仮定する。収穫は一人一杯で八人分。人数も収穫も変えず、まず小作料だけ動かす。')}</p>
    {[['dues','交租份数|Rent paid|小作料',rent,0,6],['mouths','佃户人数|Tenant household|小作人の人数',people,3,8],['crop','两家总收成|Total harvest|総収穫',grain,6,12]].map(([id,label,v,min,max])=><label key={id} className="amount">{t(String(label))} <b>{v}</b><input min={min} max={max} type="range" value={v} onChange={e=>setChoice(String(id),+e.currentTarget.value)}/></label>)}
    <p className="answer">{t(grain<people+2?'这回合起来也不够，怎样分都有空碗。|There is too little in all. Any division leaves empty bowls.|今度は総量が足りず、どう分けても空の碗が残る。':grain-rent<people?'合起来够吃。租谷交完，佃户家里还有空碗。|There is enough in all. Once the rent is paid the tenants still go short.|合わせれば足りるが、小作料を払うと小作人の家で足りない。':rent<2?'合起来够吃。这一回，单靠租谷吃饭的那一家却不够了。|There is enough in all. This time the family living on rent goes short.|合わせれば足りるが、今度は小作料で暮らす家で足りない。':'如今两家都有饭吃。|Both households now have enough.|今なら両家に行き渡る。')}</p>
    <button className="inline-ref" onClick={()=>{setChoice('mouths',6);setChoice('crop',8);setChoice('dues',4)}}><RotateCcw/>{t('重摆八只碗|Reset eight bowls|元の八杯に戻す')}</button>
-   <p>{t('毛泽东举出中国和外国的几次革命，用压迫、剥削来说明人何以起来反抗。这笔假账只能把收成和分配拆开看。要判断当年的中国，还得查当年的实数。|Mao used cases from China and abroad to argue that oppression and exploitation provoked revolt. These invented figures separate output from distribution. Historical claims need historical evidence.|毛沢東は内外の革命を挙げ、抑圧と搾取から反抗を説明した。この仮定で分かるのは収穫と分配の違いまで。当時の判断には当時の数字が要る。')}</p>
-   <Write id="comparison" label="要判明这件事，我还想查|Evidence I still need|さらに確かめたい史料" rows={2}/>
+   <p>{t('饭碗分完，再看作者举的美国独立一例。倘若人口太多就会发生革命，同一条道理能不能解释一百七十四年前北美反抗英国的事？|Now turn to Mao’s example of American independence. If population pressure explains revolution, would it also explain why the American colonies rose against Britain?|食糧の分け方から、本文が挙げるアメリカ独立の例に戻ろう。人口が多すぎるため革命が起きるというなら、北米の人々がイギリスに抵抗した理由もそれで説明できるだろうか。')}</p>
+   <Passage id="v4-70" n={4}>{t('作者怎样追问|Mao’s challenge|毛沢東の問い')}</Passage>
+   <Passage id="v4-70" n={8}>{t('他举出的中国农村|The Chinese districts Mao cites|中国農村の例')}</Passage>
+   <details className="spare-note"><summary>{t('记一笔待查的材料（可选）|Note a source to check (optional)|調べたい史料を記す（任意）')}</summary>
+   <Write id="comparison" label="要判明这件事，我还想查|Evidence I still need|さらに確かめたい史料" rows={2}/></details>
   </Frame>
  return <Frame title="落笔之前|Before the ink|筆を執る前に" kind="desk" art="" scene={
    <div className="gather">
@@ -355,7 +382,7 @@ export function Paper(){
     <button className="inline-ref" onClick={()=>enter(i,j)}>{t(label)}<ArrowUpRight/></button>
     <Choice id={'view'+k} labels={views} initial={-1}/>
    </div>})}</div>}
-   <Quote words="马克思列宁主义来到中国之所以发生这样大的作用，是因为中国的社会条件有了这种需要，是因为同中国人民革命的实践发生了联系，是因为被中国人民所掌握了。|Marxism-Leninism had such a great effect when it came to China because China’s social conditions called for it, because it became linked with the revolutionary practice of the Chinese people, and because they grasped it for themselves.|マルクス・レーニン主義が中国に伝わってこれほど大きな作用を及ぼしたのは、中国の社会条件がそれを必要とし、中国人民の革命の実践と結びつき、中国人民に把握されたからである。"/>
+   <Quote words="马克思列宁主义来到中国之所以发生这样大的作用，是因为中国的社会条件有了这种需要，是因为同中国人民革命的实践发生了联系，是因为被中国人民所掌握了。|Marxism-Leninism had such a great effect when it came to China because social conditions in China called for it, because it became linked with the revolutionary practice of the Chinese people and because the Chinese people made it their own.|マルクス・レーニン主義が中国にこう大きな影響を及ぼしたのは、中国の社会状況にその必要性があったからであり、中国人民の革命実践と結びついたからであり、中国人民によって掌握されたからである。"/>
    <Write id="essay" label="我所读到的中国革命|Reading the Chinese revolution|私が読んだ中国革命" rows={5}/>
    <button className="action" data-export onClick={()=>{void publish(t,lang,mem,checked).then(complete=>{if(!complete)notify(t('插图未载入，已存文字版。|Images unavailable. Text saved.|挿絵を取得できず、文章のみ保存。'))}).catch(()=>notify(t('未能保存，请用手记备份。|Save failed. Use Notes to back up.|保存できません。ノートのバックアップをお使いください。')))}}><Download/>{t('另存我的读书札记|Save my illustrated journal|読書ノートを保存')}</button>
    <p className="aside">{t('单独保存为可打印的网页，含所选场景提要、全部试写、书签与批注。留在本机。|A printable local HTML file with selected scene summaries, all drafts, bookmarks and notes.|選んだ場面の要約、草稿、しおり、書き込みを含む印刷用の HTML。端末に保存する。')}</p>

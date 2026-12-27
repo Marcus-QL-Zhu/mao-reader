@@ -1,29 +1,15 @@
 import {useLayoutEffect,useRef} from 'react'
-import {BookOpenCheck,FileSearch,Landmark,Wheat,TrainFront,Coins,FileStack,Scale,Users,ScrollText,Map,Factory,CalendarDays,Newspaper,Film,PenLine,Milestone,ClipboardList,DoorOpen} from 'lucide-react'
+import {BookOpenCheck,FileSearch,Landmark,Wheat,TrainFront,Coins,FileStack,Users,ScrollText,Map,Factory,CalendarDays,Newspaper,Film,PenLine,Milestone,ClipboardList,DoorOpen} from 'lucide-react'
 import {trainPosition} from './studyMath'
 import {useInk} from './model'
 
 export function CaseEmblem({kind}:{kind:string}){
- const drawings={bonds:Coins,tenants:FileSearch,lineup:Users,debt:ScrollText,ox:Wheat,assembly:Landmark,rail:TrainFront,wage:Scale,proof:FileStack,aid:BookOpenCheck,
+ const drawings={bonds:Coins,tenants:FileSearch,lineup:Users,debt:ScrollText,ox:Wheat,assembly:Landmark,rail:TrainFront,proof:FileStack,aid:BookOpenCheck,
   minutes:Users,contact:Factory,route:Milestone,docket:ClipboardList,gate:DoorOpen,files:FileSearch,scale:Map,reel:Film,letter:PenLine,press:Newspaper,dateline:CalendarDays}
  const Symbol=drawings[kind as keyof typeof drawings]||BookOpenCheck
  return <span className="study-icon" aria-hidden="true"><Symbol/></span>
 }
 
-export function RiceSack({full,n}:{full:boolean;n:number}){
- return <svg viewBox="0 0 78 89" data-full={full} aria-hidden="true">
-  <path d="M12 81Q40 87 73 80L65 77 27 78Z" fill="currentColor" opacity=".25"/>
-  <g transform={'rotate('+(n%2?1.7:-1.5)+' 40 60)'}>
-   <path className="sack-outline" d="M24 18L14 6 25 8 27 3 37 7 47 3 50 9 61 7 53 18Q68 28 67 50L69 69Q70 79 56 80L17 80Q5 79 8 64L10 42Q9 30 24 18Z"/>
-   {full&&<>
-    <path d="M25 19L20 8 34 16 29 10 41 15 50 10 49 20 59 27 43 23 55 36 45 30 36 22 26 32 30 22 15 38ZM11 48L17 37 14 60 19 56 14 75 29 74 19 79 9 75ZM65 42L63 63 47 68 63 66 53 76 37 79 61 79 68 70Z" fill="#493621"/>
-    <path d="M22 17L55 17M22 21L55 20M19 44L16 63M58 35L62 55M21 72L41 71" stroke="#3b3021" strokeWidth="2" fill="none"/>
-    <rect x="24" y="35" width="30" height="29" fill="#973e22"/>
-    <path d="M28 48L50 48M39 37V61M30 40L34 45M48 39L44 45M38 48L29 58M40 48L50 57" fill="none" stroke="#fbdfaa" strokeWidth="2.8"/>
-   </>}
-  </g>
- </svg>
-}
 export function Plough({worked,ox}:{worked:boolean;ox:boolean}){
  return <svg viewBox="0 0 255 160" aria-hidden="true" className="plough-print">
    <rect width="255" height="160" fill="#edcf99"/>

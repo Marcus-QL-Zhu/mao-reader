@@ -1,19 +1,19 @@
-import {Household,Relay,Sorting,Pairing} from './Paperwork'
+import {Household,Relay,Evidence,Pairing} from './Paperwork'
 import {Survey,Village} from './Survey'
-import {Roster,Diary,Restore} from './FolioNotes'
-import {Margin,Post,Deeds} from './Proofs'
+import {Diary} from './FolioNotes'
+import {LandPolicy} from './Proofs'
 import {Register,Edit} from './Newswire'
 import {Thirds,Rent} from './Counterbooks'
-import {Wall,Balance,Shelf} from './FieldWork'
-import {Theatres,Formations,Returning,Stock} from './Tables'
-import {Attendance,Delegates} from './Meetings'
-import {Parable,Sequence} from './Platform'
+import {Wall,Balance} from './FieldWork'
+import {Formations,Returning,Stock} from './Tables'
+import {Attendance} from './Meetings'
+import {Parable} from './Platform'
 import {Peach,Handover} from './Orchard'
-import {Shifts,Mouths,Loom} from './YearBook'
-import {Underlines,TownList,Claims,County} from './Dossier'
-import {Fiscal,Saucepan,Summary,Trades} from './Rosters'
+import {Mouths,Loom} from './YearBook'
+import {Underlines,Claims} from './Dossier'
+import {Saucepan,Summary,Trades} from './Rosters'
 import {Editorial,WallTown,Levy,Seasonal} from './LedgerLeaves'
-import {Motions,AssemblyRoll,Anniversary} from './Minutes'
+import {Motions} from './Minutes'
 import {Terms,CityDuty} from './Negotiations'
 import {Agenda,Signatures} from './Fold'
 import {RiverLog,Rights} from './River'
@@ -49,16 +49,17 @@ function Docket({b}:{b:Part<'docket'>}){
 const contactPrint={mill:'mill',meeting:'meeting',pass:'county',farm:'field',school:'night',port:'river',wire:'press'}
 function Contact({b}:{b:Part<'contact'>}){
  const {t}=useInk()
- const [i]=useDial(0),[k]=useDial(1)
+ const [i]=useDial(0),[k,select]=useDial(1)
  const [stamp,result]=b.rows[i][k]
+ const options=b.local?.[i]||b.business
  return <>
    <div className="study-plate counterfoil">
      <header>{t(b.heading)}<span>№ {1+i} · {1+k}</span></header>
-     <Pick group={0} options={b.names} label={b.heading}/>
+     <Pick group={0} options={b.names} label={b.heading} onChange={b.local?()=>select(0):undefined}/>
      <div className="counter-image"><img src={plate(contactPrint[b.face])} alt="" loading="lazy"/>
-       <div className="counter-entry"><b>{t(b.names[i])}</b><ArrowDown/>{t(b.business[k])}</div>
+       <div className="counter-entry"><b>{t(b.names[i])}</b><ArrowDown/>{t(options[k])}</div>
      </div>
-     <Pick group={1} options={b.business} label={b.names[i]}/>
+     <Pick group={1} options={options} label={b.names[i]}/>
      <div className="ink-reply" key={i+'-'+k}><Tag>{t(stamp)}</Tag></div>
    </div>
    <Notice>{t(result)}</Notice>
@@ -101,10 +102,9 @@ function Gate({b}:{b:Part<'gate'>}){
  const [entry,save]=useDial(0)
  const bits=entry^(b.initial||0),put=(v:number)=>save(v^(b.initial||0))
  const pass=(n:number)=>(bits&n)===n
- const counted=b.lines.filter(([n])=>n!==b.aside)
  return <>
    <div className="study-plate gate-sheet">
-    <header>{t(b.heading)}<span>{counted.filter(([n])=>pass(n)).length} / {counted.length}</span></header>
+    <header>{t(b.heading)}</header>
     <div className="gate-levers">
      {b.levers.map((name,i)=><button data-toggle={i} key={i} aria-pressed={pass(1<<i)} onClick={()=>put(bits^1<<i)}>
        {pass(1<<i)?<Unlock/>:<LockKeyhole/>}{t(name)}
@@ -121,33 +121,15 @@ function Gate({b}:{b:Part<'gate'>}){
    {bits!==0&&<Notice>{t(b.record)}</Notice>}
  </>
 }
-function Minutes({b}:{b:Part<'minutes'>}){
- const {t}=useInk()
- const [bits,put]=useDial(0)
- const list=b.speakers.filter((_,i)=>!!(bits&1<<i))
- const all=b.speakers.length===list.length
- return <>
-  <div className="study-plate minutes">
-    <header>{t(b.heading)}<span>{t('入稿|In print|採録')} {list.length} / {b.speakers.length}</span></header>
-    {b.speakers.map(([who,what],i)=>{
-     const keep=!!(bits&1<<i)
-     return <button key={i} aria-pressed={keep} data-toggle={i} className="speaker" onClick={()=>put(bits^1<<i)}>
-       <span><b>{t(who)}</b>{keep?<Minus/>:<Plus/>}</span><span>{t(what)}</span>
-     </button>
-    })}
-  </div>
-  {!!bits&&<div className="minute-copy"><small>{t('拟送出的摘要|Your digest|送る要旨')}</small>{list.map(([who,what],i)=><div key={i}>{t(what)}</div>)}</div>}
-  <Notice>{all?t(b.joined):!bits?t('选一段入稿，再添一段。|Choose a passage for the record, then add another.|一節を選んで記録し、もう一節を加える。'):
-   (b.omissions?b.speakers.filter((_,i)=>!(bits&1<<i)):list).map(([who,,effect],i)=><div key={i}><b>{t(who)}</b>{t(effect)}</div>)}</Notice>
- </>
-}
 function Files({b}:{b:Part<'files'>}){
- const {t}=useInk()
- const [i]=useDial(0),[compare,open]=useDial(1)
+ const {t,article}=useInk()
+ const together=!b.xian&&article.id!=='v4-05'
+ const [i]=useDial(0),[turned,open]=useDial(1,!together)
+ const compare=together?1:turned
  const [subject,entry,other]=b.papers[i]
  return <>
   <div className="study-plate file-case">
-    <header>{t(b.heading)}<span>{i+1} / {b.papers.length}</span></header>
+    <header>{t(b.heading)}</header>
     {b.objection&&<div className="dispatch-strip">{t(b.objection)}</div>}
     <Pick group={0} label={b.heading} options={b.papers.map(r=>r[0])}/>
     <div className="file-leaves">
@@ -155,9 +137,9 @@ function Files({b}:{b:Part<'files'>}){
      {compare>0&&<div key={i} className="file-leaf"><small>{t(b.xian?'按引文校勘|Editor’s reading|編集部の照合':b.columns[1])}</small>
         {b.xian&&<b>{t('所引蒋语　“言必信，行必果”|Chiang’s pledge, in substance · Keep one’s word and carry it out|蒋の言葉の大意　言葉を守り、やり遂げる')}</b>}{t(other)}</div>}
     </div>
-    <button data-reveal="1" className="case-primary" aria-expanded={!!compare} onClick={()=>open(1-compare)}>{compare?<Minus/>:<FileText/>}{t(compare?'收起对照|Put away the second file|照合を閉じる':b.columns[1])}</button>
+    {!together&&<button data-reveal="1" className="case-primary" aria-expanded={!!compare} onClick={()=>open(1-compare)}>{compare?<Minus/>:<FileText/>}{t(compare?'收起对照|Put away the second file|照合を閉じる':b.columns[1])}</button>}
   </div>
-  {!!compare&&<Notice>{t(b.finding)}</Notice>}
+  {!!compare&&b.finding&&<Notice>{t(b.finding)}</Notice>}
   {b.xian&&<XiAn/>}
  </>
 }
@@ -179,35 +161,43 @@ function Letter({b}:{b:Part<'letter'>}){
  const need=(b.support?.[line]??0)&~bits
  return <>
    <div className="study-plate letter-form">
-    <header>{t(b.heading)}<span>{countBits(bits)} / {b.entries.length}</span></header>
-    {b.entries.map(([label,entry],i)=>{
+    <header>{t(b.heading)}</header>
+    {b.entries.map(([label],i)=>{
       const on=!!(bits&1<<i)
       return <button className="slip" key={i} aria-pressed={on} data-toggle={i} onClick={()=>put(bits^1<<i)}>
-        <span>{on?<Check/>:<Plus/>}{t(label)}</span>{on&&<span>{t(entry)}</span>}
+        <span>{on?<Check/>:<Plus/>}{t(label)}</span>
       </button>
     })}
     <div className="period-sentence"><small>{t('拟稿|Your draft|下書き')}</small>
      <Pick group={1} label={b.heading} options={b.claims.map(c=>c[0])}/>
     </div>
     <div className="minute-copy">
-      {b.entries.filter((_,i)=>!!(bits&1<<i)).map(([label,entry],i)=><div key={i}>{t(entry)}</div>)}
+      {b.entries.filter((_,i)=>!!(bits&1<<i)).map(([,entry],i)=><div key={i}>{t(entry)}</div>)}
       <strong>{t(b.claims[line][0])}</strong>
     </div>
     <button className="case-primary" data-reveal="2" aria-expanded={!!open} onClick={()=>peek(1-open)}>{open?<Minus/>:<Eye/>}{t(open?'收起校读|Close comparison|照合を閉じる':'对照本文|Compare with the text|本文と照合する')}</button>
    </div>
    {!!open&&need!==0&&<Notice><b>{t('要校这一句，稿上还缺材料。|More evidence is needed to check this sentence.|この一文を照合するには資料が足りない。')}</b>{b.entries.map(([label],i)=>need&1<<i?<div key={i}>{t(label)}</div>:null)}</Notice>}
-   {!!open&&need===0&&<Notice>{b.clipping&&<div>{t(!bits?'稿上还没有贴证据。|No evidence attached yet.|まだ資料が貼られていない。':!(bits&3)?'七十一次战斗能说明仗打得勤。区队办没办生产，还须往前翻。|Seventy-one engagements tell us how often the unit fought. Turn back for evidence of production.|七十一回というのは戦いの数だ。生産については前に戻って調べる。':(bits&6)===6?'作坊和战斗两条写的都是第四区队，一支队伍，两样事情。|The workshops and the fighting concern the same Fourth Detachment. One unit did both.|工房も戦闘も第四区隊の記事だ。同じ隊が両方を担った。':bits&2?'作坊有了着落。再对照同一区队这一年打过的仗。|The workshops establish production. Compare the same unit’s engagements that year.|工房で生産を確認できた。同じ隊の戦闘も見比べる。':'报道说有人伙耕。要说一个区队能兼顾两头，还得把同一支队的两件事找齐。|The report records joint cultivation. To show one detachment did both, look for two entries naming the same unit.|共同耕作の例はある。一つの隊で二つをこなしたかは、同じ隊の記事をそろえてみる。')}</div>}
-    {(!b.clipping||!!(bits&3))&&<b>{t(b.claims[line][1])}</b>}{b.jiangxi&&<Spark bits={bits}/>}{(!b.clipping||!!(bits&3))&&t(b.reveal)}</Notice>}
+   {!!open&&b.jiangxi&&<JiangxiDraft bits={bits} line={line} b={b}/>}
+   {!!open&&!b.jiangxi&&need===0&&<Notice>{b.clipping&&<div>{t(!bits?'稿上还没有贴证据。|No evidence attached yet.|まだ資料が貼られていない。':!(bits&3)?'七十一次战斗能说明仗打得勤。区队办没办生产，还须往前翻。|Seventy-one engagements tell us how often the unit fought. Turn back for evidence of production.|七十一回というのは戦いの数だ。生産については前に戻って調べる。':(bits&6)===6?'作坊和战斗两条写的都是第四区队，一支队伍，两样事情。|The workshops and the fighting concern the same Fourth Detachment. One unit did both.|工房も戦闘も第四区隊の記事だ。同じ隊が両方を担った。':bits&2?'作坊有了着落。再对照同一区队这一年打过的仗。|The workshops establish production. Compare the same unit’s engagements that year.|工房で生産を確認できた。同じ隊の戦闘も見比べる。':'报道说有人伙耕。要说一个区队能兼顾两头，还得把同一支队的两件事找齐。|The report records joint cultivation. To show one detachment did both, look for two entries naming the same unit.|共同耕作の例はある。一つの隊で二つをこなしたかは、同じ隊の記事をそろえてみる。')}</div>}
+    {(!b.clipping||!!(bits&3))&&<b>{t(b.claims[line][1])}</b>}{(!b.clipping||!!(bits&3))&&t(b.reveal)}</Notice>}
  </>
 }
-function Spark({bits}:{bits:number}){
- const {lang,t}=useInk()
- const first=atText(['v1-06',16],lang).split(/(?<=。|\. )/)[0]
- const next=atText(['v1-06',17],lang).split(/(?<=。|\. |\? )/).slice(0,lang==='zh'?1:5).join('')
- return <div className="spark-lines"><div>{t(!(bits&4)?'底稿还缺江西本省的情形。|The draft has no evidence from Jiangxi yet.|下書きに江西そのものの事情がない。':
-   !(bits&2)?'底稿里有江西的情形。拿来估量全国，尚缺各省材料。|The draft covers Jiangxi. Other provinces have yet to be heard from.|江西の事情はある。全国を見渡すには他省の材料が要る。':
-   '各省和江西两项并列，才看得见两种估计的范围不同。|With both entries in view the two estimates have different geographical limits.|各省と江西を並べると見通しの範囲の違いがわかる。')}</div>
-   <blockquote>§ 17　{first}</blockquote><blockquote>§ 18　{next}</blockquote></div>
+function JiangxiDraft({bits,line,b}:{bits:number;line:number;b:Part<'letter'>}){
+ const {t}=useInk()
+ const local=!!(bits&4),national=!!(bits&2)
+ const gap=!bits?'还没有材料。复信里对江西的估量，不能只从这一年期限里找。|No evidence attached. A deadline tells us little about conditions in Jiangxi.|まだ材料がない。一年という期限だけでは江西の事情は分からない。':
+   !local&&!national?'一次败仗里看得见自己这一队的挫折。江西全省、全国各省的情形还没查。|One defeat tells you about your unit. It says little about the province or the country.|一度の敗戦から見えるのは自分の部隊の挫折だ。江西全体やほかの省の様子はまだ分からない。':
+   !local?'各省争战加重百姓的负担。信里偏要争取江西，选中这地方的理由还没写。|Warlord fighting increased burdens in many provinces. What made Jiangxi in particular worth the effort?|各省の軍閥の戦いで民衆の負担が増す。とくに江西を選んだ理由はまだ書かれていない。':
+   !national?'外省来的驻军不熟悉江西。单凭这件地方上的事，还不能推论全国革命的形势。|The garrison came from outside Jiangxi and knew little of the area. That local fact cannot establish a national trend.|他省から来た駐屯軍は江西に不案内だ。これだけで全国の革命の行方は判断できない。':
+   '江西的驻军解释地方上的机会，各省的争战用来估量全国的趋势。两样材料都算不出一年期限。|The garrison helps explain a local opportunity. Fighting in other provinces informs a national estimate. Neither establishes a one-year deadline.|駐屯軍の事情は江西での可能性を、各省の戦乱は全国の傾向を考える材料になる。どちらからも一年という期限は出ない。'
+ return <Notice>
+   <b>{t(gap)}</b>
+   {bits!==0&&t(b.claims[line][1])}
+   {local&&national&&<div className="spark-lines">{t(line===2?
+     '若只等时机，便仍在三省边界来回游击，所到之处的政权无人去建立。复信开头争的正是这一步。|Waiting would leave the force moving between three provinces, doing little to build a local government. This was the dispute at the start of the letter.|待つだけなら三省の境を移動し続け、現地で政権を築く仕事が残る。手紙の冒頭の争いはここにあった。':
+     '拿掉期限，信里仍主张在游击区域建立政权、扎下根来。林彪所问的前途，牵涉红军眼下就得选择的道路。|Even without a deadline Mao wanted local government built in guerrilla areas. Lin Biao’s question about the future called for a choice in the present.|期限を外しても遊撃地区に政権を築き、根を下ろす方針は残る。林彪が尋ねた将来の問題には、いま何をするかがかかっていた。')}</div>}
+ </Notice>
 }
 function Dateline({b}:{b:Part<'dateline'>}){
  const {t}=useInk()
@@ -215,13 +205,13 @@ function Dateline({b}:{b:Part<'dateline'>}){
  const [at,what,news,limit]=b.cables[n],known=at<=date
  return <>
    <div className="study-plate period-telegraph">
-    <header>{t(b.heading)}<span>{t(b.chronicle?'已见于文件|On record|記録あり':'已到|Received|着信')} {b.cables.filter(c=>c[0]<=date).length} / {b.cables.length}</span></header>
+    <header>{t(b.heading)}<span>{t(b.dates[date][0])}</span></header>
     <Pick group={0} options={b.dates.map(d=>d[0])} label="截稿日|Deadline|締切日" onChange={day=>{
       const arrived=b.cables.filter(c=>c[0]<=day)
       const latest=Math.max(...arrived.map(c=>c[0]))
       select(Math.max(0,b.cables.findIndex(c=>c[0]===latest)))
     }}/>
-    <div className="folio-date"><b>{t(b.dates[date][0])}</b>{t(b.dates[date][1])}</div>
+    <div className="folio-date">{t(b.dates[date][1])}</div>
     <Pick group={1} options={b.cables.map(c=>c[1])} label="来电|Dispatches|電報"/>
     <div className="cable" data-known={known}>
       <small>{t(what)}　/　{known?t(b.dates[at][0]):t(b.chronicle?'未到此日|Later date|後日の記録':'尚未收到|Not yet received|未着')}</small>
@@ -229,21 +219,6 @@ function Dateline({b}:{b:Part<'dateline'>}){
     </div>
    </div>
    <Notice>{t(known?limit:b.future)}</Notice>
- </>
-}
-function Press({b}:{b:Part<'press'>}){
- const {t}=useInk()
- const [bits,set]=useDial(0)
- const [headline,meaning]=b.editions[bits]
- return <>
-   <div className="study-plate type-case">
-     <header>{t(b.heading)}<span>{t('试排|Proof|試し刷り')}</span></header>
-     <div className="sorts">{b.type.map((s,i)=><button data-toggle={i} aria-pressed={!!(bits&1<<i)} key={i} onClick={()=>set(bits^1<<i)}>
-        {bits&1<<i?<Minus/>:<Plus/>}{t(s)}</button>)}</div>
-     <div className="galley" key={bits}>{t(headline)}</div>
-     <small>{t('以上是编者拟稿，点字块添删。|Tap a block to edit this sample, written for this edition.|編集部による試案。活字を押して出し入れする。')}</small>
-   </div>
-   <Notice>{t(meaning)}</Notice>
  </>
 }
 function Reel({b}:{b:Part<'reel'>}){
@@ -299,19 +274,24 @@ function Scale(){
         <path d="M-13 4V-6H13V5H2V1H-2V5Z M-17-7 -8-11 8-11 17-7Z" fill={i?'#3c3023':'#ae2d18'}/>
         {!i&&<circle cx="0" cy="-3" r="19" fill="none" stroke="#a53421" strokeWidth="2"/>}
       </g>)}
+      {!!wide&&!scope&&<g><path d="M75 82L132 114L187 115L225 115L274 81" stroke="#693e1b" strokeWidth="2.5" fill="none" strokeDasharray="4 3"/>
+       <path d="M170 110h47v10h-47z" fill="#835024"/><path d="M174 111h40m-40 8h40" fill="none" stroke="#f4d699" strokeWidth="2"/></g>}
       {ford?<path d="m185 56 24 24m-24 0 24-24" stroke="#932816" strokeWidth="4"/>:<path d="M180 71h36l-6 6h-26z M193 69V52l13 13z" fill="#262920"/>}
      </g>
     </svg>
-    <Pick group={2} options={['一镇报捷|Town reports victory|町からの勝報','全线获胜|Victory everywhere|全線で勝利']} label="试排报题|Draft headline|仮の見出し"/>
+    {!!wide&&<Pick group={2} options={['两岸另有通路|A second crossing|ほかにも道がある','全靠这个渡口|The only crossing|唯一の渡し場']} label="渡口在全局里的位置|The crossing in context|全体から見た渡し場"/>}
     <div className="period-tabs">
      <button data-reveal="0" aria-pressed={!!wide} onClick={()=>change(1-wide)}>{t(wide?'只留这一镇|Crop to town|町だけを見る':'摊开全图|Unfold the map|全図を開く')}</button>
      {!!wide&&<button data-reveal="1" aria-pressed={!!ford} onClick={()=>put(1-ford)}>{t(ford?'渡船复航|Resume crossings|運航を再開':'渡船停开|Halt crossings|渡しを止める')}</button>}
     </div>
   </div>
-  <Notice>{!!wide&&<b>{t(scope?'标题多写了两个还没有消息的镇。|Your headline covers two more towns that have yet to report.|まだ便りのない二つの町まで見出しに含めてしまった。':'只报红圈内的一镇，来电可以作凭。|The wire supports a report on the one town circled in red.|赤い丸の町に限れば電報を根拠にできる。')}</b>}
-    {t(!wide?'本镇报捷。单凭这一纸来电，连对岸的消息送不送得到，还不晓得。|A victory in town. This wire cannot even tell you whether news can get through from the far bank.|町から勝報。対岸から便りが届くかさえ、この一通ではわからない。':
-  ford?'胜仗照旧算数。可是船停了，对岸的家人还得等消息。这个渡口对两岸的来往有决定作用，能否左右整个战局，又须另查。|The victory stands. With no ferry, families across the river still wait for news. The crossing matters to them. Its weight in the entire war is another question.|町での勝利は変わらない。船が止まれば対岸の家族に知らせは届かない。両岸を結ぶ渡しが戦局全体も左右するかは、また別の話だ。':
-  '报捷的是一镇，通船的是两岸。一仗、一条河、整个战局，各有各的范围。把船停了，再看这份捷报。|One town reports victory. A boat still connects two banks. Try stopping the ferry and reread the local news.|勝ったのは一つの町。船は両岸を結んでいる。渡しを止めて、同じ勝報を読み直そう。')}</Notice>
+  <Notice><b>{t('小镇的捷报没有变。|The town still reports a victory.|町の勝報は変わらない。')}</b>
+   {t(!wide?'信里没讲的，是这个镇同沿河各地的关系。|The message says nothing about how this town fits into the rest of the valley.|この一通からは町と流域のほかの土地との関係は分からない。':
+    ford&&scope?'船一停，两岸的往来全断。拿这张图同有桥的那张对看，同样一处受阻，对全局的影响很不同。|The ferry stops and the banks are cut off. Compare the map with a bridge. The same local setback has a different weight in the valley as a whole.|船が止まると両岸の往来が絶える。橋がある場合と比べると、一か所の支障でも全体への影響は大きく違う。':
+    ford?'船停了，村民得绕到下游过桥。渡口断了，两岸还能来往。|Villagers have to walk downstream to the bridge. They lose the ferry but can still cross.|村人は下流の橋まで回り道をする。渡しは止まっても両岸の行き来はできる。':
+    scope?'人和信件都从这里过河。若只盯着镇上的战果，看不出全河两岸的往来寄在这一条船上。|People and letters all cross here. The local victory tells us little about the valley’s dependence on a single boat.|人も便りもここで渡る。町の戦果だけを見ていては、両岸の往来が一隻の船にかかっていることは分からない。':
+    '下游还有一座桥。渡口的事，先要看沿岸各地还能从哪里过去。|There is also a bridge downstream. Consider what happens to people on both banks if the boat stops now.|下流には橋もある。いま船が止まったら、両岸の人々の暮らしはどう変わるだろう。')}
+   </Notice>
  </>
 }
 
@@ -325,61 +305,45 @@ export function Workshop({board:b}:{board:Board}){
   case 'terms':child=<Terms b={b}/>;break
   case 'cityDuty':child=<CityDuty b={b}/>;break
   case 'motions':child=<Motions b={b}/>;break
-  case 'assemblyRoll':child=<AssemblyRoll b={b}/>;break
-  case 'anniversary':child=<Anniversary b={b}/>;break
   case 'editorial':child=<Editorial b={b}/>;break
   case 'wallTown':child=<WallTown b={b}/>;break
   case 'levy':child=<Levy b={b}/>;break
   case 'seasonal':child=<Seasonal b={b}/>;break
-  case 'fiscal':child=<Fiscal b={b}/>;break
   case 'saucepan':child=<Saucepan b={b}/>;break
   case 'summary':child=<Summary b={b}/>;break
   case 'trades':child=<Trades b={b}/>;break
   case 'underlines':child=<Underlines b={b}/>;break
-  case 'townList':child=<TownList b={b}/>;break
   case 'claims':child=<Claims b={b}/>;break
-  case 'county':child=<County b={b}/>;break
-  case 'shifts':child=<Shifts b={b}/>;break
   case 'mouths':child=<Mouths b={b}/>;break
   case 'loom':child=<Loom b={b}/>;break
   case 'peach':child=<Peach b={b}/>;break
   case 'handover':child=<Handover b={b}/>;break
   case 'parable':child=<Parable b={b}/>;break
-  case 'sequence':child=<Sequence b={b}/>;break
   case 'attendance':child=<Attendance b={b}/>;break
-  case 'delegates':child=<Delegates b={b}/>;break
-  case 'theatres':child=<Theatres b={b}/>;break
   case 'formations':child=<Formations b={b}/>;break
   case 'returning':child=<Returning b={b}/>;break
   case 'stock':child=<Stock b={b}/>;break
   case 'wall':child=<Wall b={b}/>;break
   case 'balance':child=<Balance b={b}/>;break
-  case 'shelf':child=<Shelf b={b}/>;break
   case 'thirds':child=<Thirds b={b}/>;break
   case 'rent':child=<Rent b={b}/>;break
   case 'register':child=<Register b={b}/>;break
   case 'edit':child=<Edit b={b}/>;break
-  case 'margin':child=<Margin b={b}/>;break
-  case 'post':child=<Post b={b}/>;break
-  case 'deeds':child=<Deeds b={b}/>;break
-  case 'roster':child=<Roster b={b}/>;break
+  case 'landPolicy':child=<LandPolicy/>;break
   case 'diary':child=<Diary b={b}/>;break
-  case 'restore':child=<Restore b={b}/>;break
   case 'survey':child=<Survey b={b}/>;break
   case 'village':child=<Village b={b}/>;break
   case 'household':child=<Household b={b}/>;break
   case 'relay':child=<Relay b={b}/>;break
-  case 'sorting':child=<Sorting b={b}/>;break
+  case 'evidence':child=<Evidence b={b}/>;break
   case 'pairing':child=<Pairing b={b}/>;break
   case 'docket':child=<Docket b={b}/>;break
   case 'contact':child=<Contact b={b}/>;break
   case 'route':child=<Freight b={b}/>;break
   case 'gate':child=<Gate b={b}/>;break
-  case 'minutes':child=<Minutes b={b}/>;break
   case 'files':child=<Files b={b}/>;break
   case 'letter':child=<Letter b={b}/>;break
   case 'dateline':child=<Dateline b={b}/>;break
-  case 'press':child=<Press b={b}/>;break
   case 'reel':child=<Reel b={b}/>;break
   case 'scale':child=<Scale/>;break
  }

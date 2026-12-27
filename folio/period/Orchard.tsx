@@ -5,35 +5,27 @@ import {color} from '../../src/epochs'
 import {Pick,useDial,Notice,type Part} from './Dials'
 import {type Line,countBits} from './format'
 export function Peach({b}:{b:Part<'peach'>}){
- const {t}=useInk(),[step]=useDial(0),[unseal,flip]=useDial(1),[town]=useDial(2)
- const words:Line[]=[
-  '毛拿桃树比抗战。树有来历，八年间付过的代价也有来历。|Mao makes a peach tree stand for the resistance. The tree has a history, as does the cost of those eight years.|桃の木を抗戦になぞらえる。木が育つまでには八年間の犠牲があった。',
-  '讲演说解放区人民天天浇水，又说蒋介石一担也没挑。这是讲演人的评断。|Mao says the people of the liberated areas watered it daily and Chiang carried no water. These are the speaker’s judgements.|解放区の人民は毎日水をやり、蒋介石は一荷も運ばなかったという。演説者の評価だ。',
-  '把桃子判给挑水的人，这是作者的主张。紧接的一段，问的却是谁有力量摘走。|Those who carried the water ought to have the fruit, Mao argues. The next paragraph asks who can actually pick it.|水を運んだ人が実を得るべきだと毛は主張する。次の段落では実際に誰が取れるかを問う。']
+ const {t}=useInk(),[town]=useDial(2)
  const places:Line[]=['上海等大城市|Shanghai and other large cities|上海などの大都市','铁路沿线中小城|Railway towns|鉄道沿線の中小都市','连成片的乡村|Linked rural areas|一続きの農村']
  const forecasts:Line[]=['毛估计上海、南京、杭州这些大桃子会落到蒋介石手里。|Mao expects Chiang to take the big peaches of Shanghai, Nanjing and Hangzhou.|上海、南京、杭州という大きな桃は蒋介石が取ると見た。','文中举正太、胶济等铁路。双方都要争，毛说还不知道最后归谁。|Along lines including the Zhengtai and Jiaoji, Mao expects a contest with the outcome open.|正太線、膠済線などは双方が争い、どちらの手に入るかまだ分からないとした。','在河北等地相连的大片乡村和一批中小城，毛说自己这边有把握。|Mao expresses confidence about linked tracts of countryside and towns in Hebei and elsewhere.|河北などの広く連なる農村と中小都市については、自分たちに見込みがあるとした。']
  return <>
   <div className="study-plate peach-ledger" data-case={b.kind}>
    <header>{t('延安 · 八月十三日|Yan’an · 13 August|延安・八月十三日')}<span>1945</span></header>
-   <Pick group={0} options={['栽树|Plant|植える','挑水|Water|水を運ぶ','摘桃|Pick|もぐ']} label="树下|At the tree|桃の木の下"/>
    <svg viewBox="0 0 340 158" aria-hidden="true">
     <path d="M0 98L70 68L102 71L158 97L198 85L238 56L258 52L302 79L340 69V158H0Z" fill="#b2a577"/>
     <path fill="#67643e" d="M0 115L87 102L167 108L219 100L284 74L340 96V158H0Z"/>
     <path fill="#f6e8c7" d="M0 122Q85 100 340 145V158H0ZM191 106L262 87L286 89L244 98L259 95L229 105Z"/>
-    <g transform={step===0?'translate(90 86) scale(.39)':'translate(0 0)'}>
+    <g>
      <path fill="#36271c" d="M120 145L138 128L145 90L130 65L74 43L124 55L95 16L146 59L175 19L161 63L242 34L171 76L156 124L179 144L137 138Z"/>
      {[[88,38],[114,31],[148,46],[179,25],[200,48],[230,33],[116,69],[166,74],[74,45]].map(([x,y],i)=><g key={i} transform={'translate('+x+' '+y+') rotate('+(i%2?28:-26)+')'}><path fill="#393c26" d="M-28 0 Q-4 -24 26 -5 Q12 15 -28 0"/><path fill="#ada464" d="M-19 1 L20 -7 L3 -1Z"/></g>)}
-     {step===2&&[[93,54],[185,67],[221,43],[124,77]].map(([x,y],i)=><g key={i} transform={'translate('+x+' '+y+')'}><path d="M0 -7C14 -16 20 2 0 15C-19 5 -15 -14 0 -7" fill="#b82615" stroke="#fff2cc" strokeWidth="1.4"/><path d="M0 -5Q5 0 1 9" stroke="#751909" strokeWidth="1.5" fill="none"/></g>)}
+     {[[93,54],[185,67],[221,43],[124,77]].map(([x,y],i)=><g key={i} transform={'translate('+x+' '+y+')'}><path d="M0 -7C14 -16 20 2 0 15C-19 5 -15 -14 0 -7" fill="#b82615" stroke="#fff2cc" strokeWidth="1.4"/><path d="M0 -5Q5 0 1 9" stroke="#751909" strokeWidth="1.5" fill="none"/></g>)}
     </g>
-    {step===1&&[19,251].map(x=><g key={x} transform={'translate('+x+' 109)'}><path fill="#422a1c" d="M0 0H34L31 29H3Z"/><path fill="none" d="M2 0Q17 -34 32 0" stroke="#422a1c" strokeWidth="3"/><path stroke="#ecdbb3" d="M2 6H32M3 22H30" strokeWidth="2"/></g>)}
+    {[19,251].map(x=><g key={x} transform={'translate('+x+' 109)'}><path fill="#422a1c" d="M0 0H34L31 29H3Z"/><path fill="none" d="M2 0Q17 -34 32 0" stroke="#422a1c" strokeWidth="3"/><path stroke="#ecdbb3" d="M2 6H32M3 22H30" strokeWidth="2"/></g>)}
    </svg>
-   <div className="dispatch-strip">{t(words[step])}</div>
-   <button className="case-primary" data-reveal="1" aria-expanded={!!unseal} onClick={()=>flip(1-unseal)}>
-    {unseal?<Minus/>:<Eye/>}{t(unseal?'回树下|Back to the tree|木の下へ':'翻到下一段 · 桃子归谁|Next paragraph · Who gets the fruit?|次の段落・誰の手に入るか')}</button>
-   {!!unseal&&<Pick group={2} label="文中举例|Examples|本文の例" options={places}/>}
+   <div className="dispatch-strip">{t('照毛泽东的比方，解放区人民挑水浇了八年树，桃子该由他们摘。可是到了接收城市的时候，实际能摘到的又是哪几处？|In Mao’s analogy, people in the Communist areas had watered the tree for eight years and deserved its fruit. Which cities did he actually expect them to take over?|毛のたとえでは、八年間木に水をやった解放区の人々に桃を取る権利がある。実際にどの町を受け取れると見たのだろう。')}</div>
+   <Pick group={2} label="文中举例|Examples|本文の例" options={places}/>
   </div>
-  {!!unseal&&<Notice><b>{t('八月十三日的估计|Forecast on 13 August|八月十三日の見通し')}</b>{t(forecasts[town])}
-    {t('这一日，讲演把日本投降看作定局。各地交接还没有一本现成的总账。|The speech takes Japanese surrender as certain. There is no completed ledger of local transfers yet.|演説では日本の降伏を確実と見た。各地の引き継ぎの全記録はまだない。')}</Notice>}
+  <Notice><b>{t('八月十三日的估计|Forecast on 13 August|八月十三日の見通し')}</b>{t(forecasts[town])}</Notice>
  </>
 }
 export function Handover({b}:{b:Part<'handover'>}){

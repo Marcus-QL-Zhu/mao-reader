@@ -50,7 +50,7 @@ export const trail:Visit[]=[
  [c('四围|Surroundings|周囲','v1-03',6,'oct28'),c('立脚|A foothold|足場','v1-03',8,'oct28'),c('供给|Supplies|補給','v1-04',32,'oct28')],['border','firstLaw']),
  v('practice','添两个字|Add a word|一語を加える','湖南 · 延安|Hunan · Yan’an|湖南・延安','1925–37','night',
  '把早年对乡下学堂的意见，拿到十年后《实践论》里再读。|Read an early change of mind about rural schools beside On Practice, ten years later.|農村の学校に対する見方の変化を、十年後の『実践論』と読み合わせる。',
- [h('初见|First look|第一印象',90),c('查访|Inquiry|調査','v1-07',7,'xun30'),c('改稿|Revision|書き直す','v1-17',7,'jul37')]),
+ [h('初见|First look|第一印象',90),c('查访|Inquiry|調査','v1-07',7,'xun30'),c('检验|Test a prediction|予想を確かめる','v1-17',7,'jul37')]),
  v('interview','采访簿|A reporter’s notes|取材手帳','延安|Yan’an|延安','1937.10','interview',
  '一位替英国报纸写稿的新西兰记者，问起八路军放走日本俘虏的事。|A New Zealand correspondent for the British press asks about the Eighth Route Army releasing Japanese prisoners.|英国紙に寄稿するニュージーランド人記者が、八路軍による日本人捕虜の釈放を尋ねた。',
  [c('答话|Policy|方針','v2-05',20,'oct37'),c('追问|Challenge|問い返し','v2-05',24,'oct37'),c('发稿|File|送稿','v2-05',25,'oct37')],['bertram','bridge']),

@@ -11,7 +11,7 @@ export const themes=[
   '两户人家，都租别人的田种。单看租约，分不出两家。一页页翻开工簿，再看各家这一年的进项。|Both households farm rented land. The leases tell you little about the difference between them. Open the labour records and see where each family’s income came from that year.|二軒とも借りた田を耕している。小作契約だけでは違いは分からない。働き手の記録をめくり、その年の収入が何から得られたかを見る。',
   109,[102,109,207,237,301,312,315,317,408,417,428,429,430,434,435,436,438,439]),
  shelf('work','工钱与买卖|Wages and trade|賃金と商い',
-  '教员领了薪水就到米铺去。原来买得起十袋米的那笔钱，照今日牌上的价钱，再买一回。|A teacher takes the pay envelope to the rice shop. At the old price the money bought ten bags. How much will it buy at the price on the board today?|給料を受け取った先生が米屋に寄る。前の値なら十袋買えたお金を出して、今日の値札で買えるだけ買ってみる。',
+  '物价越涨，教员的薪水越不经花。学生罢课喊反饥饿。翻到五月的两道消息，看一纸禁令发出后，南京和天津发生了什么。|As prices rose, teachers’ salaries bought less. Students walked out against hunger. Read what happened in Nanjing and Tianjin two days after the government banned protests.|物価が上がり、教員の給料で買えるものが減っていく。学生は飢えに抗議して授業をボイコットした。禁止令が出た二日後、南京と天津で何が起きたか。',
   420,[101,108,110,111,230,309,322,409,420,422,424,426,431,437,454,458,462]),
  shelf('front','前线与后方|Front and rear|前線と銃後',
   '井冈山的路封住了。山下的盐布挑不上来，山上的木材、茶油又运不出去。顺着这两头的买卖，查一查村里缺什么。|A blockade cuts the mountain roads at Jinggangshan. Villagers need salt and cloth from below. Timber and tea-seed oil have to go the other way. Trace the trade in both directions.|井岡山の道が封鎖された。麓から塩や布が届かず、山の木材や茶油も運び出せない。山村の暮らしを支える品の行き来を追う。',

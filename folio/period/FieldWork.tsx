@@ -5,24 +5,6 @@ import {useInk} from '../model'
 import {type Line,countBits} from './format'
 import {Pick,useDial,Notice,type Part} from './Dials'
 
-export function Shelf({b}:{b:Part<'shelf'>}){
- const {t}=useInk(),[bits,set]=useDial(0),[back,turn]=useDial(1)
- return <>
-  <div className="study-plate loose-books">
-   <header>{t(b.heading)}<span>{countBits(bits)} / {b.books.length}</span></header>
-   <div className="book-slots">{b.books.map(([name,tag,note],i)=>{
-      const lit=!!(bits&1<<i)
-      return <button key={i} data-toggle={i} aria-pressed={lit} onClick={()=>set(bits^1<<i)}>
-        <b><Book/>{t(name)}</b><span>{lit?t(tag):'…'}</span>
-      </button>
-    })}</div>
-   {b.books.map(([name,tag,line],n)=>bits&1<<n?<div key={n} className="card-catalogue"><b>{t(name)} · {t(tag)}</b>{t(line)}</div>:null)}
-   <button data-reveal="1" aria-expanded={!!back} className="case-primary" onClick={()=>turn(1-back)}>{back?<Minus/>:<Eye/>}{t(back?'合上|Close|閉じる':b.links[0])}</button>
-  </div>
-  {!!back&&<Notice>{t(b.links[1])}</Notice>}
- </>
-}
-
 export function Balance({b}:{b:Part<'balance'>}){
  const {t}=useInk(),[x]=useDial(0),[y]=useDial(1)
  const gross=b.supply[x][1],demand=b.claims[y][1],net=gross-demand

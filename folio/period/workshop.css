@@ -121,3 +121,6 @@
  @keyframes press-print{from{opacity:.65;transform:translateY(-.2em)}}
  .period .ink-reply,.period .file-leaf+.file-leaf,.period .galley{animation:press-print .22s ease-out}
 }
+
+/* The longest word determines when an English label needs a new row. */
+:is(.period-tabs,.gate-levers) button:lang(en){min-width:min-content;max-width:100%;overflow-wrap:normal;word-break:normal}

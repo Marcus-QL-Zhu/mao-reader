@@ -4,6 +4,8 @@ import {num,issued} from '../src/book'
 import {trail,phase,stops,type Point,type Words} from './catalog'
 import {plate,useInk,atText} from './model'
 import {project,type Controller} from './player'
+import {Occasion,OccasionEnd} from './readings/Leaves'
+import {annotations} from './annotations'
 import {Hunan} from './Hunan'
 import {Beyond} from './Beyond'
 
@@ -34,6 +36,10 @@ function Opening(){
     <small>{t('毛泽东|Mao Zedong|毛沢東')} · {issued(article.date,lang)} · {t('原文节选|Working translation|試訳')}</small>
     <p id="quotation">{ix<0?value:<>{value.slice(0,ix)}<mark>{mark}</mark>{value.slice(ix+mark.length)}</>}</p>
      <div className="note-plain">{t('农民协会，农民自己结的团体，乡下人简称农会。|Local peasants formed organisations known as peasant associations.|農民が自らつくった団体を農民協会といい、農会と略す。')}</div>
+    <h3 className="eyebrow">{t('调查缘起　·　本版导读|Why Mao went to Hunan · Reading guide|調査のきっかけ　・　本版の解説')}</h3>
+    <Occasion id="v1-02"/>
+    <OccasionEnd id="v1-02"/>
+   <button className="inline-ref" onClick={()=>read('v1-02',annotations['v1-02'].focus[0],true)}>{t(annotations['v1-02'].focus[1])} §125</button>
    <div className="actions"><button className="red" onClick={()=>read()}><BookOpen/>{t('接读全文|Full text|全文へ')} §76</button><button className="link" onClick={()=>sources()}>{t('版本与出处|Sources|出典')}</button></div>
    </article>
   </section>

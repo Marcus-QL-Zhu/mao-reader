@@ -13,8 +13,8 @@ export const volume1:Book={
    ],record:'决议把组织群众列在部队的任务内，还要地方上来批评红军。若开检讨会，漏交这一摊事，同某人衣裳不整，哪件该先说，读到第四十八段便明白。|The resolution assigned organising work to the army and invited local criticism. At a review, would you raise a missed handover or an untidy uniform first? Read §48.|決議は住民の組織化を軍の任務に数え、地元から軍への批判も求めた。反省会でまず取り上げるのは引き継ぎの漏れか、服装の乱れか。第48段を読もう。'}
  },
  'v1-06':{
-  title:'给一月来信的回信|A reply in January|一月の手紙への返事',
-  prompt:'一九三〇年一月。林彪来信征询红军前途。你在誊写复信。挑几条材料写进底稿，再处理两个字眼。争取江西原定“一年”，估量全国形势则说“快要”。|January 1930. Lin Biao has asked about the prospects of the Red Army. Choose material for a reply. The Jiangxi plan once specified one year. For the country as a whole the word is “soon”.|一九三〇年一月、林彪から紅軍の前途を問う手紙が来た。返書の材料を選ぶ。江西獲得の旧計画では「一年」、全国の情勢については「間もなく」。二つをどう書き分けるか。',
+  title:'一月五日的复信|The reply of 5 January|一月五日の返書',
+  prompt:'只据一仗的胜败，估不出江西的情形。拿到江西的材料，再试写给全国下的判断，看看哪几句话写得过头。|One defeat says little about the whole of Jiangxi. Try drafting a judgment on the whole country with just the local evidence, then add news from other provinces.|一度の勝ち負けだけでは江西全体の様子は分からない。江西の材料で全国についてどこまで言えるか、他省の情報も加えて比べる。',
   model:true,more:[[5,'眼前的败仗|A recent defeat|目の前の敗戦','一遇到败仗'],[16,'原定一年|The one-year limit|一年の期限','不对的是规定一年为期'],[38,'收信人和改题|Recipient and title|宛先と改題','给林彪的一封信']],
   board:{kind:'letter',jiangxi:true,heading:'一月五日　复信底稿|5 January · draft reply|一月五日　返書の下書き',
    entries:[
@@ -24,8 +24,8 @@ export const volume1:Book={
    ],
    claims:[
     ['江西限一年，全国也限一年|A year for Jiangxi and the country|江西も全国も一年以内','信里确有一年之说。那是旧计划，复信明说错在限了一年。|One year did appear in the earlier plan. The reply explicitly retracts the deadline.|一年と書いたのは前の計画だ。返書は期限を切ったことを誤りとした。'],
-    ['江西撤期限，全国看趋势|Drop the deadline, keep the forecast|期限は外し見通しは残す','末段连举三幅景象，没有列出一个日期。|The last paragraph offers three images without a date.|結びには三つのたとえがある。日付はない。'],
-    ['有此可能，姑且等候|Possible. Wait and see.|可能性はある。当分は待つ','复信还反对把“快要”写成一句等候的话。|The reply also objects to turning “soon” into an excuse for waiting.|返書は「まもなく」を静観の口実にすることにも反対する。']
+    ['撤掉期限，在江西扎根|Drop the deadline and put down roots|期限を外し江西に根を下ろす','末段连举三幅景象，没有列出一个日期。|The last paragraph offers three images without a date.|結びには三つのたとえがある。日付はない。'],
+    ['只作流动游击，等候时机|Keep moving and wait|移動しながら好機を待つ','复信还反对把“快要”写成一句等候的话。|The reply also objects to turning “soon” into an excuse for waiting.|返書は「まもなく」を静観の口実にすることにも反対する。']
    ],reveal:'回看争取江西的一段。对局势的估量可以影响今日做什么，拿它排明年的日历，便多走了一步。|Go back to the Jiangxi passage. An estimate can guide work today without supplying dates for next year’s calendar.|江西をめぐる段に戻ろう。形勢の見通しから今日の仕事は考えられても、来年の暦までは埋められない。'}
  },
  'v1-10':{
@@ -48,19 +48,19 @@ export const volume1:Book={
     ['征集运输队|Recruit carriers|輸送隊を募る','有了报名的地方。到底来几人，簿上还不能填。|A clerk takes names. The final number is still unknown.|受付ができた。何人集まるかはまだ空欄だ。','等候编队的人今日还未登记。|Those waiting to join have not been registered.|参加を待つ人の名がまだ登録されていない。'],
     ['访求柴薪|Find a supply of firewood|薪の調達先を探す','派人去问哪里有柴可买。|A clerk goes to find out where people can buy fuel.|係が薪を買える場所を調べに出た。','锅下还冷着，家里照旧得留人寻柴。|The stove is cold. Someone must stay behind to look for fuel.|かまどは冷たいまま。家の誰かが薪探しに残る。'],
     ['查米价，调米|Check prices and arrange rice deliveries|米価を調べ米を手配する','开始询价找米。米运到还要时日。|A clerk seeks prices and stock. Delivery takes time.|値段と在庫を調べ始めた。届くには日数がかかる。','缺米的几户只好自己各处找。|Households short of rice must search on their own.|米の足りない家は自分で探し回るしかない。']
-   ],record:'报告记汀州接连几次会专谈动员，后来会也开不成了。长冈乡却到二百多里外办米。才溪也获称许。三个地方的记载，不能拿来折算一担米能动员几个人。|Mao reports that Tingzhou repeatedly discussed recruitment alone until meetings fell apart. Changgang fetched rice from over 200 li away. Caixi also drew praise. None of these reports gives a conversion rate from rice to recruits.|汀州では動員の話ばかり続き、ついに会が開けなくなったと報告は言う。長岡郷は二百里余り先へ米を買いに行った。才渓も評価された。米一荷で何人集まるかを算出できる話ではない。'}
+   ],record:'汀州几次开会不理柴米，代表们不肯再来，会也开不成，扩军和动员运输队都极少成绩。长冈乡却到二百多里外办米。报告没说办来一担米就能动员几个人。|Tingzhou held several meetings about recruitment and transport, neglecting the cost of rice and firewood. Attendance dwindled until even a meeting was impossible. Changgang got rice from over 200 li away. The report gives no figures for enlistment as a result of relief.|汀州の会議では薪や米の話が出ない。代表は足を運ばなくなり、ついに会議は開けず、募兵も輸送隊の動員もほとんど進まなかった。長岡郷は二百里余り先まで米を買いに出かけた。米一担で何人集まったかという数字はない。'}
  },
  'v1-12':{
   title:'十年后再找厂主|Back at the mill ten years later|十年後、再び工場主を訪ねる',
   prompt:'你替厂里人送联名书。这位厂主同外资、本地田产瓜葛都不深。把日历从一九二五年翻到华北危急的一九三五年，轮流递上两份要求。两篇文章各把他的难处说在什么地方？|You carry petitions from the mill hands. The owner has few ties to foreign capital or local landed interests. Take him two requests in 1925, then in 1935 as northern China comes under threat. Compare the two essays’ estimates.|外国資本にも地元の土地所有にも縁が薄い工場主に、働く仲間の連名書を届ける。一九二五年から華北に危機が迫る一九三五年へ。二つの要求に対する見通しを、二篇に照らしてみよう。',
   model:true,board:{kind:'contact',face:'mill',heading:'厂门口　联名书|At the mill gate · petitions|工場の門前　連名書',names:['1925|1925|1925','1935|1935|1935'],business:['联合抵制外来压迫|Resist foreign pressure together|外国の圧迫に共に抗する','支持工人加薪|Back a wage increase|賃上げを支持する'],rows:[
-    [['有合力的缘故|A shared interest|利害が重なる','外资挤压他的生意。第一篇说，这时候厂主也有反对压迫的要求。|Foreign competition threatens his trade. The first essay sees a reason why he too might resist.|外国資本に商売を圧迫される。第一篇は、その時なら工場主にも抵抗する理由があるとみる。'],['厂内另有利害|Different interests inside|工場内では利害が分かれる','工人自己组织起来争待遇，厂主还要算他自己的账。第一篇在同一段里写了这两面。|When workers organise for better pay, the owner has his own costs to consider. The first essay puts both tendencies in one paragraph.|労働者が団結して待遇改善を求めれば、経営者には自分の勘定がある。第一篇はこの両面を同じ段で扱った。']],
+    [['有合力的缘故|A shared interest|利害が重なる','外资挤压他的生意。第一篇说，这时候厂主也有反对压迫的要求。|Foreign competition threatens his trade. The first essay sees a reason why he too might resist.|外国資本に商売を圧迫される。第一篇は、その時なら工場主にも抵抗する理由があるとみる。'],['厂内另有利害|Different interests inside|工場内では利害が分かれる','工人自己组织起来争待遇，厂主还要算他自己的账。第一篇在同一段里写了这两面。|When workers organise for better pay, the owner has his own costs to consider. The first essay puts both tendencies in one paragraph.|賃上げを求める労働者にとって、今度の交渉相手はその工場主だ。第1篇が論じた、労働運動を警戒する面を仮の要求で考えた。']],
     [['有联合抗日的可能|A possible ally against invasion|抗日で手を結ぶ余地','在瓦窑堡，毛泽东把日本侵略加深放进估量。说的是一部分人的态度可能变，还没有谁签了名。|At Wayaobao, Mao weighs the deepening Japanese invasion. He sees a possible shift among some owners. No signature follows from that estimate.|瓦窯堡で毛沢東は日本の侵略の深まりを考慮に入れた。一部の態度は変わりうる。署名を得たわけではない。'],['尚无承诺|No undertaking|約束はまだない','共同抵抗侵略的理由增加了。厂主会不会答应这次加薪，两篇都未替他作主。|There is more reason to resist invasion together. Neither essay tells us whether this owner will agree to a raise.|共に侵略に抗する理由は増した。この工場主が賃上げに応じるかは、どちらの文章からも決まらない。']]
    ]}
  },
  'v1-13':{
-  title:'一张捷报的比例尺|How far does a victory reach?|勝報と地図の縮尺',
-  prompt:'一九三六年冬。报馆接到一镇获胜的来电。你正要把消息放大作通栏标题。摊开沿河的图，替对岸等信的人查一查渡船。图中市镇和渡口都是设例。|Winter 1936. Your newspaper receives word of victory in one town. Before giving it a banner headline, unfold the river map and check the ferry for families awaiting news across the water. The places are fictional.|一九三六年冬。新聞社にある町から勝報が届いた。大見出しを組む前に、川沿いの地図を開き、対岸で便りを待つ家族のために渡し船を確かめる。町と渡しは架空の例である。',
+  title:'一镇和一条河|One town, a whole valley|一つの町と川の流域',
+  prompt:'沿河一个镇报了捷。展开放大的地方图，试把同一个渡口放在两种情形下，看看局部的得失在全局中占多少分量。图中市镇、桥和船都是设例。|One town reports a victory. Widen the view and try the same interruption to a ferry service in two different valleys. The towns, bridge and ferry are illustrative.|川沿いの一つの町から勝報が届いた。地図を広げ、同じ渡し場の運休が二つの条件で地域全体にどう響くかを見比べる。町、橋、船は仮の例。',
   model:true,board:{kind:'scale'}
  },
  'v1-14':{
@@ -85,21 +85,12 @@ export const volume1:Book={
     [7,'常设一个公开团体|Keep a public group going|団体として公に活動する','散会以后，团体还能具名办事。|After the meeting, a group can carry on in its own name.|散会後も団体名で活動を続けられる。','单靠这一回传单，办不了往后的定期集会和联络。|One leaflet cannot sustain regular public meetings and contacts.|一度のビラだけでは定期的な集会や連絡は続かない。']
    ],record:'这是把报告所列条件分开试。三项权利写进要求，同当日已经享有，隔着一段路。|This tests the demands in the report. Listing rights in a programme did not mean people already enjoyed them.|報告が挙げた条件を分けて試した。権利を要求することと、すでに行使できることには隔たりがある。'}
  },
- 'v1-16':{
-  title:'会场上留下的异议|The objection in the minutes|会場に残った異論',
-  prompt:'一九三七年五月，延安。中共全国代表会议听了上篇报告，现在轮到毛泽东作结论。你给未到会的人记一页摘要。先录异议，后录答话，再把其中一方抽去试读。|Yan’an, May 1937. The Party’s national conference has heard the preceding report. Mao is now summing up. Write a digest for an absentee. Include the objection and the reply, then take one out and read again.|一九三七年五月の延安。中国共産党全国代表会議は前篇の報告を聞き、いま毛沢東が結論を述べる。欠席者への要旨に異論と答弁を順に収めてから、片方を抜いて読み返そう。',
-  more:[[9,'报告人的答复|The reply|報告者の答え','抗日与民主互为条件']],
-  board:{kind:'minutes',heading:'五月的会议摘要|May conference digest|五月の会議要旨',speakers:[
-    ['异议　先有抗日行动|Objection · action must come first|異論　まず抗日の行動を','有人担心，着重讲民主会把抗日放轻了。应先有直接行动。|One side feared that stressing democracy would dilute resistance. Direct action had to come first.|民主を強調すれば抗日がおろそかになる。まず直接行動を、という懸念があった。','只录这一段，读者会把会上的异议当成会议的结论。|On its own, an objection may be mistaken for the conclusion.|これだけなら、異論が会議の結論に見えてしまう。'],
-    ['答复　发动人须有条件|Reply · conditions for participation|答弁　参加には条件が要る','答复说，民主能保障抗日，抗日也给民主运动以发展条件。|The reply says democracy helps sustain resistance, which can in turn open space for democratic action.|民主は抗日を保障し、抗日は民主運動の発展にも有利に働く、という答えだ。','只录答话，看不出为什么紧要关头还要争论“强调”哪一件事。|The reply alone conceals why emphasis was a matter of dispute in an emergency.|答弁だけでは、危機のさなかに何を「強調」するかが争いになった理由が消える。']
-   ],joined:'双方都讲抗日，争执落在先后和条件上。对照上篇报告里言论、集会、结社三项，便能听出这场争论的来由。|Both sides advocate resistance. They differ over what must come first. Compare the previous report on speech, assembly and association.|双方とも抗日を主張した。争点は順序と条件にある。前篇の言論・集会・結社のくだりと読み合わせよう。'}
- },
  'v1-18':{
   title:'两党之间的三张底片|Three exposures of a changing alliance|国共両党を写す三枚のネガ',
   prompt:'一九三七年八月。毛泽东在延安抗日军政大学讲过这篇哲学论文，举的例子是才打过十年内战的两个党。把三个时期的底片轮流放大。同一张上，先看两党怎样相处，再看外面的局势。|August 1937. Mao lectured on this essay at the Anti-Japanese Military and Political University in Yan’an. His example is two parties fresh from a decade of civil war. Examine each period twice, once for their relations and once for the pressures around them.|一九三七年八月の哲学論文。毛沢東は延安の抗日軍事政治大学でこの内容を講じた。例に挙がるのは十年にわたる内戦を戦った二つの党だ。各時期のネガを、両党の関係と外の情勢の二層に分けて見よう。',
   more:[[62,'侵略战争发生时|When invasion comes|侵略戦争が起きた時','暂时地降到次要'],[155,'讲演地点|Where Mao lectured|講演の場所','延安的抗日军事政治大学']],
   board:{kind:'reel',parties:true,heading:'国民党与共产党|Kuomintang and Communist Party|国民党と共産党',ends:['两党关系|Party relations|両党の関係','时局|Wider pressures|当時の情勢'],plates:[
-    ['1924–27|1924–27|1924–27','第一次合作|First united front|第一次国共合作','在作者的回顾中，国民党实行联共政策。两党在同一阵线里，仍有各自的主张。|In Mao’s account the Kuomintang pursues cooperation with the Communists. A common front still leaves distinct positions.|毛沢東の回顧では国民党は聯共政策を採る。同じ戦線にあってもそれぞれの主張があった。','北伐中要反对军阀。合作时双方对革命的任务怎样看，仍会影响以后的分合。|The Northern Expedition challenges the warlords. Different views of the revolution’s tasks still matter to the future of the alliance.|北伐で軍閥に立ち向かう。革命の課題をどう見るかは、後の離合集散にも響いた。'],
+    ['1924–27|1924–27|1924–27','第一次合作|First united front|第一次国共合作','在作者的回顾中，国民党实行联共政策。两党在同一阵线里，仍有各自的主张。|In Mao’s account the Kuomintang pursues cooperation with the Communists. A common front still leaves distinct positions.|毛によると、国民党は共産党と手を結ぶ方針をとった。同じ側に立ってもそれぞれの主張があった。','北伐中要反对军阀。合作时双方对革命的任务怎样看，仍会影响以后的分合。|The Northern Expedition challenges the warlords. Different views of the revolution’s tasks still matter to the future of the alliance.|北伐で軍閥に立ち向かう。革命の課題をどう見るかは、後の離合集散にも響いた。'],
     ['1927–36|1927–36|1927–36','合作破裂，内战延续|A rupture and civil war|決裂と内戦','旧日盟友兵戎相见。把前一张底片的联合作法照搬过来，解释不了这十年。|Former allies fight each other. The first exposure cannot explain this decade on its own.|かつての盟友が戦う。最初の一枚だけではこの十年を説明できない。','一九三一年以来日本已侵入东北。国内的战争还在继续，两件事有重叠的年月。|Japan invaded Manchuria in 1931. Fighting within China continued. The two wars overlap in time.|一九三一年に日本は中国東北部に侵攻した。国内の戦争も続き、二つは時間的に重なる。'],
     ['1936–37|1936–37|1936–37','从西安事变到全面抗战|From Xi’an to full-scale war|西安事件から全面抗戦へ','西安事变后两党走向停止内战、共同抗日。这里写的是转变中的关系。|After Xi’an the parties move towards ending civil war and resisting Japan together. The relationship is still changing.|西安事件の後、内戦停止と共同抗日に向かう。変化の途上にある関係だ。','作者把抵抗日本侵略放到首位。国内各阶级的冲突暂居其次，那个“暂”字尤其要紧。|Mao gives resistance to Japanese aggression priority. Internal class conflicts take second place for the time being. The qualification matters.|毛沢東は日本の侵略に対する抵抗を第一に置く。国内の階級対立は一時的に二次的となる。「一時的に」に注意したい。']
    ]}

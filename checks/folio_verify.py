@@ -344,6 +344,67 @@ def journal(p,lang):
     close_desk(p)
     print('JOURNAL',lang,'HTML',len(html),'PDF',len(pdf),'reloaded, merged OK',flush=True)
 
+def legacy_journal(browser,lang,edition=uri):
+    """Load a previous-edition notebook in an isolated phone browser."""
+    c=browser.new_context(offline=True, is_mobile=True, has_touch=True,
+        viewport={'width':320,'height':568}, reduced_motion='reduce', accept_downloads=True)
+    p=c.new_page()
+    errors=[]
+    p.set_default_timeout(9000)
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.on('requestfailed',lambda r:errors.append(r.url[:120]))
+    # The largest permitted value for every study field in the cover edition.
+    old=json.loads(Path(__file__).with_name('woodcut_60980b5.json').read_text('utf8'))
+    assert len(old)==311
+    draft='先核实来电 / Compare accounts / もう一度調べる'
+    backup=dict(version=3,marks={},spots={},decisions=old,drafts={'edit-v2-30':draft})
+    def go(work):
+        p.goto(edition+'?lang='+lang+'&study='+work+'#read/'+work+'/0')
+        p.wait_for_selector(f'#reader[data-article="{work}"] details[open] .occasion')
+        assert p.locator('#folio').get_attribute('lang').startswith(lang)
+    def expect(group,index):
+        assert p.locator(f'.period [data-dial="{group}"][data-to="{index}"]').get_attribute('aria-pressed')=='true'
+    try:
+        go('v4-12')
+        open_desk(p,'journal')
+        p.set_input_files('input[type=file]',dict(name='notebook.json',mimeType='application/json',
+                                                   buffer=json.dumps(backup).encode()))
+        p.locator('.import .red').tap()
+        p.wait_for_selector('.import .red',state='detached')
+        assert draft in p.inner_text('#desk')
+        close_desk(p)
+        restored=memory(p)['decisions']
+        for name,value in old.items():
+            assert restored.get(name)==value,name
+        expect(2,0)
+        p.locator('.cloth-book [data-to="1"]').tap()
+        assert memory(p)['decisions']['study-v4-12-2']==1
+        p.reload()
+        p.wait_for_selector('.cloth-book')
+        expect(2,1)
+        for name in ['v4-09','v4-20']:
+            go(name)
+            assert p.locator('.print-spread').count()==1 and not p.locator('.period').count()
+        go('v2-19')
+        assert p.locator('.reading-file .dispatch-strip').count()==1
+        go('v4-37')
+        expect(0,1)
+        expect(3,0)
+        assert p.locator('[data-reveal="4"]').get_attribute('aria-expanded')=='false'
+        go('v4-38')
+        assert not p.locator('.levy-book [data-toggle]').count()
+        go('v4-50')
+        assert not p.locator('.treaty-desk .dispatch-strip').count()
+        open_desk(p,'journal')
+        _,raw=export_file(p,'.tools-row button',1)
+        saved=json.loads(raw)
+        assert saved['drafts']['edit-v2-30']==draft and saved['decisions']['study-v4-12-2']==1
+        assert all(saved['decisions'].get(k)==v for k,v in old.items())
+        no_errors(errors,p)
+        print('LEGACY',lang,len(old),'choices, old draft, revised studies and re-export OK',flush=True)
+    finally:
+        c.close()
+
 def journeys(browser):
     c,p,errs=load(browser,390,844,'en','walk/war/0',still=True)
     assert p.locator('[data-pick=headline],.wire-headline').count()==0
@@ -353,7 +414,9 @@ def journeys(browser):
     trigger(p,'.wire')
     assert p.locator('[data-pick=headline] button[aria-pressed=true]').count()==0
     trigger(p,'[data-pick=headline] button',1)
-    assert 'decide' in p.inner_text('.wire-headline')
+    assert p.inner_text('.wire-headline b')==p.inner_text('[data-pick=headline] button[aria-pressed=true]')=='China set for swift victory'
+    assert 'one battle' in p.locator('p.answer').last.inner_text()
+    trigger(p,'.spare-note summary')
     fill_field(p,'textarea','Reports differ')
     trigger(p,'.stop',1)
     assert 'Reports differ' in p.inner_text('.recalled')
@@ -362,10 +425,16 @@ def journeys(browser):
     trigger(p,'.date-buttons button',2)
     assert int(p.input_value('.wipe-layer input'))==0
     seek(p,'walk/practice/0')
+    trigger(p,'.spare-note summary')
     fill_field(p,'textarea','I need to ask first.')
     trigger(p,'.stop',2)
-    assert 'I need to ask first.' in p.inner_text('.proof-note') and p.locator('del').count()==0
-    trigger(p,'[data-pick=verdict] button',2)
+    assert not p.locator('.field-test').count()
+    trigger(p,'[data-pick=schooltest] button',0)
+    assert 'prediction about all schooling failed' in p.inner_text('.field-test')
+    trigger(p,'[data-pick=schooltest] button',1)
+    assert 'explanation fits' in p.inner_text('.field-test') and 'second village' in p.inner_text('.field-test')
+    trigger(p,'.spare-note summary')
+    assert 'I need to ask first.' in p.inner_text('.spare-note') and p.locator('del').count()==0
     seek(p,'walk/stage/1')
     assert 'Sample' in p.inner_text('.recalled')
     seek(p,'walk/talks/1')
@@ -680,7 +749,7 @@ def paired(b):
 def sketches(b):
     for lang,w,h in [('zh',1440,900),('en',390,844),('ja',390,844),('en',320,600)]:
         c,p,errs=load(b,w,h,lang,'read/v2-33/0',still=True)
-        for id,at,plate in [('v2-33',3,'council'),('v3-05',2,'council'),('v3-12',3,'grain'),('v4-30',1,'counts'),('v4-40',1,'years'),('v4-45',2,'years')]:
+        for id,at,plate in [('v2-33',3,'council'),('v3-12',3,'grain'),('v4-30',1,'counts'),('v4-45',2,'years')]:
             seek(p,'read/'+id+'/0')
             trigger(p,'.sketch-link')
             el=p.locator('[data-sketch="'+plate+'"]')
@@ -708,14 +777,26 @@ def sketches(b):
                 assert '1949.11' in p.locator('.month-chart output').text_content()
             res=p.evaluate("""()=>['#reader','#pages','.bound','.sketch','.respond','.sketch-drawing'].flatMap(selector=>[...document.querySelectorAll(selector)].filter(a=>a.scrollWidth>a.clientWidth+3).map(a=>[selector,a.scrollWidth,a.clientWidth]))""")
             assert not res,(lang,w,id,res)
-            if id not in ('v3-05','v4-45'):
-                shot(p,f'{lang}-{w}-diagram-{plate}')
+            shot(p,f'{lang}-{w}-diagram-{plate}')
             trigger(p,'.sketch footer button')
             check_read(p,id,at)
             assert not p.locator('details.sketch[open]').count()
+        for id in ('v3-05','v4-40'):
+            seek(p,'read/'+id+'/0')
+            assert not p.locator('.sketch-link').count()
+            trigger(p,'.study>summary')
+            p.wait_for_selector('.study[open] .print-entry')
+            assert p.locator('.study .print-entry').count() >= 2
+            assert not p.locator('.study button[aria-pressed],.study input,.study textarea').count()
+            trigger(p,'.study [data-source-line]')
+            p.wait_for_selector('[data-cross-return]')
+            trigger(p,'[data-cross-return]')
+            p.wait_for_selector('.study[open] [data-source-line]:focus')
+            trigger(p,'.study .study-controls button')
+            p.wait_for_selector('.study[open]',state='detached')
         no_errors(errs,p)
         c.close()
-        print('SKETCHES',lang,w,'six works, interaction and exact return OK',flush=True)
+        print('SKETCHES',lang,w,'four diagrams and two document comparisons, exact return OK',flush=True)
 
 def navigation(b):
     for lang,w,h in [('en',390,844),('zh',320,650),('ja',768,1024)]:
@@ -873,6 +954,8 @@ def main(args):
                     problems.extend(result['alerts']+result['failures'])
                 ok(problems)
             if 'flows' in targets:flows(b)
+            if 'legacy' in targets or not args:
+                for lang in langs:legacy_journal(b,lang)
             if 'reading' in targets:reading(b)
             if 'mobile' in targets:reading(b,'ja',390,844)
             if 'motion' in targets:motion(b)

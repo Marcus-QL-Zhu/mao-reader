@@ -211,3 +211,6 @@
 @media(max-width:650px) and (orientation:landscape){
  .script .read-this>svg{display:none}
 }
+@media (pointer:coarse){
+ #folio :is(button,a,summary,select){-webkit-tap-highlight-color:rgba(147,66,40,.15)}
+}

@@ -2,12 +2,15 @@ import {useLayoutEffect,useRef,type ReactNode} from 'react'
 import {ArrowUpRight,ChevronDown,ChevronUp,RotateCcw,CornerUpLeft,Hand,Minus,Plus,Check} from 'lucide-react'
 import {issued} from '../src/book'
 import {atText,useInk} from './model'
-import {linkOffset,refocusLink} from './sourceReturn'
+import {linkOffset,refocusLink,resumeSheet,focusSheet} from './sourceReturn'
 import type {Study as Spec} from './studies'
-import {allocate,workdays,rentFiles,debtStatus,riceAt,aidMarkers} from './studyMath'
-import {Train,Plough,RiceSack,CaseEmblem} from './StudyPrints'
+import {allocate,workdays,debtStatus} from './studyMath'
+import {Train,Plough,CaseEmblem} from './StudyPrints'
 import {Workshop} from './period/Workshop'
 import './study.css'
+import {shortReturn} from './readings'
+import {Leaves,Occasion,OccasionEnd} from './readings/Leaves'
+import {annotations} from './annotations'
 
 function show(node:HTMLDetailsElement){
  const pane=node.closest<HTMLElement>('#pages')
@@ -15,22 +18,25 @@ function show(node:HTMLDetailsElement){
  const target=pane.scrollTop+node.getBoundingClientRect().top-pane.getBoundingClientRect().top-10
  pane.scrollTop=target
  pane.dispatchEvent(new Event('scroll'))
- node.querySelector('summary')?.focus({preventScroll:true})
+ focusSheet(node)
 }
 export function StudyBack({spec,bar=false}:{spec:Spec;bar?:boolean}){
  const {t}=useInk()
- const label=t('回到篇首互动|Back to the activity|冒頭の体験に戻る')
+ const label=t(spec.print?'回到篇首对读|Back to the comparison|冒頭の対照に戻る':'回到篇首互动|Back to the activity|冒頭の体験に戻る')
  return <button className={bar?'return-study':'study-back'} data-back={bar||undefined} title={label+' · '+t(spec.title)} aria-controls="deskwork" onClick={()=>{
    const node=document.querySelector<HTMLDetailsElement>('#deskwork')
    if(!node)return
    if(node.open)show(node)
    else node.open=true
- }}><CornerUpLeft/>{bar?<span>{t('回互动|Activity|体験へ')}</span>:<span>{label}　{t(spec.title)}</span>}</button>
+ }}><CornerUpLeft/>{bar?<span>{t(shortReturn(spec.kind))}</span>:<span>{label}　{t(spec.title)}</span>}</button>
 }
 export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>void}){
  const {t,article,lang,route,read,patch,mem}=useInk()
  const ref=useRef<HTMLDetailsElement>(null)
- const {kind}=spec
+ const {kind,print}=spec
+ const material=print||spec.setup
+ const focus=annotations[article.id].focus
+ const sources=[focus,...spec.sources.filter(([n])=>n!==focus[0])]
  const move=useRef(0)
  const restoring=useRef(false)
  const locate=()=>{
@@ -44,6 +50,7 @@ export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>v
      ref.current!.open=true
      move.current=requestAnimationFrame(()=>{move.current=requestAnimationFrame(()=>{
        restoring.current=false
+       if(from.fromBar&&ref.current){resumeSheet(ref.current,from.top);return}
        const buttons=Array.from(ref.current?.querySelectorAll<HTMLElement>('[data-source-line]')||[])
        refocusLink(buttons.find(el=>Number(el.dataset.sourceLine)===from.line),from.top)
      })})
@@ -63,9 +70,9 @@ export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>v
    patch({decisions})
    locate()
  }
- const scenario={bonds:Bonds,tenants:Tenants,lineup:Lineup,debt:Debt,ox:Ox,assembly:Assembly,rail:Rail,wage:Wage,proof:Proof,aid:Aid}
+ const scenario={bonds:Bonds,lineup:Lineup,debt:Debt,ox:Ox,assembly:Assembly,rail:Rail,proof:Proof}
  const Play=scenario[kind as keyof typeof scenario]
- return <details id="deskwork" className="study" data-study={kind} ref={ref} onToggle={e=>{
+ return <details id="deskwork" className="study" data-study={kind} data-reading={print?.form} ref={ref} onToggle={e=>{
    const expanded=e.currentTarget.open
    onExpanded?.(expanded)
    patch({study:expanded?article.id:undefined})
@@ -73,28 +80,33 @@ export function Study({spec,onExpanded}:{spec:Spec;onExpanded?:(open:boolean)=>v
  }}>
    <summary>
      <CaseEmblem kind={spec.setup?.board.kind||kind}/>
-     <span><small>{t('历史互动|Explore the period|歴史をたどる')}　·　{issued(article.date,lang)}</small><b>{t(spec.title)}</b></span>
+     <span><small>{t(print?'篇前对读|Before reading|本文を読む前に':'历史互动|Explore the period|歴史をたどる')}　·　{issued(article.date,lang)}</small><b>{t(spec.title)}</b></span>
      <ChevronDown/>
    </summary>
    <div className="study-body">
-     <p className="case-prompt"><em>{t(spec.model?'设例|Model|仮定の例':'据本文|From the text|本文に沿って')}</em>{t(spec.prompt)}</p>
+     <p className="occasion-title">{t(article.titles)}</p>
+      <Occasion id={article.id}/>
+     {print?<Leaves spec={print}/>:<>
+     <p className="case-prompt"><em>{t(spec.setup?.sourceExample?'补充史料|Related evidence|補足史料':spec.model?'设例|Example|仮定の例':'据本文|From the text|本文に沿って')}</em>{t(spec.prompt)}</p>
      {spec.setup?<Workshop board={spec.setup.board}/>:<Play/>}
+     </>}
+     <OccasionEnd id={article.id}/>
      <div className="study-sources">
        <small>{t('翻到书里|Read the passage|本文を開く')}</small>
-       {spec.sources.map(([i,label])=><button key={i} data-source-line={i} onClick={e=>read(article.id,i,true,{kind:'study',line:i,top:linkOffset(e.currentTarget)})}><b>§ {i+1}</b>{t(label)}<ArrowUpRight/></button>)}
+       {sources.map(([i,label])=><button key={i} data-source-line={i} onClick={e=>read(article.id,i,true,{kind:'study',line:i,top:linkOffset(e.currentTarget)})}><b>§ {i+1}</b>{t(label)}<ArrowUpRight/></button>)}
        {spec.related&&<button data-source-line={-1} data-cross-study={spec.related[0]} onClick={e=>{
           const [id,at]=spec.related!
           read(id,at,true,{kind:'study',line:-1,top:linkOffset(e.currentTarget)})
         }}><b>{spec.related[0].slice(1).replace('-',' · ')} § {spec.related[1]+1}</b>{t(spec.related[2])}<ArrowUpRight/></button>}
-       {spec.setup?.externals?.map(([id,at,label],j)=><button key={id+'-'+at} data-source-line={-2-j} data-cross-study={id} onClick={e=>{
+       {material?.externals?.map(([id,at,label],j)=><button key={id+'-'+at} data-source-line={-2-j} data-cross-study={id} onClick={e=>{
           read(id,at,true,{kind:'study',line:-2-j,top:linkOffset(e.currentTarget)})
        }}><b>{id.slice(1).replace('-',' · ')} § {at+1}</b>{t(label)}<ArrowUpRight/></button>)}
      </div>
-     {!!spec.setup?.references?.length&&<div className="period-citations"><small>{t('补查史料（联网）|Further sources (online)|参照資料（要ネット接続）')}</small>
-       {spec.setup.references.map(([name,url])=><a href={url} key={url} target="_blank" rel="noreferrer">{t(name)} <ArrowUpRight size={16}/></a>)}
+     {!!material?.references?.length&&<div className="period-citations"><small>{t('补查史料（联网）|Further sources (online)|参照資料（要ネット接続）')}</small>
+       {material.references.map(([name,url])=><a href={url} key={url} target="_blank" rel="noreferrer">{t(name)} <ArrowUpRight size={16}/></a>)}
      </div>}
      <div className="study-controls">
-       <button onClick={reset}><RotateCcw/>{t('重来|Reset|初めから')}</button>
+       {!print&&<button onClick={reset}><RotateCcw/>{t('重来|Reset|初めから')}</button>}
        <button onClick={()=>{const el=ref.current!;el.open=false;show(el)}}><ChevronUp/>{t('收起|Close|閉じる')}</button>
      </div>
    </div>
@@ -135,33 +147,8 @@ function Bonds(){
     {t(actual?'折起原分单|Fold up the proposal|原案を閉じる':'拆开一九三三年的分单|Open the 1933 proposal|一九三三年の案を開く')}<ChevronDown/></button>
    <Result>{actual?<><b>{t('战费一百万，本钱二百万。|One million for the army, two million in working capital.|戦費に百万元、事業資金に二百万元。')}</b>
     <span>{t(army>100?'这里留给做买卖的本钱，比你留的多。|The proposal leaves more for trade than your allocation.|当時の案は、あなたの配分より多くの元手を残している。':army<100?'这一张给前线拨的钱，比你拨的多。|The proposal allocates more to the army than you did.|当時の案は、あなたより多くを戦費にあてている。':'你分的两笔，同原文相合。|Your two sums match the proposal.|二つの額は当時の案と一致する。')}</span>
-    {t('后面这一笔，打算借给合作社、粮食调剂局、对外贸易局。钱借出去，谷子才有本钱运走，盐布才有本钱买来。|The second sum was to be lent to cooperatives and the grain and trade bureaus. They needed cash to ship grain out and buy salt and cloth.|後の一口は協同組合、食糧調節局、対外貿易局に貸す予定だった。穀物を送り出すにも、塩や布を買うにも元手が要る。')}</>
-    :t('一担谷，万安、泰和的农民卖五角，运到赣州，商人卖四块。报告列这笔账，接下去才谈公债。|Farmers in Wan’an and Taihe sold a load of grain for half a yuan. In Ganzhou the merchants sold it for four. That example comes just before the bond proposal.|万安と泰和で農民が五角で売った穀物一担を、商人は贛州で四元で売った。報告はその勘定から公債の話に移る。')}</Result>
- </>
-}
-function Tenants(){
- const {t}=useInk()
- const [value,check]=useMark('files'),{complete}=rentFiles(value)
- const documents=[
-   ['租约|Lease|契約書','全部租入|All land rented|全て小作地','全部租入|All land rented|全て小作地'],
-   ['工簿|Labour|働き手','家人下田，常雇长工|Family plus a regular hired hand|家族と常雇いの作男','自家人下田，农忙偶请短工|Family, with occasional help at harvest|家族。繁忙期だけ臨時雇い'],
-    ['进项|Income|収入','年年有一部分进项靠长工的劳动|Part of each year’s income comes from a hired hand’s work|毎年、収入の一部は常雇いの働きによる','有农具，主要靠自家劳动，不出外帮工|Has tools, lives chiefly by family labour, does no wage work|農具を持ち、主に自家労働で暮らす。よそに雇われに行かない']
- ]
- return <>
-  <div className="study-plate tenant-register">
-   <header>{t('两户的年账|One year, two households|二軒の年勘定')}<span>{documents.filter((_,i)=>value&(1<<i)).length} / 3</span></header>
-   <div className="tenant-row heads"><b>{t('甲户|A|甲')}</b><b>{t('乙户|B|乙')}</b></div>
-   {documents.map(([name,a,b],i)=>{
-     const bit=1<<i,shown=!!(value&bit)
-     return <button data-record={i} className="record" key={name} aria-label={t(name)} aria-expanded={shown} onClick={()=>check(value^bit)}>
-       <span>{t(name)} {shown?<ChevronUp/>:<ChevronDown/>}</span>
-       {shown?<span className="tenant-row"><span>{t(a)}</span><span>{t(b)}</span></span>:<span className="ruled" aria-hidden="true"/>}
-     </button>
-   })}
-  </div>
-   <Result>{t(complete?'照一九三三年这篇文件，两家都没有田，甲却可列入富农，乙可列入中农。甲家年年靠长工的劳动得一部分收入。乙家农忙时请个短工，平日靠自己种田，也不出去卖工。|Under the 1933 criteria, A could count as a rich peasant household, B as a middle peasant household. Neither owns land. A relies every year on income from a hired hand’s work. B hires help only at busy times and lives by its own farming, without working for wages elsewhere.|一九三三年の文書によれば、どちらも自分の土地を持たないが、甲は富農、乙は中農に当たりうる。甲は毎年、収入の一部を常雇いの労働に頼る。乙は農繁期だけ人を雇い、自分たちで田を耕して暮らし、よそに雇われには行かない。':
-   value===1?'两纸租约所写的事一样。再查工簿，问清一年进项。|The leases look alike. Check who works the fields and how the families earn their living.|小作契約は同じ。働き手と一年の収入を調べてみよう。':
-   '逐项翻开两户账册。没有查明的地方，先空着。|Open each record. Leave any gaps in the evidence blank.|二軒の記録を順に開く。わからないことは空欄にしておこう。')}</Result>
+    {t('后面这一笔，打算借给合作社、粮食调剂局、对外贸易局。钱借出去，谷子才有本钱运走，盐布才有本钱买来。|The second sum was to be lent to cooperatives and the grain and trade bureaus. They needed cash to ship grain out and buy salt and cloth.|事業資金の二百万元は協同組合、食糧調節局、対外貿易局に貸す予定だった。穀物を送り出すにも、塩や布を買うにも元手が要る。')}</>
+    :t('一担谷，万安、泰和的农民卖五角，运到赣州，商人卖四块。报告列这笔账，接下去才谈公债。|Farmers in Wan’an and Taihe sold a load of grain for half a yuan. In Ganzhou the merchants sold it for four. That example comes just before the bond proposal.|万安と泰和で農民が五角（半元）で売った穀物一担を、商人は贛州で四元で売った。報告はその勘定から公債の話に移る。')}</Result>
  </>
 }
 
@@ -193,9 +180,9 @@ function Debt(){
  const status=debtStatus(place,note)
  const findings={
   unknown:['查地界|Location?|地域を確認','借据只写某村，先从边区辖册查村名。|The note gives a village name. Look up its jurisdiction first.|証書には村名しかない。まず管轄を確かめる。'],
-  unverified:['查旧账|Check debt|旧帳を確認','村名查到了。再查旧账，看国内和平开始时这笔债废了没有。|The village is listed. Now check whether the debt had already been cancelled when domestic peace began.|村名が見つかった。国内和平の始まった時点で、すでに廃止された借金かを調べる。'],
+  unverified:['查旧账|Check debt|旧帳を確認','村名查到了。再查旧账，看国内和平开始时这笔债废了没有。|The village is listed. Now check whether the debt had already been cancelled when domestic peace began.|村名が見つかった。国内に和平が訪れた時点で、すでに取り消されていた借金かを調べる。'],
    protected:['不得擅改|Protected|変更不可','国内和平开始时，村在边区管内，债也已经废了。照第一条，债主不能凭这张旧借据，擅自把废掉的债再算回来。|When domestic peace began, the village was under Border Region jurisdiction and the debt had already been cancelled. Under Article One, the creditor could not revive it simply by producing this IOU.|国内に和平が訪れた時点で、村は辺区の管内にあり、債務もすでに取り消されていた。第一条によれば、貸し手が古い証書を持ち出しても勝手に債務を復活させることはできない。'],
-  undecided:['仍待查|Pending|未確認','这一页缺了。查不出曾经废债，不能反过来就断定旧债照讨。布告第一条管的范围有限。|A page is missing. No record of cancellation does not establish a right to collect. Article One covers a particular set of cases.|その頁がない。廃止の記録が見つからないだけで、取り立ててよいとは決められない。第一条の対象には限りがある。']
+  undecided:['仍待查|Pending|未確認','这一页缺了。查不出曾经废债，不能反过来就断定旧债照讨。布告第一条管的范围有限。|A page is missing. No record of cancellation does not establish a right to collect. Article One covers a particular set of cases.|その頁がない。取り消しの記録が見つからないだけで、取り立ててよいとは決められない。第一条の対象には限りがある。']
  }[status]
  return <>
    <div className="study-plate debt-file">
@@ -208,7 +195,7 @@ function Debt(){
      </div>
      <button className="study-action" data-option="county" aria-pressed={!!place} onClick={()=>stamp(1-place)}>
        {place?<Check/>:<Hand/>}{t('核对辖册|Check jurisdiction|管轄を照合')}</button>
-     <Mark name="debtrecord" label="旧债册|Debt register|債務台帳" options={['未查|Unchecked|未確認','已废债|Cancelled|廃止済み','缺一页|Page lost|一頁欠落']}/>
+     <Mark name="debtrecord" label="旧债册|Debt register|債務台帳" options={['未查|Unchecked|未確認','已废债|Cancelled|取り消し済み','缺一页|Page lost|一頁欠落']}/>
    </div>
    <Result>{t(findings[1])}</Result>
  </>
@@ -260,7 +247,10 @@ function Assembly(){
        <small>{t(b?'筹备由一方主持|Preparation in one party’s hands|準備を主導する一党':'参加协商的四方|Four parties to the talks|協議に加わる四者')}</small>
        {parties.map((name,i)=><span key={name} data-seated={!b||!i}>{t(name)}</span>)}
      </div>
-    <ol key={b}>{(b?c:a).map((line,i)=><li key={line} data-key={i===(b?1:2)}><span>0{i+1}</span><b>{t(line)}</b></li>)}</ol>
+    <ol key={b}>{(b?c:a).map((line,i)=><li key={line} data-key={i===(b?1:2)}>
+     <span>{b?'0'+(i+1):i<2?'Ⅰ':'Ⅱ'}</span>
+     <b>{!b&&i%2===0&&<small className="assembly-stage">{t(i===0?'第一步 · 目前|First stage · Now|第一段階　当面':'第二步 · 将来|Second stage · Later|第二段階　将来')}</small>}{t(line)}</b>
+    </li>)}</ol>
    </div>
    <Result>{t(b?'先由一党筹办，谁来参加、谁来主持，在开会以前就定了。末栏写的是毛泽东对这一办法的批评。|When one party makes the arrangements, much about participation and control is decided beforehand. The final line gives Mao’s criticism.|一党が準備を進めると、参加者と主導権が開会前に決まってしまう。最後の欄はこの案に対する毛沢東の批判。':
    '这条路上，国民大会开会以前，先有各方面参加的临时政府。正式政府还要等到选举和大会以后。|In this proposal an interim government of several groups precedes the assembly. A permanent government follows the election and the assembly.|この案では国民大会の前に諸勢力が加わる臨時政府を置く。正式の政府は選挙と大会を経てつくる。')}</Result>
@@ -293,27 +283,7 @@ function Rail(){
    </button>
   </div>
   <Result>{t(sent?caption[car]:'眼下停着一列车。换了车厢，盼着通车的人也跟着换了。|The train is at a standstill. Change the carriage and a different group has reason to want the line reopened.|列車が止まっている。車両を替えると、開通を望む人の顔ぶれも変わる。')}</Result>
-  <p className="study-note">{t('车次和装载为设例。中共发言人主张先解决受降、处置伪军和解放区自治三件事，再恢复交通。|The train is imagined. The Communist spokesman wanted agreement on accepting the surrender, dealing with collaborationist troops and local self-government before reopening the lines.|列車の設定は仮のもの。中共のスポークスマンは、降伏の受け入れ、傀儡軍の処置、解放区の自治の三点を先に解決するよう主張した。')}</p>
- </>
-}
-function Wage(){
- const {t}=useInk()
- const [x,price]=useMark('riceprice')
- const {price:ratio,bags,balance}=riceAt(x)
- return <>
-  <div className="study-plate rice-counter">
-   <header>{t('米铺 · 工钱不变|Rice shop · fixed pay|米屋・給料は一定')}<b>× {ratio}</b></header>
-   <div className="sacks" aria-hidden="true">{Array.from({length:10},(_,i)=><RiceSack key={i} full={i<bags} n={i}/>)}</div>
-   <div className="counter-label"><b>{t('米价|Price|米価')}</b><strong>{t('按原价的|Original price|元の値段の')} {ratio} {t('倍|×|倍')}</strong></div>
-   <input type="range" min="0" max="4" step="1" value={x} onChange={e=>price(+e.target.value)} aria-label={t('米价|Rice price|米価')} aria-valuetext={ratio+'×'}/>
-   <div className="price-ticks">{[1,1.25,2,2.5,4].map((n,i)=><button key={i} data-option="riceprice" aria-pressed={x===i} onClick={()=>price(i)}>{n}×</button>)}</div>
-  </div>
-  <Result>
-   <b>{t('能买整袋米|Full bags affordable|袋ごと買える米')}　{bags} / 10</b>
-   {balance?t('手里还剩下原来买两袋米的钱，照新价买不到一整袋。|The change would once have bought two bags. At the new price it cannot buy one full bag.|手元には、以前なら二袋買えた金が残るが、今の値では一袋に足りない。'):
-     t(x?'薪水袋里一文没少。比照旧价，少买的米在图上留下了空位。|The pay envelope holds the same sum. Empty outlines show how much less rice it buys.|給料袋の金額は変わらない。買えなくなった分が空白になった。':'黑板上还是旧价。拨动米价，看看同一袋薪水能买多少米。|This is the old price. Choose a multiplier to see what the same pay will buy.|黒板は元の値のまま。倍率を変えると同じ給料で買える米の量が変わる。')}
-  </Result>
-  <p className="study-note">{t('十袋和各档米价都是设数。本文写物价高涨，公教人员生活日益恶化。要查学生在街头的行动，可翻编注〔1〕。|The quantities and prices are illustrative. Mao described rising prices and falling living standards for teachers and public employees. Note 1 recounts the student protests.|十袋という量と価格の倍率は仮の数値。本文は物価高と教員や公務員の生活苦を、編注〔1〕は学生の街頭行動を記している。')}</p>
+  <p className="study-note">{t('车次和装载为设例。|The train and its loads are illustrative.|列車と積荷は仮の例。')}</p>
  </>
 }
 function Proof(){
@@ -341,34 +311,8 @@ function Proof(){
        <div><b>{four?'Ⅴ':'Ⅳ'}</b> {prior.trim()}{feb?<mark>〔{omitted}〕</mark>:'〔5〕'}{after}</div>
      </div>
    </div>
-   <Result>{t(four?'末条还是那一条，号码从四回到了五。编注〔6〕存有原第四点全文。|The last point is the same passage. Its number goes back from four to five. Note 6 preserves the full original fourth point.|最後の項の文章はそのままで、番号が四から五に戻った。編注〔6〕に元の第四項が全文収められている。':'印本末条编作第四，篇末编注还保存着另一种次序。|The printed text ends at point four. The editorial notes preserve the earlier order.|刊本は第四項で終わっている。巻末の編注には以前の順序が記されている。')}
+   <Result>{t(four?'末一条的号码从四回到了五。原第四点已提到分东西两兵团，西兵团出豫皖，协同刘伯承、邓小平作战。|The final point goes from four back to five. The original fourth point proposed eastern and western forces. The western one was to move into Henan and Anhui to work with Liu Bocheng and Deng Xiaoping.|末項が第四から第五に戻った。元の第四項は東西二兵団に分かれ、西兵団が河南、安徽へ進み、劉伯承、鄧小平と共同で作戦にあたる案を述べていた。':'印本末条编作第四，篇末编注还保存着另一种次序。|The printed text ends at point four. The editorial notes preserve the earlier order.|刊本は第四項で終わっている。巻末の編注には以前の順序が記されている。')}
    </Result>
    <p className="study-note">{t('这里标出删节所在，编注所引长段只排开头。查全段请点编注。|This display marks the cuts and shows the opening of the longer passage. Open the notes for the full text.|削除の箇所を示し、長い引用は冒頭だけを載せた。全文は編注で読める。')}</p>
- </>
-}
-function Aid(){
- const {t,lang}=useInk()
- const [scale]=useMark('aidunit'),[checked,compare]=useMark('aidcheck')
- const labels=['文中转述白皮书|White Paper, as cited|本文が引く白書','文中“据我们统计”|The author’s figure|著者側の集計']
- const numbers=scale?aidMarkers.map(n=>lang==='en'?'over $'+n.toLocaleString('en-US')+' million':n.toLocaleString('en-US')+(lang==='zh'?' 百万美元余':' 百万米ドル余り')):
-   lang==='en'?['over $4.5 billion','over $5.914 billion']:lang==='ja'?['四十五億米ドル余り','五十九億千四百万米ドル余り']:['四十五亿余美元','五十九亿一千四百余万美元']
- return <>
-  <Mark name="aidunit" label="计数单位|Units|単位" options={['照原来的说法|As written|本文の表記','换成百万美元|In millions|百万ドル単位']}/>
-  <div className="study-plate aid-ledger">
-    <header>{t('战时和战后对华援助|US aid to China, during and after the war|戦中・戦後の米国の対中援助')}</header>
-    {aidMarkers.map((n,i)=><div className="aid-row" key={i}>
-      <small>{t(labels[i])}</small><b>{numbers[i]}</b>
-      <div><i style={{width:(n/6400*100)+'%'}}/></div>
-    </div>)}
-    <button className="study-action" data-option="aidcheck" aria-expanded={!!checked} onClick={()=>compare(1-checked)}>
-      {t(checked?'收起对账单|Put away the ledger|照合表を閉じる':'查两笔账少了什么|What is missing?|何がわからないかを調べる')}<ChevronDown/></button>
-    {checked===1&&<ul className="blanks">{[
-      '年限　只写战时战后，哪年起、哪年止，未列。|Period — during and after the war, with no start or end dates.|期間　戦中・戦後とあるだけで、始まりも終わりもわからない。',
-      '明细　两笔总数下，各项多少钱，未列。|Breakdown — neither total is itemised here.|内訳　どちらの総額にも項目別の金額はない。',
-      '算法　两边各算进了哪些援助，未列。|Scope — we cannot tell which kinds of aid each side counted.|集計の範囲　双方がどの援助を算入したかは記されていない。'
-     ].map(key=><li key={key}>{t(key)}</li>)}</ul>}
-  </div>
-  <Result>{t(checked?'两笔数字都带着“余”字。把账尺上的两个刻度相减，只是刻度的差。单凭这一段，还查不出两边究竟差在哪几项、各差多少。|Both figures say “over”. Subtracting the two marks gives only the distance between them. This paragraph gives no itemised account from which to reconcile the totals.|二つの数字にはどちらも「余り」が付く。目盛りの差は総額の差そのものではない。この一段だけでは、どの項目でいくら違うかまで確かめられない。':'两行数用同一把尺。实线画到各自报出的刻度，虚线表示尾数未详。|Both bars use the same scale. Solid ink reaches the stated number. Dashes indicate an unspecified remainder.|同じ目盛りで比べた。実線は明記された数まで、破線は端数が不明であることを表す。')}</Result>
-   <p className="study-note">{t('艾奇逊举出援助，证明美国对中国的友谊。毛泽东抓住这笔钱的用处，问的是，援助给了谁，拿去做了什么。|Acheson cited this aid as evidence of American friendship for China. Mao challenged the claim by asking who got the aid and what they used it for.|アチソンは援助を米国の中国に対する友情の証しに挙げた。毛沢東が問題にしたのは、誰が援助を受け、何に使ったかだった。')}</p>
  </>
 }

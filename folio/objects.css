@@ -78,8 +78,8 @@
 .acct-row[aria-pressed=true]>span:before{content:"";width:7px;height:7px;background:#ac301d;rotate:45deg;margin-right:8px}
 .fund-sheet{width:min(82%,500px);bottom:9%}
 .delegate-rail,.two-voices,.voice-tags{position:absolute;inset:auto 0 0;justify-content:center;gap:8px;padding:18cqh 6cqw 8cqh;flex-wrap:wrap;background:linear-gradient(0deg,#100e0bf7 0%,#18130ec7 49%,transparent)}
-.delegate-rail button,.two-voices button,.voice-tags button{background:#181613df;color:#faecd1;padding:12px 15px;gap:8px;font:600 16px/1.32 var(--sc);border:1px solid #f4c88e6e}
-.delegate-rail button[aria-pressed=true],.delegate-rail button:hover,.two-voices button[aria-pressed=true],.voice-tags button:hover,.voice-tags button[aria-pressed=true]{background:#a93822;color:#fff4df}
+.delegate-rail span,.two-voices button,.voice-tags button{background:#181613df;color:#faecd1;padding:12px 15px;gap:8px;font:600 16px/1.32 var(--sc);border:1px solid #f4c88e6e}
+.two-voices button[aria-pressed=true],.voice-tags button:hover,.voice-tags button[aria-pressed=true]{background:#a93822;color:#fff4df}
 .two-voices{gap:4cqw;justify-content:space-around}
 .two-voices button{font:820 clamp(24px,6cqw,75px)/1.32 var(--sc);padding:10px 18px}
 .voice-tags b{font:550 13px/1.45 var(--roman);color:#e6c08d}
@@ -103,7 +103,7 @@
  .arrange .bundle,.arrange .output{font-size:13px;margin:3px 0}
  .arrange h2{font-size:18px;margin-block:1px 4px}
  .knots{padding:14cqh 3cqw;gap:7px}
- .knots span,.delegate-rail button,.voice-tags button{font-size:13px;padding:6px 9px}
+ .knots span,.delegate-rail span,.voice-tags button{font-size:13px;padding:6px 9px}
  .knots b{font-size:10px}
  .knots i{width:6px;height:11cqh}
  .delegate-rail,.voice-tags,.two-voices{padding:9cqh 3cqw 13cqh;gap:7px}

@@ -10,6 +10,16 @@ from scripts.proof import screen
 
 # Stable terms known to cross the map, the reading pane and the introductions.
 terms = [
+    ('宋庆龄', 'Soong Ching Ling', '宋慶齢'),
+    ('畑俊六', 'Hata Shunroku', '畑俊六'),
+    ('北宁', 'Beining|Beiping–Shenyang', '北寧'),
+    ('中长路|中长、北宁', 'Chinese Changchun', '中国長春|中長'),
+    ('参政会', "People[’']s Political Council", '参政会'),
+    ('政治协商会议|政协', 'Political Consultative Conference', '政治協商会議|政協'),
+    ('国民大会', 'National Assembly', '国民大会'),
+    ('联合政府', 'coalition government', '連合政府'),
+    ('张荫梧', 'Zhang Yinwu', '張蔭梧'),
+    ('秦启荣', 'Qin Qirong', '秦啓栄'),
     ('党八股', 'stereotyped Party writing', '党八股'),
     ("五四运动", "May (Fourth|4)", "五[・四一]"),
     ("十月革命", "October", "十月|10月"),
@@ -96,6 +106,26 @@ terms = [
 # Anchor each check to the passage, including the original units. Avoid converting
 # rhetorical examples and period estimates into statements of historical fact.
 samples = [
+    ('v1-05', 0, '若不彻底纠正.*担负不起来', 'unless.*corrected.*unable', '正さなければ.*担うことができない'),
+    ('v1-07', 1, '一点也不野蛮.*现实情况和历史情况', 'Not in the least.*neither.*nor its history', '少しも乱暴ではない.*現状も歴史も調べておらず'),
+    ('v2-34', 0, '欧美派.*继续抗日', 'Europe and America can still carry', '欧米派.*まだ抗日を続けられる'),
+    ('v3-09', 8, '柳宗元.*黔之驴', 'Liu Zongyuan.*The Donkey of Qian', '柳宗元.*黔の驢馬.*ロバ'),
+    ('v3-17', 0, '这支军队也要当两支用.*一方面打仗，一方面生产', 'both to fight and to produce', '戦闘と生産の両方ができ'),
+    ('v3-20', 0, '畑俊六，派遣代表到奉化', 'Hata Shunroku, sent representatives to Fenghua', '畑俊六は、奉化に代表を派遣'),
+    ('v4-37', 0, '此次再克洛阳.*可能巩固', 'have recaptured Luoyang.*may be able to hold', '洛陽.*再び攻略した。.*確保できるかもしれない'),
+    ('v4-46', 0, '张家口、新保安、怀来.*一○四军', 'Zhangjiakou, Xinbao.an and Huailai.*104th', '張家口、新保安、懐来.*第百四軍'),
+    ('v4-58', 2, '辽沈、淮海、平津.*天津、北平、绥远.*绥远', 'Liaoshen, Huaihai and Pingjin.*Tianjin.*Beiping.*Suiyuan.*Suiyuan', '遼瀋、淮海、平津.*天津、北平、綏遠.*綏遠'),
+    ('v4-66', 19, '八月五日.*美国与中国的关系.*七月三十日', 'United States Relations With China.*5 August 1949.*30 July 1949', '八月五日.*アメリカと中国の関係.*七月三十日'),
+    ('v4-70', 19, '被艾奇逊们所傲视的西方', 'Acheson and his like are so proud', 'アチソンらが鼻にかけている西洋'),
+    ('v1-04', 37, '不是没有.*少极了.*不喜欢麻烦的民主制度', 'do exist.*rare.*dislike the trouble', 'ないわけではない.*少ない.*手間のかかる民主的な制度を好まない'),
+    ('v2-01', 1, '第二日.*七月八日', '8 July.*day after.*Lugou Bridge', '盧溝橋事変.*翌日.*七月八日'),
+    ('v2-08', 106, '应该集中的不集中.*应该分散的不分散', 'ought to be centralized is left decentralized.*ought to be decentralized is kept', '集中すべき権限を集中しない.*分散すべき権限を分散しない'),
+    ('v2-18', 16, '张荫梧.*秦启荣.*蒋委员长', 'Zhang Yinwu.*Qin Qirong.*Chairman Chiang', '張蔭梧.*秦啓栄.*蒋委員長'),
+    ('v3-16', 0, '十一中全会.*三届二次国民参政会', 'Eleventh Plenary Session.*Second Session of the Third People.s Political Council', '第十一回中央総会.*第三期国民参政会第二回会議'),
+    ('v3-16', 4, '十一中全会.*三届二次国民参政会', 'Kuomintang Central Executive Committee.*Second Session of the Third People.s Political Council', '第十一回中央総会.*第三期国民参政会の第二回会議'),
+    ('v3-16', 14, '国民大会.*蒋介石先生', 'National Assembly.*Mr Chiang Kai-shek', '国民大会.*蒋介石先生'),
+    ('v3-25', 2, '反映了中国人民的基本要求.*民主的联合政府', 'give expression to the fundamental demands.*democratic coalition government', '中国人民の基本的な要求を反映.*民主的な連合政府'),
+    ('v4-17', 23, '国民党政府.*司徒雷登.*政治协商会议.*国共谈判完全破裂', 'Kuomintang government.*John Leighton Stuart.*Political Consultative Conference.*breakdown', '国民党政府.*スチュアート.*政治協商会議.*国共交渉の全面的な決裂'),
     ('v3-10', 1, '勃鲁齐区.*刻赤.*斯大林格勒', 'Brauchitsch.*Kerch.*Stalingrad', 'ブラウヒッチ.*ケルチ.*スターリングラード'),
     ('v3-14', 13, '张涤非.*六月十二日.*二十五天.*九个人.*十分钟', 'Zhang Difei.*June 12.*twenty-five days.*nine people.*ten minutes', '張滌非.*六月十二日.*二十五日.*九人.*十分間'),
     ('v4-22', 3, '二百二十多个正规旅.*菏泽、临沂、延安、烟台', '220 regular brigades.*Heze, Linyi, Yan.an, Yantai', '二百二十個旅団.*菏沢、臨沂、延安、煙台'),
@@ -169,7 +199,7 @@ samples = [
     ('v3-30', 3, '白劳德.*德黑兰.*福斯特', 'Earl Browder.*Teheran.*William Z. Foster', 'アール・ブラウダー.*テヘラン.*フォスター'),
     ('v3-31', 0, '八月八日.*一万万', 'August 8.*100 million', '八月八日.*一億'),
     ('v4-01', 0, '苏联参战.*百万红军', 'Soviet Union.*million men of the Red Army', 'ソ連の参戦.*百万の赤軍'),
-    ('v4-02', 2, '一万万以上.*百分之五十六.*百分之九十五', '100 million.*56 per cent.*95 per cent', '一億.*五六パーセント.*九五パーセント'),
+    ('v4-02', 2, '一万万以上.*百分之五十六.*百分之九十五', '100 million.*56 per cent.*95 per cent', '一億人以上.*五十六パーセント.*九十五パーセント'),
     ('v4-03', 12, '八月十六日.*投降协定尚未签字.*尼米兹', 'August 16.*instrument of surrender has not been signed.*Nimitz', '八月十六日.*降伏文書の調印もなければ.*ニミッツ'),
     ('v4-06', 1, '三万八千.*三万一千.*三万五千.*两千.*一千', '38,000.*31,000.*35,000.*2,000.*1,000', '三万八千.*三万一千.*三万五千.*二千.*千は散り'),
     ('v4-06', 11, '北平.*第三种解决方案.*过半数.*第四种解决方案', 'Beiping.*a third.*more than half.*a fourth', '北平.*第三の解決案.*過半数.*第四の解決案'),
@@ -197,7 +227,7 @@ samples = [
     ('v4-34', 3, '一百三十二万二千.*一百一十六万八千', '1,322,000.*1,168,000', '百三十二万二千.*116万8000'),
     ('v4-34', 4, '一百零一万.*四百三十万五千', r'1,010,000.*4\.305 million', '百一万人.*四百三十万五千'),
     ('v4-40', 1, '五年左右.*一九四六年七月', 'five years.*July 1946', '五年.*一九四六年七月'),
-    ('v4-40', 8, '一百零三万', r'1\.03 million', '百三万'),
+    ('v4-40', 8, '一百零三万', r'(?:1\.03 million|1,030,000)(?![\d,])', '百三万'),
     ('v4-42', 2, '步枪近九十万.*二千零九', '900,000 rifles.*2,009', '小銃90万.*2009'),
     ('v4-42', 4, '五万人.*一万人', '50,000 members.*10,000', '五万.*一万'),
     ('v4-42', 10, '三百零九万.*二百四十四万.*三百六十五万', '3,090,000.*2,440,000.*3,650,000', '三百零九万.*二百四十四万.*三百六十五万'),
@@ -205,7 +235,7 @@ samples = [
     ('v4-43', 13, '五十五万五千多', '555,000', '55万5000'),
     ('v4-49', 7, '三百多万.*六百多万.*三千多万.*六千多万', 'three million.*six million.*thirty million.*sixty million', '三百余万.*六百余万.*三千余万.*六千余万'),
     ('v4-58', 4, '五万三千.*二百一十万.*二百一十万', '53,000.*2,100,000.*2,100,000', '五万三千.*二百一十万.*二百一十万'),
-    ('v4-69', 3, '四千一百九十万', r'41\.9 million', '四千一百九十万'),
+    ('v4-69', 3, '四千一百九十万', r'41\.9 million', '四千一?百九十万ドル'),
     ('v4-69', 6, '四十五亿余.*五十九亿一千四百余万', r'over 4\.5 billion.*over 5\.914 billion', '四十五億余.*五十九億一千四百余万'),
 ]
 
@@ -231,6 +261,10 @@ def check():
                         problems.append((loc, 'placeholder or broken text'))
                     if '*' in text:
                         problems.append((loc, 'check unrendered Markdown emphasis'))
+                if re.search(r'我們|這一点|於是|布爾|由於其|参見|第3回第2回|國民參政|国民国民|〔\d+〕指一九', japanese):
+                    problems.append((key, 'check mixed-language fragment or session number'))
+                if re.search('Comrade Chiang', english, re.I) and '蒋同志' not in original:
+                    problems.append((key, 'check form of address'))
                 if re.search('及其|私党|我々党|私たち党|个性|法西[ス斯]|季[米ミ]トロフ|スターリン格|共産党国第', japanese):
                     problems.append((key, 'check Japanese wording'))
                 if re.search('福岡|ブラジア会議|安南事変|延寧会議|延継|ノモンカン', japanese):

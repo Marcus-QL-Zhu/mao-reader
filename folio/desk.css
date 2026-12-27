@@ -22,8 +22,8 @@
 .langBar{gap:2px}
 #mast .langBar .language{padding:10px 7px;justify-content:center;font-size:13px;letter-spacing:0}
 #mast .langBar .language[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
-.mobile-lang{display:none;position:relative}
-.mobile-lang select{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%;height:100%;font-size:16px}
+.mobile-lang{display:none;position:relative;overflow:clip}
+.mobile-lang select{opacity:0;position:absolute;inset:0;cursor:pointer;min-width:0;width:100%;height:100%;font-size:16px}
 #desk{--g:clamp(19px,2vw,40px);width:clamp(390px,34vw,660px);flex-shrink:0;min-height:0;display:flex;flex-direction:column;position:relative;border-left:1px solid #917e625c;box-shadow:-6px 0 20px #1609010d;container-type:inline-size;container-name:desk;background:#f0e3ca}
 #folio[data-desk=map] #desk{width:clamp(444px,43vw,920px)}
 #desk:before{content:"";position:absolute;inset:0 auto 0 4px;width:1px;background:#8c714424;pointer-events:none}
@@ -180,7 +180,7 @@
 @media(max-width:1080px){#folio[data-mode=read] .trip b{display:none}}
 @media(max-width:900px){
  .langBar{display:none}
- .mobile-lang{display:flex;width:34px;height:42px;align-items:center;justify-content:center}
+ .mobile-lang{display:flex;width:42px;height:42px;align-items:center;justify-content:center}
  .navtools{gap:14px}
 }
 @media(max-width:830px), (max-height:560px) and (orientation:landscape){
@@ -199,7 +199,6 @@
  .brand img{width:24px}
  .navtools{gap:12px}
  .navtools button:not(.language){min-width:30px}
- .mobile-lang{width:26px}
  .trip i{display:none}
  .trip b span{margin-left:0}
  .trip{gap:4px}

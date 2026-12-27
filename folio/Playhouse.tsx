@@ -161,9 +161,12 @@ export function Playhouse(){
  const text=mem.drafts.script?.trim()||t('船停在埠头，米价落了。今晚谁家好过些？|The boat is tied up and rice is cheaper. Who is better off tonight?|船が河岸で止まり、米が安くなった。今夜楽になったのはどの家だろう。')
  const altered=mem.drafts.rewrite||''
  if(!n)return <Frame title="写一场埠头戏|Write a wharf scene|河岸の芝居を書く" kind="desk" scene={<CalendarTag time="1942">{t('延安　/　文艺座谈会|Yan’an　/　Literature and art|延安　/　文芸座談会')}</CalendarTag>}>
-    <p>{t('在上海印一本书，过去读的人多是学生、职员、店员。到根据地演一出戏，台下坐着农民、工人、战士。毛泽东在延安文艺座谈会上先讲这番变化。|In Shanghai a revolutionary writer might have expected students, clerks and shop assistants. In the base areas, farmers, workers and soldiers came to watch. Mao described that change at the forum in Yan’an.|上海で革命文学を読むのは学生や事務員、店員が多かった。根拠地で芝居をするとなると、客席には農民や工員、兵士がいる。毛沢東は延安の座談会でこの変化を述べた。')}</p>
-    <p>{t('借湖南埠头的谷船，编一场小戏。船给拦住了，米价也落了。先写一句开场白。|Borrow the grain boat from Hunan. The boat is held up and rice gets cheaper. Write the opening line.|湖南の河岸の船を借りて短い芝居をつくる。船が止められ、米が安くなった。最初の一言を書いてみる。')}</p>
-    <Write id="script" label="开场白|Opening line|出だしの台詞" placeholder={text} rows={2}/>
+    <p>{t('五月二日的引言，毛泽东请与会的人先说意见。三次会开过，才有五月二十三日的结论。这里借一出戏，试一试坐到台下会听见什么。|Mao opened the forum on 2 May by asking those present for their views. His conclusion came on 23 May, after three meetings. Take a seat in the audience of an imagined play.|五月二日、毛沢東は座談会の冒頭で出席者に意見を求めた。五月二十三日の「結論」では、この一か月に三度会合を開いたと述べている。ここでは架空の芝居の客席に座ってみよう。')}</p>
+    <Passage id="v3-08" n={9}>{t('引言怎样收尾|The invitation to speak|「はじめに」の結び')}</Passage>
+    <p>{t('借湖南埠头的谷船，编一场小戏。船给拦住了，米价也落了。先看这一句开场白。|Set a short play on a Hunan wharf. A grain boat is stopped and the price of rice falls. Read the opening line.|湖南の船着き場を舞台に、短い芝居をつくる。船が止められ、米が安くなった。まず出だしの一言を読む。')}</p>
+    <p className="answer">{text}</p>
+    <details className="spare-note"><summary>{t('另写开场白（可选）|Try a different opening (optional)|別の冒頭を書く（任意）')}</summary>
+    <Write id="script" label="开场白|Opening line|出だしの台詞" placeholder={text} rows={2}/></details>
     <p className="aside">{t('未写时先用样句。影戏和台词为本书创作。|Leave blank to rehearse the sample. The play is invented for this reader.|空欄なら見本で稽古。影絵と台詞はこの読本のための創作。')}</p>
     <Step to={1}>{t('坐到台下听戏|Join the audience|客席へ')}</Step>
    </Frame>
@@ -173,15 +176,18 @@ export function Playhouse(){
    {n===1?<><Recalled name="script" label={mem.drafts.script?.trim()?'我的开场白|My opening line|私の出だし':'编者例句　·　可改写|Sample line · Edit|編者の例・書き換える'} empty={text} to={15}/>
     <Choice id="seat" labels={people} initial={def}/>
     <p>{t(['空缸摆在那里，米价少一文，全家便多吃得一点。|With the jar empty, every coin saved buys a little more for the family.|米びつが空なら、一文安いだけで一家は少し多く食べられる。','台上说的是米价，他想起的是脚钱。今日没了脚钱，落了价的米也买不来。|The play speaks of prices. He thinks of the fee for loading. Without it even cheaper rice can be out of reach.|舞台で話すのは米の値、彼が思うのは運び賃。今日の賃金が入らなければ安い米も買えない。','卖谷的人也有急着用钱的。台上少说一句他的打算，台下就少坐得住一个人。|A grower may need cash urgently. Leave that out and you lose a listener.|穀物を売る方にも差し迫った事情がある。その一言が抜けると客席から一人離れる。'][seat])}</p>
-    <Quote words="什么是不熟？人不熟。|What is it they do not know? The people.|何に不慣れなのか。人を知らないのである。"/>
+    <Quote words="什么是不熟？人不熟。|Strangers to whom? To the very people they portrayed and the very public they worked for.|何になじみがないのか。人にだ。自分の描く相手、自分の作品を受け取る相手になじみがない。"/>
     <button className="inline-ref" onClick={()=>enter(4,2)}>{t('回翻米市的三笔账|Check the three accounts|米市の勘定を見る')}<ArrowRight/></button>
    </>:<>
-    <p>{t('替人算一笔账，还只知道他得了几个钱。轮到他自己上台，要把这笔钱明日作什么用，也得讲出来。|The accounts tell you how much someone got. Give that person a line and you need to know what the money was for.|勘定で分かるのは手にした金額までだ。その人を舞台に出すには、明日その金で何をするつもりかも知らなければならない。')}</p>
+    <p>{t('替人算一笔账，还只知道他得了几个钱。轮到他自己上台，要把这笔钱明日作什么用，也得讲出来。|The Hunan wharf exercise gave each person a gain or loss in coins. To write a line that rings true, what else would you need to know about that person’s life?|勘定で分かるのは手にした金額までだ。その人を舞台に出すには、明日その金で何をするつもりかも知らなければならない。')}</p>
     <Choice id="seat" labels={people} initial={def}/>
-    <Write id="rewrite" label="给这个人写一句台词|Give this speaker a line|この人の台詞を書く" placeholder={lines[seat]} rows={3}/>
+    <p className="answer">{altered||t(lines[seat])}</p>
+    <details className="spare-note"><summary>{t('替他另写一句（可选）|Write a line for this character (optional)|この人の台詞を書く（任意）')}</summary>
+    <Write id="rewrite" label="给这个人写一句台词|Give this speaker a line|この人の台詞を書く" placeholder={lines[seat]} rows={3}/></details>
     <Choice id="take" labels={[altered?'试演改稿|Revised line|改稿':'试演样句|Sample reply|返事の例',mem.drafts.script?'重听初稿|Opening line|初稿':'开场样句|Sample opening|出だしの例']}/>
     <p className="aside">{t('试演只读台上这一句。若设备有对应语种的本地声音，可朗读前五百字。|The rehearsal uses the line on stage. Voice playback requires an installed local voice. Only the first 500 characters are spoken.|舞台の台詞で稽古。端末にその言語の音声があれば最初の五百字まで読み上げる。')}</p>
-    <Passage id="v3-08" n={19}>{t('作者说的四种人|The four groups in the speech|講話の四つの層')}</Passage>
+    <Passage id="v3-08" n={11}>{t('五月二十三日 · 三次会上的争论|23 May · Debate across three meetings|五月二十三日　三度の会合での議論')}</Passage>
+    <Passage id="v3-08" n={19}>{t('作者说的四种人|The four groups in the speech|作品の受け手はどんな人々か')}</Passage>
    </>}
   </Frame>
 }

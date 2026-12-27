@@ -1,9 +1,11 @@
 import {useRef,useLayoutEffect,type ReactNode} from 'react'
 import {ArrowUp,ChevronDown,FoldVertical} from 'lucide-react'
 import {useInk} from './model'
-import {linkOffset,refocusLink} from './sourceReturn'
+import {linkOffset,refocusLink,resumeSheet,focusSheet} from './sourceReturn'
 import {safe,type Point} from './catalog'
 import './sketches.css'
+import {Occasion,OccasionEnd} from './readings/Leaves'
+import {annotations} from './annotations'
 
 // Source positions are checked against the included text in checks/woodcut_audit.mjs.
 type SketchID='council'|'grain'|'counts'|'years'
@@ -16,8 +18,8 @@ const titles:Record<SketchID,string>={
 }
 const at=(kind:SketchID,n:number):SketchDef=>({kind,at:n,title:titles[kind]})
 export const sketches:Record<string,SketchDef>={
- 'v2-33':at('council',3),'v3-05':at('council',2),'v3-12':at('grain',3),
- 'v4-30':at('counts',1),'v4-40':at('years',1),'v4-45':at('years',2)
+ 'v2-33':at('council',3),'v3-12':at('grain',3),
+ 'v4-30':at('counts',1),'v4-45':at('years',2)
 }
 
 function bringHere(node:HTMLDetailsElement|null){
@@ -27,7 +29,7 @@ function bringHere(node:HTMLDetailsElement|null){
    if(!paper||!node.open)return
    const y=paper.scrollTop+node.getBoundingClientRect().top-paper.getBoundingClientRect().top
    paper.scrollTop=y-16
-   node.querySelector('summary')?.focus({preventScroll:true})
+   focusSheet(node)
    paper.dispatchEvent(new Event('scroll'))
  }))
 }
@@ -50,11 +52,11 @@ function Band({prompt,items,k,initial=0}:{prompt?:string;items:string[];k:string
  </div>
 }
 function Go({to,children}:{to:Point;children:ReactNode}){
- const {read}=useInk()
+ const {read,article}=useInk()
  return <button className="sketch-to" onClick={e=>{
    const button=e.currentTarget,index=Array.from(button.closest('details')!.querySelectorAll('button.sketch-to')).indexOf(button)
    read(...to,true,{kind:'sketch',index,top:linkOffset(button)})
- }}>{children}<span>§ {to[1]+1} ↗</span></button>
+ }}>{children}<span>{to[0]!==article.id&&('ⅠⅡⅢⅣ'[Number(to[0][1])-1]+' · '+to[0].slice(3)+' ')}§ {to[1]+1} ↗</span></button>
 }
 export function Sketch({spec}:{spec:SketchDef}){
  const {t,read,route,article,patch}=useInk()
@@ -69,7 +71,8 @@ export function Sketch({spec}:{spec:SketchDef}){
    sheet.open=true
    let frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{
     restoring.current=false
-    refocusLink(sheet.querySelectorAll<HTMLElement>('.sketch-to')[from.index],from.top)
+    if(from.fromBar){resumeSheet(sheet,from.top);return}
+     refocusLink(sheet.querySelectorAll<HTMLElement>('.sketch-to')[from.index],from.top)
    })})
    return ()=>{restoring.current=false;cancelAnimationFrame(frame)}
   }
@@ -77,6 +80,7 @@ export function Sketch({spec}:{spec:SketchDef}){
   if(ref.current.open)bringHere(ref.current)
   else ref.current.open=true
  },[route])
+ const [index,caption]=annotations[article.id].focus
  const illustrative=kind==='council'||kind==='counts'
  return <details id="reading-plate" className="sketch" ref={ref} data-sketch={kind} onToggle={e=>{
     patch({study:e.currentTarget.open?article.id:undefined})
@@ -87,7 +91,11 @@ export function Sketch({spec}:{spec:SketchDef}){
    <small>{t(illustrative?'编者设例|Illustration|仮定の例':'据原文绘制|From the text|本文より')}</small><ChevronDown/>
   </summary>
   <div className="sketch-drawing">
+   <p className="occasion-title">{t(article.titles)}</p>
+   <Occasion id={article.id}/>
    {kind==='council'?<Council/>:kind==='grain'?<Grain/>:kind==='counts'?<Register/>:<Forecast/>}
+   <OccasionEnd id={article.id}/>
+   <div className="source-pair"><Go to={[article.id,index]}>{t(caption)}</Go></div>
   </div>
   <footer><button onClick={()=>{ref.current!.open=false;read(article.id,spec.at,true)}}><ArrowUp/>{t('收起，读原段|Close and read the passage|閉じて本文に戻る')}　§ {spec.at+1}</button></footer>
  </details>
@@ -114,6 +122,7 @@ function Council(){
  // These are invented preferences for a classroom example, never historical votes.
  const votes=[true,true,true,late,fees===2,late&&fees!==1,fees===1,fees===1&&!late,fees===2]
  const count=votes.filter(Boolean).length
+ const allies=votes.slice(3,6).filter(Boolean).length,middle=count-3-allies
  const labels=['共产党员|Communists|共産党員','党外进步人士|Other progressives|党外の進歩派','中间派|Middle group|中間派']
  return <>
   <p>{t('假定村里要添一班夜学。提案的三位党员都赞成。其余六位，做工的怕收工迟，家里没有学童的不愿摊钱。改两处章程，再看举手的人。|Suppose three Communist members propose a night class. Among the other six, workers may arrive late and families with no pupils object to paying. Change the terms and watch the hands.|村に夜学を開くと仮定する。提案した党員三人は賛成。残る六人には仕事が遅くなる人や、生徒のいない家の負担を嫌う人がいる。規則を変えて挙手の変化を見てみよう。')}</p>
@@ -129,13 +138,19 @@ function Council(){
   </div>
   <Band k="later" prompt="开课|Class starts|開始" items={['掌灯时|At dusk|日暮れ','晚半个钟头|Half an hour later|三十分後']}/>
   <Band k="tuition" prompt="灯油钱|Lamp oil|灯油代" items={['各户平摊|Every household|各戸で均等','学生自备|Each pupil|生徒が持参','从公款里拨|Public funds|公費から']}/>
+  <p className="tally-reading" aria-live="polite">{t('赞成的有|In favour|賛成の内訳')}　{labels.map((l,i)=><span key={i}>{t(l)} {[3,allies,middle][i]}</span>)}</p>
+  <p className="diagram-gloss">{t(middle>0?(count>=5?
+    '赞成的中间派也在这个多数里。按罗列的席次，党员不能替其余六个人作主。|The majority includes members of the middle group. Three Party members cannot decide for the other six.|この過半数には中間派も加わった。党員三人でほかの六人の分まで決めることはできない。':
+    '中间派已有一人赞成。三个党员加上他仍少一票。|One member of the middle group backs the plan. With the three Party members that still leaves it one vote short.|中間派から一人が賛成した。党員三人を合わせてもあと一票足りない。'):
+    count>=5?'票够了，中间派却没有一个点头。指示还要党员去听他们的意见。|The measure passes without a single vote from the middle group. The directive still asks Party members to hear their views.|可決できても中間派は一人も賛成していない。指示はこの人々の意見も聞くよう求めた。':
+    '三位党员的票还不够。谁出灯油钱，做工的人赶不赶得上，都会影响党外的人怎样投票。|The three Party votes fall short. The oil bill and the hour of the class both matter to the other voters.|党員三人だけでは足りない。灯油代を誰が出すか、仕事に出た人が間に合うかで、ほかの人の票が変わる。')}</p>
   <div className="diagram-gloss" aria-live="polite">{t([
    '各家出一样的钱。学堂里一个人也没有的那几户，也得出钱。|All households pay equally, even those who send no one to school.|どの家も同じ額で、生徒のいない家にも負担がかかる。',
    '别家省了这一笔。来上学的，头一天就得自己带油。|Other families save this expense. Learners need oil of their own from the first evening.|ほかの家の負担は減るが、生徒には初日から自前の油が要る。',
    '学生空手便能来。公款只这一宗，用了它，别处就得省。|Pupils can come empty-handed. The public purse must now save elsewhere.|生徒は手ぶらで来られる。その分ほかの公費を節約する。'
   ][fees])}</div>
   <p className="cutline">{t('九席、夜学和各人的意向是设例。原文说办事先商量，取得多数同意。席位按大体分配，各地可以变通。|Nine seats, preferences and the school are invented. The text calls for consultation and majority consent. It allows local variation in the proportions.|九席、夜学、各自の賛否は架空。本文では相談して多数の同意を得ることを求め、議席の比率は地域に応じて調整できるとする。')}</p>
-  <div className="source-pair"><Go to={['v2-33',3]}>{t('各占三分之一|A third each|三分の一ずつ')}</Go><Go to={['v2-33',8]}>{t('商量和多数|Consultation|多数の同意')}</Go><Go to={['v2-33',9]}>{t('变通的规定|Flexibility|運用の幅')}</Go></div>
+  <div className="source-pair"><Go to={['v2-33',6]}>{t('给中间派留席的理由|Why reserve seats for the middle group?|中間派に席を残す理由')}</Go><Go to={['v2-33',3]}>{t('各占三分之一|A third each|三分の一ずつ')}</Go><Go to={['v2-33',8]}>{t('商量和多数|Consultation|多数の同意')}</Go><Go to={['v2-33',9]}>{t('变通的规定|Flexibility|運用の幅')}</Go></div>
  </>
 }
 
@@ -151,10 +166,15 @@ function Household({persons,i}:{persons:number;i:number}){
 }
 function Register(){
  const {t,choice}=useInk()
- const page=safe(choice('register'),0,1)
+ const page=safe(choice('register'),0,1),unstable=choice('landsecurity')===1
  const chosen=books[page],n=chosen.reduce((x,y)=>x+y,0),ratio=n/4
  return <>
-  <p>{t('设甲、乙两村，各一百户、四百口。册上同样圈出七户。把两册翻来看，这七户一共多少人。|Two imaginary villages each have 100 households and 400 people. Seven households are marked in each register. Turn the page to count the people in them.|甲乙二つの村をそれぞれ百戸、四百人とする。どちらの帳簿にも七戸に印がある。二冊をめくり、七戸の人数を数えてみよう。')}</p>
+  <Band k="landsecurity" prompt="地方情形|Local conditions|地域の状況" items={['巩固区|Secure area|支配の安定した地区','游击区|Guerrilla area|遊撃区']}/>
+  {unstable?<div className="no-register" aria-live="polite">
+   <b>{t('这两本账先搁下|Set the registers aside|帳簿はいったん脇へ')}</b>
+   <p>{t('今天公开成立农会，明天对方军队一回来，出头的人先遭殃。指示要求在游击区做宣传，隐蔽地组织，分发一些浮财，暂不实行土地改革。|An army could return tomorrow and punish those who formed a public association today. Here the directive calls for publicity, discreet organising and distribution of some movable property. Land reform is to wait.|今日、公然と農民協会をつくれば、明日相手の軍が戻った時、名乗り出た人が真っ先に危険にさらされる。指示は宣伝やひそかな組織づくり、一部の動産の分配にとどめ、土地改革は見送るよう求めた。')}</p>
+  </div>:<>
+  <p>{t('在巩固区也要逐步来。设甲、乙两村，各一百户、四百口。册上同样圈出七户。把两册翻来看，这七户一共多少人。|Two imaginary villages each have 100 households and 400 people. Seven households are marked in each register. Turn the page to count the people in them.|甲乙二つの村をそれぞれ百戸、四百人とする。どちらの帳簿にも七戸に印がある。二冊をめくり、七戸の人数を数えてみよう。')}</p>
   <Band k="register" items={['甲村 · 七户|Village A · 7 homes|甲村・七戸','乙村 · 七户|Village B · 7 homes|乙村・七戸']}/>
   <svg className="cottages" viewBox="0 0 560 101" aria-hidden="true" key={page}>
    {chosen.map((members,i)=><Household key={i} i={i} persons={members}/>)}
@@ -171,7 +191,9 @@ function Register(){
    <p className="diagram-gloss">{ratio>10?t('七户合四十二口，人口占百分之十点五。户数还在八分以下，人口已越过一成。|The same seven homes contain 42 people. Households are below 8%, but the people in them exceed 10% of the village.|同じ七戸でも四十二人。戸数は八パーセント未満だが、人口は一割を超えた。'):t('七户合二十八口，两笔都是百分之七。换看乙村，圈出的还是七户。|Seven homes contain 28 people. Both shares are 7%. Village B also has seven marked homes.|七戸合わせて二十八人。二つの比率はともに七パーセント。乙村でも印は七戸である。')}</p>
   </div>
   <p className="cutline">{t('竖线标出文件对新区、半老区「打击面」所说的一般上限。文件还分别规定了不同的待遇。圈数用于解释分母，不能当作应凑足的户数。|The lines mark the general limits on the share subject to measures in new and intermediate areas. Treatment differed by category. The example compares denominators. The figures are ceilings, never quotas.|縦線は新区と半旧区で措置の対象とする範囲についての一般的な上限。扱いは区分によって異なる。ここでは分母を比べている。数字は上限で、達成すべき戸数ではない。')}</p>
-  <div className="source-pair"><Go to={['v4-28',3]}>{t('新区的情形|In a new area|新区の事情')}</Go><Go to={['v4-39',7]}>{t('何时停止分田|When to stop|いつ終えるか')}</Go></div>
+  </>}
+  <div className="source-pair"><Go to={['v4-30',4]}>{t('游击区的限制|Limits in a guerrilla area|遊撃区の制約')}</Go>
+  <Go to={['v4-30',1]}>{t('核对两种上限|Check the two ceilings|二つの上限')}</Go><Go to={['v4-28',3]}>{t('新区的情形|In a new area|新区の事情')}</Go><Go to={['v4-39',7]}>{t('何时停止分田|When to stop|いつ終えるか')}</Go></div>
  </>
 }
 
@@ -186,7 +208,7 @@ function Grain(){
  const {t,choice,lang}=useInk()
  const year=safe(choice('grain-year'),0,2),values=[9,20,16],amount=values[year]
  return <>
-  <p>{t('陕甘宁边区的百姓，每年交粮给军队和机关。图中一袋代表一万担。拨到下一年，看看多出了几袋。|Families supplied grain to troops and offices in the Shaanxi–Gansu–Ningxia Border Region. Each sack stands for 10,000 dan. Change years to compare the load.|陝甘寧辺区の人々は毎年、軍と機関に穀物を納めた。図の一袋は一万担。年を替えて負担を比べられる。')}</p>
+  <p>{t('陕甘宁边区的百姓，每年交粮给军队和机关。图中一袋代表一万担。拨到下一年，看看多了还是少了几袋。|Families supplied grain to troops and offices in the Shaanxi–Gansu–Ningxia Border Region. Each sack stands for 10,000 dan. Change years to compare the load.|陝甘寧辺区の人々は毎年、軍と機関に穀物を納めた。図の一袋は一万担。年を替えて負担を比べられる。')}</p>
   <Band k="grain-year" items={['1940','1941','1942']}/>
   <div className="pantry">
    <svg viewBox="0 0 480 128" aria-hidden="true">
@@ -196,12 +218,13 @@ function Grain(){
    <output aria-live="polite"><b>{lang==='en'?(amount*10000).toLocaleString('en-US'):amount}<span>{t(' 万担| dan| 万担')}</span></b><small>{t(['头一年|First year|最初の年','多十一万担|110,000 more|十一万担増','比上年少四万担|40,000 fewer|前年より四万担減'][year])}</small></output>
   </div>
   <div className="diagram-gloss" aria-live="polite">{t([
-   '上面一排空着，下面还有一处空位。第二年，这二十个位置就全满了。|Nine sacks this year. All twenty spaces would be filled the following year.|この年は九袋。翌年には二十の場所がすべて埋まる。',
-   '这一年，百姓除交粮、运盐，还买了五百万元公债。公债另算，没有画进粮袋里。|That year people also hauled salt and bought five million yuan in public bonds. Those burdens are outside this grain tally.|この年には塩の輸送に加え、五百万元の公債も引き受けた。図は穀物だけを示す。',
-   '粮数比前一年少了，同头一年比还多七万担。这里记的是全边区的总数，落到各家头上还得看怎样摊派。|Down on 1941, still 70,000 dan above 1940. The regional total alone cannot tell us what any household paid.|前年より減っても、最初の年より七万担多い。辺区全体の数字だけでは一戸ごとの負担は分からない。'
+   '四〇年百姓交九万担。部队自己种的粮还少，少收一担公粮，军队的口粮便得另找来路。|In 1940 villagers delivered 90,000 dan. The army still grew very little of its own food. Any reduction in the levy would have to be made up elsewhere.|四〇年の供出は九万担。軍が自ら作る穀物はまだ少なく、供出を減らすなら別に食糧を調達しなければならない。',
+   '一年间交的粮翻了不止一番。边区只有一百五十万人，还得留粮过冬，留种子下田。|Deliveries more than doubled in a year. The region’s 1.5 million people also needed food for winter and seed for spring.|一年で供出は倍以上になった。辺区の百五十万人には冬を越す食糧も来年の種も要る。',
+   '少收四万担，仍比头一年多七万担。要再减轻百姓的负担，军队和机关自己能生产多少，关系就大了。|Deliveries fell by 40,000 dan but still stood 70,000 above 1940. Further relief depended in part on what the army and public offices could produce.|四万担減っても四〇年より七万担多い。負担をさらに減らすには軍や機関がどれだけ自分で作れるかが大きい。'
   ][year])}</div>
+  <p>{t('另有一笔，百姓得替公家运盐，或交运盐的代金。一九四一年还买了五百万元公债。只看粮袋，这些都没有算进去。|Villagers also transported salt for the authorities or paid cash in lieu. In 1941 they bought five million yuan in bonds. The sacks leave all this out.|住民は官の塩を運ぶか代金を納め、一九四一年には五百万元の公債も買った。袋の数にこれらの負担は表れない。')}</p>
   <p className="cutline">{t('按本段所列数字绘制。一袋是图上的记号，担是原文的计量单位。|Quantities follow this passage. Sacks are symbols. The original unit of account is the dan.|この段落の数値を図示。袋は図の記号で、本文の単位は担。')}</p>
-  <div className="source-pair"><Go to={['v3-09',2]}>{t('吃公粮的机关|Offices drawing rations|公糧を受ける機関')}</Go><Go to={['v3-12',4]}>{t('战时负担|The burden of war|戦時の負担')}</Go></div>
+  <div className="source-pair"><Go to={['v3-12',0]}>{t('会上批评的算法|The habit Mao criticised|会議で批判した計算の仕方')}</Go><Go to={['v3-09',2]}>{t('根据地缩小与精兵简政|Smaller bases and a leaner administration|根拠地の縮小と精兵簡政')}</Go><Go to={['v3-12',4]}>{t('战时负担|The burden of war|戦時の負担')}</Go></div>
  </>
 }
 
@@ -224,7 +247,13 @@ function Forecast(){
    </output>
   </div>
   <p className="diagram-gloss">{second?t('十一月说的「再有一年左右」，约在一九四九年十一月。比九月估计的日子，早了一年零八个月。|“About another year” from November suggests November 1949. That is roughly twenty months earlier than the September forecast.|十一月から「あと一年ほど」で一九四九年十一月ごろ。九月の見通しより約一年八か月早い。'):t('电报写在九月。五年里已有两年多过去，算到头约在一九五一年七月。|More than two of those five years had already passed when the September cable was written. Its horizon was roughly July 1951.|九月に打電した時には、五年のうち二年余りがすでに過ぎていた。五年後は一九五一年七月ごろになる。')}</p>
+  {second&&<div className="estimate-box">
+    <b>{t('十一月算兵力 · 国民党军|November estimate · Nationalist forces|十一月の国民党軍の兵力推計')}</b>
+    <p>{t('六月底约三百六十五万。四个月损失一百万。补充人数还没有查明，暂按三十万算。|About 3.65 million at the end of June. A million lost over four months. Replacements were unknown. Mao assumed 300,000.|六月末に約三百六十五万人。四か月で百万人を失った。補充は未確認で、三十万人と仮定した。')}</p>
+    <strong>{t('365 − 100 ＋ 30 ＝ 295（万）|3.65 − 1 + 0.30 = 2.95 million|365 − 100 ＋ 30 ＝ 295（万人）')}</strong>
+    <p>{t('原文写“二百九十万左右”，又说解放军已在三百万以上。这是作者重估战争期限的一个根据。|The text gives about 2.9 million, against more than three million in the People’s Liberation Army. This comparison helped Mao revise his forecast.|本文は「二百九十万前後」とし、解放軍は三百万人を超えたとする。この比較が戦争の見通しを改める根拠の一つになった。')}</p>
+   </div>}
   <p className="cutline">{t('每格一个月，三角标出落笔的月份，虚线是按原文年数推算的时段。两次估计谈的都是从根本上打倒国民党政府，文中另说全国各地还要更久。|One cell per month. Triangles mark the writing dates. Dashes show the projected span. Both forecasts concern the fall of the Nationalist government. Mao allows longer for the whole country.|一目盛りは一か月。三角は執筆月、破線は原文から計算した期間。どちらも国民党政府の打倒についての見通しで、全国各地にはさらに時間を要すると記されている。')}</p>
-  <div className="source-pair"><Go to={['v4-40',1]}>{t('九月七日|7 September|九月七日')}</Go><Go to={['v4-45',2]}>{t('十一月十四日|14 November|十一月十四日')}</Go></div>
+  <div className="source-pair"><Go to={['v4-45',1]}>{t('未经查明的补充数|The unknown replacements|未確認の補充数')}</Go><Go to={['v4-40',1]}>{t('九月七日|7 September|九月七日')}</Go><Go to={['v4-45',2]}>{t('十一月十四日|14 November|十一月十四日')}</Go></div>
  </>
 }
