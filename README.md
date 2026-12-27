@@ -1,5 +1,11 @@
 # 落笔之前 · Before the Ink · 筆を執る前に
 
+**在线阅读**　[中文](https://marcus-ql-zhu.github.io/mao-reader/?lang=zh#cover) · [English](https://marcus-ql-zhu.github.io/mao-reader/?lang=en#cover) · [日本語](https://marcus-ql-zhu.github.io/mao-reader/?lang=ja#cover)
+
+**逐篇导览**　[中文](https://marcus-ql-zhu.github.io/mao-reader/guide/) · [English](https://marcus-ql-zhu.github.io/mao-reader/guide/en.html) · [日本語](https://marcus-ql-zhu.github.io/mao-reader/guide/ja.html)
+
+GitHub Pages 从 `gh-pages` 分支发布。下文的本地 HTML 和 ZIP 由 [木刻版构建步骤](folio/README.md#运行与复核)生成。
+
 ## 木刻版
 
 [打开木刻版](落笔之前·木刻版.html#cover)　·　[逐篇复核簿](review/reading/index.html)　·　[看封面和篇中互动](review/cases/index.html)　·　[走读画面](folio/实机预览.html)　·　[行程与出处](folio/读图索引.md)　·　[读法、版本和测试](folio/README.md)　·　[静态网站包](落笔之前·木刻版-web.zip)
