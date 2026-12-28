@@ -8,6 +8,8 @@ GitHub Pages 从 `gh-pages` 分支发布。下文的本地 HTML 和 ZIP 由 [木
 
 ## 木刻版
 
+木刻版以本地 Qwen3 英日译稿为基础。GPT 已对照中文逐段校读四卷 159 篇，部分段落另行交叉复核。译文仍供参考，未经人工逐篇审定。[查看校译记录](review/collation/README.md)。
+
 [打开木刻版](落笔之前·木刻版.html#cover)　·　[逐篇复核簿](review/reading/index.html)　·　[看封面和篇中互动](review/cases/index.html)　·　[走读画面](folio/实机预览.html)　·　[行程与出处](folio/读图索引.md)　·　[读法、版本和测试](folio/README.md)　·　[静态网站包](落笔之前·木刻版-web.zip)
 
 [![木刻版封面](review/cases/zh-1280x720.png)](落笔之前·木刻版.html#cover)

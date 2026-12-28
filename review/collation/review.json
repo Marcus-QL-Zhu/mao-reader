@@ -1,0 +1,46 @@
+{
+ "html": "e17a2aed6b37f94f12b69c59554696f93e978aefbd9ff81445648ea4a4c3930f",
+ "errors": [],
+ "runs": [
+  {
+   "width": 320,
+   "height": 568,
+   "records": 477,
+   "deep_links": 4,
+   "round_trips": 6,
+   "locales": [
+    "zh",
+    "en",
+    "ja"
+   ],
+   "localized_decisions": 477
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "records": 477,
+   "deep_links": 4,
+   "round_trips": 6,
+   "locales": [
+    "zh",
+    "en",
+    "ja"
+   ],
+   "localized_decisions": 477
+  },
+  {
+   "width": 1280,
+   "height": 860,
+   "records": 477,
+   "deep_links": 4,
+   "round_trips": 6,
+   "locales": [
+    "zh",
+    "en",
+    "ja"
+   ],
+   "localized_decisions": 477
+  }
+ ],
+ "edge": "159.0.4402.78"
+}

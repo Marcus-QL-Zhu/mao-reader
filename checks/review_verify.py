@@ -21,6 +21,7 @@ def run(browser,w,h):
         if mobile:el.tap()
         else:el.click()
     def visit(which,expected,language):
+        print(w, which, language, flush=True)
         link=p.locator(which)
         link.evaluate("el=>el.scrollIntoView({block:'center'})")
         was=link.bounding_box()['y']
@@ -30,7 +31,11 @@ def run(browser,w,h):
         p.wait_for_selector(expected)
         assert p.locator('#folio').get_attribute('lang').startswith(language)
         p.go_back()
-        p.wait_for_function("sel=>document.querySelector(sel)===document.activeElement",arg=which)
+        try:
+            p.wait_for_function("sel=>document.querySelector(sel)===document.activeElement",arg=which)
+        except Exception:
+            print(p.evaluate("()=>[location.hash,history.state?.reviewPin,document.activeElement?.tagName,document.activeElement?.closest('article')?.id]"))
+            raise
         assert abs(was-link.bounding_box()['y'])<=2, (w,which,was,link.bounding_box()['y'])
         assert filters==p.evaluate("()=>['q','vol','grade'].map(id=>document.getElementById(id).value)")
         assert open_ids==p.locator('article:has(details[open])').evaluate_all('els=>els.map(e=>e.id)')
